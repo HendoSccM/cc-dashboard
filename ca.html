@@ -190,8 +190,8 @@ const TAB_HTR="CA - Hard to Reach";
 const BLOCK_COLOR={Jose:'#1e6fa8', Adijat:'#6d28d9'};
 // Communications-analyst teams (supervisors Adijat & Jose). Names match the CA Department tab.
 const CA_TEAMS=[
-  {sup:'Adijat', members:['Leury','Leigniz','Rica','Mikaela']},
-  {sup:'Jose',   members:['Fatima','Michelle','Regine','Kimby']}
+  {sup:'Adijat', members:['Leury','Leigniz','Rica','Mikaela','Liezel']},
+  {sup:'Jose',   members:['Fatima','Michelle','Regine','Kimby','Veronica']}
 ];
 
 const NOW=new Date();
@@ -238,11 +238,15 @@ function toIso(v){v=String(v==null?'':v).trim();const m=v.match(/^(\d{1,2})\/(\d
 function parseCA(rows){
   const skip={'Total':1,'On Track':1,'Hard to Reach Clients':1};
   const out=[];
+  let afterTotal=false;
   for(let i=1;i<rows.length;i++){
     const name=String(rows[i][0]==null?'':rows[i][0]).trim();
-    if(!name||skip[name]) { if(name==='Total') break; continue; }
+    if(name==='Total'){ afterTotal=true; continue; }  // analysts listed BELOW the sheet Total row = solo/individual trackers (e.g. Laxnier)
+    if(!name||skip[name]) continue;
+    const starting=num(rows[i][2]), current=num(rows[i][3]);
     let completed=0; for(let k=4;k<=8;k++) completed+=num(rows[i][k]);
-    out.push({ name, overdue:num(rows[i][1]), starting:num(rows[i][2]), completed, pending:num(rows[i][10]), wavg:num(rows[i][9]) });
+    if(afterTotal && completed===0) completed=Math.max(0, starting-current); // solo rows only log start + current
+    out.push({ name, overdue:num(rows[i][1]), starting, current, completed, pending:num(rows[i][10]), wavg:num(rows[i][9]), solo:afterTotal });
   }
   return out;
 }
@@ -292,7 +296,7 @@ function renderHead(){
 }
 function renderCards(){
   let ts=0,tc=0,to=0,tp=0,behind=0,risk=0,on=0;
-  CA.forEach(a=>{ts+=a.starting;tc+=a.completed;to+=a.overdue;tp+=a.pending;const {st}=calc(a);if(st==='behind')behind++;else if(st==='risk')risk++;else on++;});
+  CA.forEach(a=>{ts+=a.starting;tc+=a.completed;to+=a.overdue;tp+=a.pending;if(a.solo)return;const {st}=calc(a);if(st==='behind')behind++;else if(st==='risk')risk++;else on++;});
   const done=tc+tp; const pct=ts?Math.round(done/ts*100):0;
   document.getElementById('cards').innerHTML=
     `<div class="card blue"><div class="cl">Total ${DATA_MONTH.split(' ')[0]} MCs</div><div class="cv">${ts.toLocaleString()}</div><div class="cs">Member calls assigned this month</div></div>`+
@@ -360,11 +364,18 @@ function renderPerf(){
       </div>
       <table class="acct-table" style="margin-bottom:22px">${PERF_HEAD}<tbody>${team.map(perfRow).join('')}</tbody></table>`;
   });
-  // Any analyst not assigned to a team (and not a supervisor with no load) — surface, don't drop.
-  const extra=CA.filter(a=>!used[a.name] && a.starting>0);
+  // Any team-roster analyst not assigned to a team (and not a solo tracker) — surface, don't drop.
+  const extra=CA.filter(a=>!used[a.name] && a.starting>0 && !a.solo);
   if(extra.length){
     html+=`<div class="htr-sup-head" style="margin-top:6px"><span class="sup-tag" style="background:#555">Unassigned</span><span class="htr-cnt">${extra.length} analyst${extra.length!==1?'s':''}</span></div>
       <table class="acct-table" style="margin-bottom:22px">${PERF_HEAD}<tbody>${extra.map(perfRow).join('')}</tbody></table>`;
+  }
+  // Solo / individual trackers (listed below the sheet Total row, e.g. Laxnier) — show ONLY what they started
+  // the month with and where they are now. Their monthly total still rolls into the department cards above.
+  const solos=CA.filter(a=>a.solo);
+  if(solos.length){
+    html+=`<div class="htr-sup-head" style="margin-top:6px"><span class="sup-tag" style="background:#475569">Individual Tracking</span><span class="htr-cnt">${solos.length} analyst${solos.length!==1?'s':''} · totals included in the department cards above</span></div>
+      <table class="acct-table" style="margin-bottom:22px"><thead><tr><th style="text-align:left">Communications Analyst</th><th title="MCs this analyst started the month with">Started Month With</th><th title="Where they are right now">Current</th></tr></thead><tbody>${solos.map(a=>`<tr><td><span class="cc-name">${a.name}</span></td><td class="n-num" style="font-size:15px;font-weight:800">${a.starting.toLocaleString()}</td><td class="n-num" style="font-size:15px;font-weight:800;color:#0d6e6e">${a.current.toLocaleString()}</td></tr>`).join('')}</tbody></table>`;
   }
   document.getElementById('perfContent').innerHTML=html;
 }
