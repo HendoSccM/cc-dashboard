@@ -366,10 +366,10 @@ function tableToRows(table){
 
 // Supervisors in display order. Shuronda currently has no CCs (Alexa is on
 // Zukrat's team, where the sheet lists her), so no Shuronda block renders.
-const SUPS = ['Courtney','Jennifer','Zukrat','Jarrett','Shuronda'];
+const SUPS = ['Courtney','Jennifer','Zukrat','Jarrett','April','Shuronda'];
 const SUP_COLORS = {
   Courtney:'#1e6fa8', Jennifer:'#6d28d9',
-  Zukrat:'#0d6e6e',   Jarrett:'#b45309', Shuronda:'#be185d'
+  Zukrat:'#0d6e6e',   Jarrett:'#b45309', April:'#047857', Shuronda:'#be185d'
 };
 // Short sheet names -> full display names.
 const FULL_NAME = {
@@ -438,7 +438,10 @@ function parseCC(rows){
       cur = SUPS.find(s=>name.indexOf(s)!==-1) || 'Courtney';
       return;
     }
-    if(SUPS.indexOf(name)!==-1){ cur=name; return; } // supervisor section header
+    // supervisor section header = a sup-named row that's a blank separator (overdue cell empty).
+    // The blank-overdue gate keeps April as a COORDINATOR in months where she had a load,
+    // and recognizes her as a SUPERVISOR once she's listed as an empty separator row (Nov on).
+    if(SUPS.indexOf(name)!==-1 && String(r[1]==null?'':r[1]).trim()===''){ cur=name; return; }
     if(!cur) return;
     const schIdx = 3*WEEK_N;            // current week's "Sch. Wk N"
     let completed=0;
