@@ -185,7 +185,7 @@ const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));
 async function resolveMonth(tabs, headerNeedle){
   for(const nm of tabs){
     try{ const rows=await loadTab(nm);
-      if(rows && rows[0] && String(rows[0][0]||'').indexOf(headerNeedle)!==-1) return rows;
+      if(rows && rows.some(rr=>String((rr&&rr[0])||'').indexOf(headerNeedle)!==-1)) return rows;
     }catch(e){}
   }
   return null;
@@ -198,13 +198,26 @@ function ccTeams(rows){
   for(let i=1;i<rows.length;i++){
     const name=String(rows[i][0]==null?'':rows[i][0]).trim();
     if(!name) continue;
-    // sup header = a sup-named blank-separator row (overdue cell empty) — keeps April as a coordinator
-    // in months she carried a load, recognizes her as a supervisor once she's an empty separator (Nov on).
-    if(CC_SUPS.indexOf(name)!==-1 && String(rows[i][1]==null?'':rows[i][1]).trim()===''){ cur=name; continue; }
+    // The embedded "Hard to Reach" block sits at the bottom of the same tab (Nov '26 on); stop there
+    // so its member rows (which carry a date in the load column) aren't counted toward any team.
+    if(name.indexOf('Hard to Reach')!==-1) break;
     const load=num(rows[i][2]);
-    if(load<=0) continue;
     const comp=num(rows[i][4])+num(rows[i][7])+num(rows[i][10])+num(rows[i][13])+num(rows[i][16]);
     const pend=num(rows[i][18]);
+    // Supervisor section header. A sup-named row opens a new team when it is a pure separator
+    // (blank overdue) OR — for a working supervisor who also carries her own CPRs (April, Dec '26 on) —
+    // when the current team already has load, so she starts a new section rather than being read as the
+    // lone same-named coordinator who sits first under Courtney in earlier months. Her own load counts
+    // toward her team.
+    if(CC_SUPS.indexOf(name)!==-1){
+      const blankOver=String(rows[i][1]==null?'':rows[i][1]).trim()==='';
+      if(blankOver || teams[cur].load>0){
+        cur=name;
+        if(!blankOver && load>0){ teams[cur].load+=load; teams[cur].done+=(comp+pend); }
+        continue;
+      }
+    }
+    if(load<=0) continue;
     teams[cur].load+=load; teams[cur].done+=(comp+pend);
   }
   return teams;
@@ -232,7 +245,13 @@ function pColor(p){ if(p==null)return '#cbd5e1'; if(p>=95)return '#166534'; if(p
 function pBg(p){ if(p==null)return 'transparent'; if(p>=95)return '#dcfce7'; if(p>=90)return '#ccfbf1'; if(p>=80)return '#fef3c7'; return '#fee2e2'; }
 function cellHtml(p){ if(p==null) return '<span class="pblank">—</span>'; return '<span class="pcell" style="color:'+pColor(p)+';background:'+pBg(p)+'">'+p+'%</span>'; }
 
+// Keep only supervisors that actually led a team (load>0) in at least one shown month,
+// so roster changes (e.g. a sup who stepped back to coordinator) don't leave empty rows.
+function activeSups(sups, monthsPresent, perMonthTeams){
+  return sups.filter(sup=>monthsPresent.some(m=>{const t=perMonthTeams[m.key][sup]; return t && t.load>0;}));
+}
 function buildTable(el, sups, monthsPresent, perMonthTeams){
+  sups=activeSups(sups, monthsPresent, perMonthTeams);
   // header
   let h='<thead><tr><th>Supervisor</th>';
   monthsPresent.forEach(m=>{ h+='<th class="'+(m.mi===CUR_M?'live':'')+'">'+m.key+(m.mi===CUR_M?'<br><span style="font-weight:700;font-size:9px">(in&nbsp;progress)</span>':'')+'</th>'; });
@@ -252,6 +271,7 @@ function buildTable(el, sups, monthsPresent, perMonthTeams){
   el.innerHTML=h;
 }
 function buildChart(canvasId, sups, monthsPresent, perMonthTeams){
+  sups=activeSups(sups, monthsPresent, perMonthTeams);
   const labels=monthsPresent.map(m=>m.key);
   const datasets=sups.map(sup=>({
     label:sup,

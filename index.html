@@ -433,16 +433,20 @@ function parseCC(rows){
   rows.forEach((r,idx)=>{
     const name=String(r[0]==null?'':r[0]).trim();
     if(!name) return;
-    if(idx===0){ // header row: "<Month> Care Coordinator <Sup>"
-      const mm=name.match(/^([A-Za-z]+)/); if(mm) DATA_MONTH = mm[1]+' '+NOW.getFullYear();
-      cur = SUPS.find(s=>name.indexOf(s)!==-1) || 'Courtney';
+    // Header/label row. OLD layout: row-0 "<Month> Care Coordinator <Sup>" (month + first supervisor embedded).
+    // NEW layout (Dec '26 on): a bare "Care Coordinator" label row a few rows down, a blank top row + a
+    // "<Month> / <date>" row above it, and every supervisor (incl. Courtney) on its own separator row below.
+    // Skip any row whose first cell contains "Care Coordinator"; pull month + embedded sup from it when present.
+    if(name.indexOf('Care Coordinator')!==-1){
+      const mm=name.match(/^([A-Za-z]+)\s+Care Coordinator/); if(mm) DATA_MONTH = mm[1]+' '+NOW.getFullYear();
+      const sup=SUPS.find(s=>name.indexOf(s)!==-1); if(sup) cur=sup;
       return;
     }
-    // supervisor section header = a sup-named row that's a blank separator (overdue cell empty).
-    // The blank-overdue gate keeps April as a COORDINATOR in months where she had a load,
-    // and recognizes her as a SUPERVISOR once she's listed as an empty separator row (Nov on).
-    if(SUPS.indexOf(name)!==-1 && String(r[1]==null?'':r[1]).trim()===''){ cur=name; return; }
-    if(!cur) return;
+    // End of the coordinator table: the embedded "Hard to Reach" block lives in the same tab
+    // (Nov '26 on). Drop out of any team so its member rows aren't counted as coordinators.
+    if(name.indexOf('Hard to Reach')!==-1){ cur=null; return; }
+    // Build this row's record up front so a WORKING supervisor (one who also carries her own
+    // caseload — e.g. April from Dec '26 on) can be placed as a member of her OWN team.
     const schIdx = 3*WEEK_N;            // current week's "Sch. Wk N"
     let completed=0;
     for(let k=1;k<=WEEK_N;k++){ completed += num(r[3*k+1]); } // sum Completed Wk1..N
@@ -459,6 +463,21 @@ function parseCC(rows){
       pending: num(r[18]),
       weekStart: weekStart
     };
+    // Supervisor section header. A sup-named row opens a new team when it is a pure separator
+    // (blank overdue) OR — for a working supervisor who ALSO carries her own CPRs this month
+    // (April) — when the current team already has members, so her row starts a new section rather
+    // than being read as the lone same-named coordinator who sits FIRST under Courtney in earlier
+    // months. When she carries a caseload she's also added as a member of her own team so her CPRs
+    // show and count.
+    if(SUPS.indexOf(name)!==-1){
+      const blankOver = String(r[1]==null?'':r[1]).trim()==='';
+      if(blankOver || (cur && teams[cur] && teams[cur].length>0)){
+        cur=name;
+        if(!blankOver) teams[cur].push(rec);
+        return;
+      }
+    }
+    if(!cur) return;
     teams[cur].push(rec); // Alexa stays under Zukrat (her block in the sheet)
   });
   return SUPS.filter(s=>teams[s].length).map(s=>({supervisor:s, team:teams[s]}));
@@ -762,7 +781,7 @@ async function loadCCTab(){
     "CC Department "+mo3+" '26", "CC Department "+mo3+" 26'" ];
   for(const nm of cands){
     try{ const rows = await loadTab(nm);
-      if(rows && rows[0] && String(rows[0][0]||'').indexOf('Care Coordinator')!==-1) return rows;
+      if(rows && rows.some(rr=>String((rr&&rr[0])||'').indexOf('Care Coordinator')!==-1)) return rows;
     }catch(e){}
   }
   return loadTab(TAB_CC); // last resort — surfaces as an error message downstream
