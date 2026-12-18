@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Chance CM — Nursing Assessments</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<style>
+:root{
+  color-scheme: light;
+  --navy:#0e2a5c; --navy-dk:#091d42; --navy-lt:#1a3a78;
+  --gold:#f5a623; --gold-lt:#fdf1d8; --sky:#5bb4d8; --sky-lt:#edf6fb;
+  --green:#1a9e6e; --green-lt:#e6f7f1; --red:#d93025; --red-lt:#fdecea;
+  --amber:#e8870d; --amber-lt:#fef3e2; --purple:#6b44c9; --purple-lt:#f0ecfb;
+  --slate:#475569; --muted:#94a3b8; --border:#e2e8f0; --bg:#f1f4f8;
+  --card:#fff; --text:#0f172a; --text-sm:#374151;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;}
+.dept-bar{background:var(--navy-dk);}
+.dept-bar-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:8px 28px;flex-wrap:wrap;}
+.dept-brand{font-weight:800;font-size:12px;letter-spacing:.3px;color:rgba(255,255,255,.9);}
+.dept-links{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.dept-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:12px;font-weight:700;padding:5px 12px;border-radius:6px;}
+.dept-links a:hover{background:rgba(255,255,255,.12);color:#fff;}
+.dept-links a.active{background:var(--gold);color:var(--navy-dk);}
+.app-header{background:linear-gradient(135deg,var(--navy-dk) 0%,var(--navy-lt) 100%);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:64px;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.logo-wrap{display:flex;align-items:center;gap:14px;}
+.logo-img{height:38px;width:auto;background:#fff;padding:5px 9px;border-radius:8px;}
+.header-divider{width:1px;height:32px;background:rgba(255,255,255,.2);}
+.header-title-block h1{font-size:15px;font-weight:700;color:#fff;letter-spacing:.2px;}
+.header-title-block p{font-size:11px;color:rgba(255,255,255,.55);margin-top:1px;}
+.header-meta{display:flex;align-items:center;}
+.header-badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:5px 12px;font-size:11px;color:rgba(255,255,255,.8);font-weight:500;}
+.header-badge .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;}
+.page{padding:24px 28px 40px;max-width:1440px;margin:0 auto;}
+.section-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:24px 0 12px;display:flex;align-items:center;gap:8px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+.kpi{background:var(--card);border-radius:10px;padding:18px 20px 16px;box-shadow:0 1px 4px rgba(0,0,0,.06);position:relative;overflow:hidden;border:1px solid var(--border);}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.kpi.navy::before{background:var(--navy);} .kpi.gold::before{background:var(--gold);} .kpi.green::before{background:var(--green);}
+.kpi.red::before{background:var(--red);} .kpi.sky::before{background:var(--sky);} .kpi.purple::before{background:var(--purple);} .kpi.amber::before{background:var(--amber);}
+.kpi-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);}
+.kpi-value{font-size:28px;font-weight:800;color:var(--text);margin:4px 0 3px;line-height:1;letter-spacing:-1px;}
+.kpi-value small{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:0;}
+.kpi-sub{font-size:11px;color:var(--muted);}
+.card{background:var(--card);border-radius:10px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.06);padding:20px 22px;}
+.card-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:var(--slate);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;}
+.card-title span{font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);}
+.chart-grid-1{margin-bottom:16px;}
+.chart-wrap{position:relative;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:#f8fafc;}
+th{text-align:left;padding:9px 12px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
+th.r,td.r{text-align:right;}
+td{padding:9px 12px;border-bottom:1px solid #f1f5f9;color:var(--text-sm);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:#fafbff;}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;}
+td.primary{font-weight:600;color:var(--text);}
+tr.total-row td{background:#f3f6fc;font-weight:800;color:var(--navy);border-top:2px solid #dbe3f4;}
+.flag{color:var(--red);font-weight:800;}
+.flag-amber{color:var(--amber);font-weight:800;}
+.dash{color:#cbd5e1;}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;}
+.bg{background:var(--green-lt);color:#166534;} .by{background:#fef9c3;color:#854d0e;} .bo{background:var(--amber-lt);color:#9a3412;} .br{background:var(--red-lt);color:#991b1b;} .bn{background:#e8edf6;color:var(--navy);}
+.two-col{display:grid;grid-template-columns:3fr 2fr;gap:16px;}
+.note{font-size:11px;color:var(--muted);margin-top:10px;}
+#status{padding:40px 28px;font-size:14px;color:var(--slate);}
+#status.err{color:#991b1b;}
+@media(max-width:1000px){.kpi-row{grid-template-columns:repeat(3,1fr);}.two-col{grid-template-columns:1fr;}}
+@media(max-width:600px){.kpi-row{grid-template-columns:repeat(2,1fr);}.app-header{padding:0 16px;}.page{padding:16px;}}
+</style>
+<style>
+#authGate{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#091d42,#1a4e7a);display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+#authGate .ag-card{background:#fff;border-radius:14px;padding:34px 30px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;}
+#authGate .ag-logo{height:54px;width:auto;margin-bottom:16px;}
+#authGate .ag-title{font-size:16px;font-weight:800;color:#0d2640;}
+#authGate .ag-sub{font-size:12px;color:#6b7280;margin:6px 0 18px;}
+#authGate input{width:100%;padding:11px 13px;border:1px solid #cdd5e0;border-radius:8px;font-size:14px;margin-bottom:12px;}
+#authGate input:focus{outline:none;border-color:#1a4e7a;box-shadow:0 0 0 3px rgba(26,78,122,.15);}
+#authGate button{width:100%;background:#1a4e7a;color:#fff;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;}
+#authGate button:hover{background:#0d2640;}
+#authGate #agErr{color:#dc2626;font-size:12px;font-weight:600;margin-top:10px;min-height:14px;}
+</style>
+<script>
+const SCCM_HASH="d2c9bc4cc9acc04445a83cb21f17df505e73c1c059c8311c31a88cfbdeca76ad";
+async function _sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function requireAuth(onUnlock){
+  try{ if(localStorage.getItem('sccm_ok')===SCCM_HASH){ onUnlock(); return; } }catch(e){}
+  function build(){
+    const ov=document.createElement('div'); ov.id='authGate';
+    ov.innerHTML='<div class="ag-card"><img src="logo.png" class="ag-logo" alt="Second Chance CM"><div class="ag-title">Second Chance CM Dashboards</div><div class="ag-sub">Enter the team password to continue</div><input id="agPw" type="password" placeholder="Password" autocomplete="current-password"><button id="agBtn">Enter</button><div id="agErr"></div></div>';
+    document.body.appendChild(ov);
+    const submit=async()=>{ const h=await _sha(document.getElementById('agPw').value); if(h===SCCM_HASH){ try{localStorage.setItem('sccm_ok',SCCM_HASH);}catch(e){} ov.remove(); onUnlock(); } else { document.getElementById('agErr').textContent='Incorrect password. Try again.'; document.getElementById('agPw').value=''; document.getElementById('agPw').focus(); } };
+    document.getElementById('agBtn').onclick=submit;
+    document.getElementById('agPw').addEventListener('keydown',function(e){ if(e.key==='Enter') submit(); });
+    document.getElementById('agPw').focus();
+  }
+  if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
+}
+</script>
+</head>
+<body>
+
+<div class="dept-bar">
+  <div class="dept-bar-inner">
+    <span class="dept-brand">Second Chance CM</span>
+    <nav class="dept-links">
+      <a href="index.html">Care Coordinators</a>
+      <a href="intake.html">Intake</a>
+      <a href="alliant.html">Alliant</a>
+      <a class="active">Nursing</a>
+      <a href="medicaid.html">Medicaid</a>
+      <a href="ca.html">CA</a>
+    </nav>
+  </div>
+</div>
+
+<header class="app-header">
+  <div class="logo-wrap">
+    <img class="logo-img" alt="Second Chance Case Management" src="logo.png">
+    <div class="header-divider"></div>
+    <div class="header-title-block">
+      <h1>Nursing Assessments</h1>
+      <p>Alliant Numbers · 2027 · live from sheet</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="header-badge"><span class="dot"></span><span id="asof">Loading…</span></div>
+  </div>
+</header>
+
+<div id="status">Loading live nursing data from the Department Stats sheet…</div>
+<div class="page" id="page" style="display:none">
+
+  <div class="section-label">Snapshot — Current Caseload &amp; Assessment Status</div>
+  <div class="kpi-row" id="kpis"></div>
+
+  <div class="section-label">Monthly Assessment Trend</div>
+  <div class="card chart-grid-1">
+    <div class="card-title">Initial Assessments &amp; Reassessments by Month <span id="trendRange">2026</span></div>
+    <div class="chart-wrap"><canvas id="trendChart" height="190"></canvas></div>
+    <div class="note">Monthly totals of Initial Assessments (IA) and Reassessments (RA) completed / due back. History from Alliant Numbers '26; 2027 months appear as they're entered.</div>
+  </div>
+
+  <div class="section-label">By Nurse &amp; Review Pipeline</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Per-Nurse Caseload &amp; Assessment Status <span id="nurseCount"></span></div>
+      <div class="tbl-wrap" style="max-height:620px;overflow-y:auto;">
+        <table>
+          <thead><tr>
+            <th>Nurse</th><th class="r">Caseload</th>
+            <th class="r">IA Total</th><th class="r">IA Due / Overdue</th>
+            <th class="r">RA Total</th><th class="r">RA Expiring ≤45d</th><th class="r">RA Expired</th>
+            <th>Status</th>
+          </tr></thead>
+          <tbody id="nurseTbody"></tbody>
+        </table>
+      </div>
+      <div class="note">IA Due / Overdue = initial assessments due now or past due. RA Expiring ≤45d = reassessments whose certification lapses within 45 days.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Review &amp; Submission Pipeline</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Person</th><th class="r">Total</th><th class="r">IA Due/Ovd</th><th class="r">RA ≤45d</th><th class="r">RA Exp.</th></tr></thead>
+          <tbody id="pipeTbody"></tbody>
+        </table>
+      </div>
+      <div class="note">Assessments completed by nurses and moving through review / state submission.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const SHEET_ID='1HXYz9v9gU2HZ5wjaC5YKPxt1p9ReAPd3CyeuVvCA4hk';
+const TAB_CUR="Alliant Numbers '27";   // live per-nurse detail
+const TAB_HIST="Alliant Numbers '26";  // monthly trend history
+const MSHORT=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHKEY={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+const C={navy:'#0e2a5c',gold:'#f5a623',sky:'#2f93c0',green:'#1a9e6e',red:'#d93025',amber:'#e8870d',purple:'#6b44c9',slate:'#94a3b8'};
+
+let _cb=0;
+function loadTab(tab){return new Promise(function(res,rej){
+  const cb='__gv'+(_cb++);const s=document.createElement('script');
+  const tm=setTimeout(function(){cl();rej(new Error('timed out reaching the sheet'));},20000);
+  function cl(){clearTimeout(tm);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s);}
+  window[cb]=function(r){cl();try{if(!r||!r.table)throw new Error('bad response');res(tableToRows(r.table));}catch(e){rej(e);}};
+  s.onerror=function(){cl();rej(new Error('could not reach the sheet'));};
+  s.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?sheet='+encodeURIComponent(tab)+'&tqx=reqId:0;responseHandler:'+cb+';out:json&t='+Date.now();
+  document.head.appendChild(s);
+});}
+// prefer the FORMATTED value (.f) so dates read as dates, not serials
+function cellStr(c){if(!c)return '';return (c.f!=null?c.f:(c.v==null?'':c.v));}
+function tableToRows(t){return [t.cols.map(c=>c.label||'')].concat(t.rows.map(r=>(r.c||[]).map(cellStr)));}
+const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n;};
+const monIdx=s=>{const k=String(s||'').trim().toLowerCase().slice(0,3);return (k in MONTHKEY)?MONTHKEY[k]:-1;};
+
+// ── PARSE LIVE NURSING DETAIL ('27) ────────────────────────
+// Column layout within the NURSING ASSESSMENTS block (0-indexed):
+//   0 Nurse | 1 Caseload | 2 IA Total | 3 IA Due ≤7 | 4 IA Due/Overdue
+//   5 RA Total | 6 RA 45d (31–45) | 7 RA 30d (15–30) | 8 RA 2wk (0–14) | 9 RA Expired
+function parseNursing(rows){
+  let naStart=-1, asOf='', pipeStart=-1;
+  rows.forEach((r,i)=>{
+    const a=String(r[0]||'').trim();
+    if(a==='NURSING ASSESSMENTS') naStart=i;
+    else if(a==='As of' && !asOf) asOf=String(r[1]||'').trim();
+    else if(a==='REVIEW & SUBMISSION PIPELINE') pipeStart=i;
+  });
+  const nurses=[]; let total=null;
+  if(naStart>=0){
+    // find the column-header row (first "Nurse" at/after naStart), then read until "Nurse Total"
+    let hdr=-1;
+    for(let i=naStart;i<rows.length;i++){ if(String(rows[i][0]||'').trim()==='Nurse'){ hdr=i; break; } }
+    if(hdr>=0){
+      for(let i=hdr+1;i<rows.length;i++){
+        const name=String(rows[i][0]||'').trim();
+        if(!name) continue;
+        if(name==='Nurse Total'){
+          total=mkNurse(rows[i]); break;
+        }
+        if(name==='Key:'||name==='REVIEW & SUBMISSION PIPELINE') break;
+        if(num(rows[i][1])<=0 && num(rows[i][2])<=0 && num(rows[i][5])<=0) continue; // skip stray rows
+        nurses.push(mkNurse(rows[i]));
+      }
+    }
+  }
+  // pipeline: Person | (blank) | Total | IA Total | IA Due/Ovd | RA Total | RA≤45 | RA Expired
+  const pipe=[];
+  if(pipeStart>=0){
+    let hdr=-1;
+    for(let i=pipeStart;i<rows.length;i++){ if(String(rows[i][0]||'').trim()==='Person'){ hdr=i; break; } }
+    if(hdr>=0){
+      for(let i=hdr+1;i<rows.length;i++){
+        const name=String(rows[i][0]||'').trim();
+        if(!name) continue;
+        if(/ALERT/i.test(name)||name==='Nurse'||name==='Key:') break;
+        pipe.push({ person:name, total:num(rows[i][2]), iaTotal:num(rows[i][3]), iaOvd:num(rows[i][4]),
+                    raTotal:num(rows[i][5]), ra45:num(rows[i][6]), raExp:num(rows[i][7]) });
+      }
+    }
+  }
+  return {nurses, total, pipe, asOf};
+}
+function mkNurse(r){
+  return {
+    name:String(r[0]||'').trim(),
+    caseload:num(r[1]),
+    iaTotal:num(r[2]), iaDue7:num(r[3]), iaOvd:num(r[4]),
+    raTotal:num(r[5]), ra45:num(r[6]), ra30:num(r[7]), ra2wk:num(r[8]), raExp:num(r[9])
+  };
+}
+
+// ── PARSE MONTHLY TREND (history '26 + current '27) ─────────
+// Monthly table columns: 0 Month | 1 Total IAs | 2 Total RAs | 3 Total Due Back
+function parseMonthly(rows, yearLabel){
+  const out=[];
+  for(let i=1;i<rows.length;i++){
+    const m=String(rows[i][0]||'').trim();
+    const mi=monIdx(m);
+    if(mi<0){ if(out.length>=1 && /tech|denial|current|county|nurse/i.test(m)) break; continue; }
+    if(out.some(o=>o.mi===mi)) break; // next year's block or a repeat → stop
+    out.push({ mi, label:MSHORT[mi]+(yearLabel?(" "+yearLabel):''), ia:num(rows[i][1]), ra:num(rows[i][2]), back:num(rows[i][3]) });
+    if(out.length>=12) break;
+  }
+  return out;
+}
+
+// ── RENDER ─────────────────────────────────────────────────
+function money(n){return n.toLocaleString();}
+function flagCell(n){ if(n>0) return '<td class="num flag">'+n+'</td>'; return '<td class="num dash">–</td>'; }
+function amberCell(n){ if(n>0) return '<td class="num flag-amber">'+n+'</td>'; return '<td class="num dash">–</td>'; }
+function plainCell(n){ return '<td class="num">'+(n>0?n:'<span class="dash">–</span>')+'</td>'; }
+
+function render(detail, trend){
+  const t=detail.total||{};
+  const nurses=detail.nurses;
+  // derived totals (fall back to summing nurses if the Total row is missing)
+  const sum=f=>nurses.reduce((a,n)=>a+n[f],0);
+  const caseload=t.caseload||sum('caseload');
+  const iaTotal=t.iaTotal||sum('iaTotal');
+  const iaOvd=t.iaOvd||sum('iaOvd');
+  const iaDue7=t.iaDue7||sum('iaDue7');
+  const raTotal=t.raTotal||sum('raTotal');
+  const ra45=(t.ra45||sum('ra45'))+(t.ra30||sum('ra30'))+(t.ra2wk||sum('ra2wk'));
+  const raExp=t.raExp||sum('raExp');
+  const pipeTotal=detail.pipe.reduce((a,p)=>a+p.total,0);
+  const followUp=nurses.filter(n=>n.iaOvd>0||n.raExp>0).length;
+
+  // as-of
+  document.getElementById('asof').textContent = detail.asOf ? ('As of '+detail.asOf) : 'Live from sheet';
+
+  // KPI cards
+  const kpis=[
+    {c:'navy', l:'Total Caseload', v:money(caseload), s:nurses.length+' nurses'},
+    {c:'sky', l:'Initial Assessments', v:money(iaTotal), s:iaOvd+' due / overdue · '+iaDue7+' due ≤7d'},
+    {c:'sky', l:'Reassessments', v:money(raTotal), s:ra45+' expiring ≤45d · '+raExp+' expired'},
+    {c:'red', l:'IAs Due / Overdue', v:money(iaOvd), s:'need completion now'},
+    {c:'amber', l:'RAs Expiring ≤45d', v:money(ra45), s:raExp+' already expired'},
+    {c:'purple', l:'In Review / Submission', v:money(pipeTotal), s:detail.pipe.length+' reviewers'}
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(k=>
+    '<div class="kpi '+k.c+'"><div class="kpi-label">'+k.l+'</div><div class="kpi-value">'+k.v+'</div><div class="kpi-sub">'+k.s+'</div></div>'
+  ).join('');
+
+  // Per-nurse table
+  document.getElementById('nurseCount').textContent = nurses.length+' nurses';
+  const statusOf=n=>{
+    if(n.raExp>0) return '<span class="badge br">Expired RA</span>';
+    if(n.iaOvd>0) return '<span class="badge bo">Follow-Up</span>';
+    if(n.ra2wk>0) return '<span class="badge by">Watch</span>';
+    return '<span class="badge bg">Clear</span>';
+  };
+  let html = nurses.map(n=>
+    '<tr>'+
+    '<td class="primary">'+n.name+'</td>'+
+    '<td class="num">'+n.caseload+'</td>'+
+    plainCell(n.iaTotal)+ flagCell(n.iaOvd)+
+    plainCell(n.raTotal)+ amberCell(n.ra45+n.ra30+n.ra2wk)+ flagCell(n.raExp)+
+    '<td>'+statusOf(n)+'</td>'+
+    '</tr>'
+  ).join('');
+  html += '<tr class="total-row"><td>Nurse Total</td><td class="num">'+caseload+'</td>'+
+    '<td class="num">'+iaTotal+'</td><td class="num">'+iaOvd+'</td>'+
+    '<td class="num">'+raTotal+'</td><td class="num">'+ra45+'</td><td class="num">'+raExp+'</td><td></td></tr>';
+  document.getElementById('nurseTbody').innerHTML = html;
+
+  // Pipeline table
+  document.getElementById('pipeTbody').innerHTML = detail.pipe.map(p=>
+    '<tr><td class="primary">'+p.person+'</td><td class="num">'+p.total+'</td>'+
+    flagCell(p.iaOvd)+ amberCell(p.ra45)+ flagCell(p.raExp)+'</tr>'
+  ).join('') + '<tr class="total-row"><td>Total</td><td class="num">'+pipeTotal+'</td>'+
+    '<td class="num">'+detail.pipe.reduce((a,p)=>a+p.iaOvd,0)+'</td>'+
+    '<td class="num">'+detail.pipe.reduce((a,p)=>a+p.ra45,0)+'</td>'+
+    '<td class="num">'+detail.pipe.reduce((a,p)=>a+p.raExp,0)+'</td></tr>';
+
+  // Trend chart
+  const labels=trend.map(m=>m.label);
+  document.getElementById('trendRange').textContent = trend.length ? (trend[0].label+' – '+trend[trend.length-1].label) : '';
+  new Chart(document.getElementById('trendChart'),{
+    data:{labels,datasets:[
+      {type:'bar', label:'Total Due Back', data:trend.map(m=>m.back), backgroundColor:'rgba(91,180,216,.22)', borderColor:'rgba(91,180,216,.5)', borderWidth:1, order:3, barPercentage:.7, categoryPercentage:.8},
+      {type:'line', label:'Initial Assessments', data:trend.map(m=>m.ia), borderColor:C.gold, backgroundColor:C.gold, tension:.3, pointRadius:3, borderWidth:2.5, order:1},
+      {type:'line', label:'Reassessments', data:trend.map(m=>m.ra), borderColor:C.navy, backgroundColor:C.navy, tension:.3, pointRadius:3, borderWidth:2.5, order:2}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,font:{size:11}}}},
+      scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:11}}},x:{grid:{display:false},ticks:{font:{size:11}}}}}
+  });
+}
+
+async function boot(){
+  try{
+    const [curRows, histRows] = await Promise.all([ loadTab(TAB_CUR), loadTab(TAB_HIST) ]);
+    const detail = parseNursing(curRows);
+    if(!detail.nurses.length) throw new Error('No nurse rows found in the '+TAB_CUR+' tab.');
+    // history (2026) + any populated current-year (2027) months
+    let trend = parseMonthly(histRows, "'26");
+    const cur2027 = parseMonthly(curRows, "'27").filter(m=>m.ia>0||m.ra>0||m.back>0);
+    trend = trend.concat(cur2027);
+    render(detail, trend);
+    document.getElementById('status').style.display='none';
+    document.getElementById('page').style.display='block';
+  }catch(e){
+    const s=document.getElementById('status');
+    s.className='err';
+    s.innerHTML='Could not load live nursing data: '+e.message+
+      '<br><br>This usually means the Department Stats sheet is no longer shared as “anyone with the link can view,” or a tab was renamed. Reload to try again.';
+  }
+}
+requireAuth(boot);
+</script>
+</body>
+</html>
