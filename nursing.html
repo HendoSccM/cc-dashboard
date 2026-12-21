@@ -122,6 +122,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 .mini .m .mv{font-size:15px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;}
 .mini .m .ml{font-size:8.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);font-weight:700;margin-top:3px;}
 .mini .m.hot .mv{color:var(--red);} .mini .m.warn .mv{color:var(--amber);} .mini .m.ok .mv{color:var(--slate);}
+/* email button + modal */
+.email-btn{border:1px solid var(--border);background:#f8fafc;color:var(--navy);border-radius:7px;font-size:11px;font-weight:800;padding:4px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.email-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.ncard-name-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+#emailModal{position:fixed;inset:0;z-index:9000;background:rgba(9,29,66,.55);display:none;align-items:center;justify-content:center;padding:20px;}
+#emailModal.show{display:flex;}
+.em-card{background:#fff;border-radius:14px;width:100%;max-width:620px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden;}
+.em-head{background:linear-gradient(135deg,var(--navy-dk),var(--navy-lt));color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;}
+.em-head .t{font-size:14px;font-weight:800;}
+.em-head .s{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;}
+.em-x{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:7px;font-size:16px;cursor:pointer;}
+.em-x:hover{background:rgba(255,255,255,.3);}
+.em-body{padding:16px 20px;overflow-y:auto;}
+.em-field{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px;}
+.em-sub{font-size:13px;font-weight:700;color:var(--text);background:#f1f5f9;border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:12px;}
+#emBody{width:100%;min-height:300px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text-sm);resize:vertical;white-space:pre;}
+.em-foot{padding:12px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.em-foot .hint{font-size:11px;color:var(--muted);}
+.em-copy{background:var(--gold);color:var(--navy-dk);border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;}
+.em-copy:hover{filter:brightness(.95);}
+.em-copied{color:var(--green);font-weight:700;font-size:12px;}
 
 /* ── PIPELINE ── */
 .pipe-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
@@ -244,10 +265,30 @@ function requireAuth(onUnlock){
 
 </div>
 
+<div id="emailModal">
+  <div class="em-card">
+    <div class="em-head">
+      <div><div class="t" id="emTitle">Email</div><div class="s" id="emTo">Recipient: add the nurse's email in your mail app</div></div>
+      <button class="em-x" onclick="closeEmail()">&times;</button>
+    </div>
+    <div class="em-body">
+      <div class="em-field">Subject</div>
+      <div class="em-sub" id="emSub"></div>
+      <div class="em-field">Message</div>
+      <textarea id="emBody" readonly></textarea>
+    </div>
+    <div class="em-foot">
+      <span class="hint" id="emCopied">Copy this, then paste it into a new email to the nurse.</span>
+      <button class="em-copy" onclick="copyEmail()">Copy email</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const SHEET_ID='1HXYz9v9gU2HZ5wjaC5YKPxt1p9ReAPd3CyeuVvCA4hk';
 const TAB_CUR="Alliant Numbers '27";
 const TAB_HIST="Alliant Numbers '26";
+const TAB_RAW="Nursing Raw";
 const MSHORT=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTHKEY={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
 const C={navy:'#0e2a5c',gold:'#f5a623',sky:'#2f93c0',green:'#1a9e6e',red:'#d93025',amber:'#e8870d',purple:'#6b44c9',slate:'#94a3b8'};
@@ -266,6 +307,38 @@ function cellStr(c){if(!c)return '';return (c.f!=null?c.f:(c.v==null?'':c.v));}
 function tableToRows(t){return [t.cols.map(c=>c.label||'')].concat(t.rows.map(r=>(r.c||[]).map(cellStr)));}
 const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n;};
 const monIdx=s=>{const k=String(s||'').trim().toLowerCase().slice(0,3);return (k in MONTHKEY)?MONTHKEY[k]:-1;};
+function pdate(s){s=String(s||'').trim();let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return new Date(+m[3],+m[1]-1,+m[2]);const d=new Date(s);return isNaN(d)?null:d;}
+const TODAY=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());})();
+const daysFrom=d=>d?Math.round((d-TODAY)/86400000):null;
+function fmtDate(d){if(!d)return '';return (d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear();}
+
+// ── PARSE NURSING RAW → per-nurse overdue / upcoming member lists ──
+// Columns: 0 Case# | 1 Member | 2 Staff | 3 Due Date | 4 Certified Through | 5 Nurse | 6 Type | 7 Stage
+// Only rows still "with the nurse" (Stage = Nurse). IA keyed on Due Date, RA on Certified Through.
+function parseRaw(rows){
+  const by={};
+  const get=n=>{ if(!by[n]) by[n]={iaOverdue:[],iaDue:[],raExpired:[],raExpiring:[]}; return by[n]; };
+  for(let i=1;i<rows.length;i++){
+    const r=rows[i];
+    const nurse=String(r[5]||'').trim(); const stage=String(r[7]||'').trim(); const type=String(r[6]||'').trim();
+    if(!nurse || stage!=='Nurse') continue;
+    const member=String(r[1]||'').trim(); const cs=String(r[0]||'').trim();
+    if(type==='IA'){
+      const d=pdate(r[3]); const dd=daysFrom(d);
+      if(dd==null) continue;
+      if(dd<0) get(nurse).iaOverdue.push({member,cs,date:fmtDate(d),days:dd});
+      else if(dd<=7) get(nurse).iaDue.push({member,cs,date:fmtDate(d),days:dd});
+    } else if(type==='RA'){
+      const d=pdate(r[4]); const dd=daysFrom(d);
+      if(dd==null) continue;
+      if(dd<0) get(nurse).raExpired.push({member,cs,date:fmtDate(d),days:dd});
+      else if(dd<=45) get(nurse).raExpiring.push({member,cs,date:fmtDate(d),days:dd});
+    }
+  }
+  // sort each list most-urgent first
+  Object.values(by).forEach(o=>{['iaOverdue','iaDue','raExpired','raExpiring'].forEach(k=>o[k].sort((a,b)=>a.days-b.days));});
+  return by;
+}
 
 // ── PARSE LIVE NURSING DETAIL ('27) ────────────────────────
 // 0 Nurse | 1 Caseload | 2 IA Total | 3 IA Due ≤7 | 4 IA Due/Overdue
@@ -305,7 +378,7 @@ function statusOf(n){
 }
 function attn(n){ return n.raExp*6 + n.iaOvd*4 + n.ra2wk*3 + n.ra30*2 + n.ra45*1 + n.iaDue7*1.5; }
 
-let NURSES=[], MAXCASE=1;
+let NURSES=[], MAXCASE=1, CURVIEW=[], ASOF_LABEL='';
 function pct(n,d){ return d>0?Math.round(n/d*100):0; }
 
 function renderHero(detail){
@@ -385,11 +458,12 @@ function nurseCard(n,idx){
    '<div class="detail-grp"><div class="gh">Reassessments (certification window)</div><div class="mini">'+
      mi('ok',n.raTotal,'Total')+mi(n.ra45>0?'warn':'ok',n.ra45,'31–45d')+mi(n.ra30>0?'warn':'ok',n.ra30,'15–30d')+mi(n.ra2wk>0?'hot':'ok',n.ra2wk,'0–14d')+mi(n.raExp>0?'hot':'ok',n.raExp,'Expired')+'</div></div>';
   return '<div class="ncard st-'+st+'" data-i="'+idx+'" onclick="this.classList.toggle(\'open\')">'+
-    '<div class="ncard-top"><div class="ncard-name"><span class="dot"></span>'+n.name+'</div>'+
+    '<div class="ncard-top"><div class="ncard-name-wrap"><div class="ncard-name"><span class="dot"></span>'+n.name+'</div>'+
+      '<button class="email-btn" onclick="event.stopPropagation();openEmail('+idx+')" title="Draft an overdue-assessment email for '+n.name+'">✉ Email</button></div>'+
       '<div class="ncard-case"><b>'+n.caseload+'</b><span>caseload</span></div></div>'+
     bar+
     '<div class="pillrow">'+pills.join('')+'</div>'+
-    '<div class="ncard-foot"><span>'+n.iaTotal+' IA · '+n.raTotal+' RA</span><span class="chev">▾ details</span></div>'+
+    '<div class="ncard-foot"><span>'+n.iaTotal+' IA · '+n.raTotal+' RA</span><span><span class="chev">▾</span> details</span></div>'+
     '<div class="ncard-detail">'+detail+'</div>'+
   '</div>';
 }
@@ -398,8 +472,97 @@ function renderGrid(sort){
   if(sort==='caseload') arr.sort((a,b)=>b.caseload-a.caseload);
   else if(sort==='name') arr.sort((a,b)=>a.name.localeCompare(b.name));
   else arr.sort((a,b)=>attn(b)-attn(a)||b.caseload-a.caseload);
+  CURVIEW = arr;
   document.getElementById('ngrid').innerHTML = arr.map((n,i)=>nurseCard(n,i)).join('');
 }
+
+// ── EMAIL GENERATOR ──
+function firstName(full){ return String(full||'').trim().split(/\s+/)[0]||'there'; }
+// Week index so the wording/subject rotates each week (stable within a week, so everyone you
+// email in the same week gets matching phrasing; next week it changes).
+function weekIdx(){ return Math.floor((TODAY - new Date(TODAY.getFullYear(),0,1)) / (7*86400000)); }
+function replyByDate(){ let d=(5-TODAY.getDay()+7)%7; if(d===0) d=7; const b=new Date(TODAY.getTime()+d*86400000); return fmtDate(b); }
+// 6 rotating wording sets. The ASK and the member lists stay identical for clarity; only the
+// subject, greeting line and sign-off change so repeat emails don't read the same.
+const EMAIL_VARIANTS=[
+  {subj:'Assessment check-in — items needing your attention',
+   open:'Here’s a quick status of the assessments on your caseload as of {asof}. A few need attention — overdue first.',
+   close:'Please reply by {by} with where each one stands. Appreciate you!'},
+  {subj:'Action needed: overdue & upcoming assessments',
+   open:'Checking in on your assessment caseload (as of {asof}). The items below need to move — let’s knock out the overdue ones first.',
+   close:'Can you reply by {by} with your plan for each? Thank you!'},
+  {subj:'Your weekly assessment status & next steps',
+   open:'Your assessment list as of {asof} is below. Thanks in advance for getting these scheduled and closed out.',
+   close:'A quick reply by {by} keeps our tracker accurate — thank you!'},
+  {subj:'Please review: assessments due on your caseload',
+   open:'Wanted to flag the assessments on your caseload that need action as of {asof}.',
+   close:'Please send me an update by {by}. Grateful for your help staying on top of these.'},
+  {subj:'Follow-up: scheduling your overdue & upcoming assessments',
+   open:'Following up on your assessment caseload as of {asof}. Here’s what’s outstanding.',
+   close:'Let me know your plan by {by}. Thanks so much!'},
+  {subj:'Assessment update — a few to close out',
+   open:'Here’s the latest on your assessments as of {asof}. Let’s get these wrapped up.',
+   close:'Please reply by {by} with status on each. Thank you!'}
+];
+const ALLCLEAR_VARIANTS=[
+  'Quick check on your assessment caseload as of {asof}: everything is current — nothing overdue or coming due. Thank you for staying on top of it!',
+  'Great news — as of {asof}, you have no overdue or upcoming assessments flagged. Thanks for keeping your caseload current!',
+  'Checked your caseload as of {asof} and everything looks caught up — no action needed right now. Appreciate you!'
+];
+function emailFor(n){
+  const e=n.email||{iaOverdue:[],iaDue:[],raExpired:[],raExpiring:[]};
+  const v=EMAIL_VARIANTS[weekIdx()%EMAIL_VARIANTS.length];
+  const by=replyByDate();
+  const overdueN=e.iaOverdue.length+e.raExpired.length;
+  const soonN=e.iaDue.length+e.raExpiring.length;
+  const sep='--------------------------------------------';
+  const row=(it,n,kind)=>{
+    const p='  '+n+'. '+it.member+'  (Case #'+it.cs+')';
+    if(kind==='ia-ovd') return p+'\n       Initial assessment — was due '+it.date+'  ('+Math.abs(it.days)+' day'+(Math.abs(it.days)===1?'':'s')+' OVERDUE)';
+    if(kind==='ia-due') return p+'\n       Initial assessment — due '+it.date+'  (in '+it.days+' day'+(it.days===1?'':'s')+')';
+    if(kind==='ra-exp') return p+'\n       Reassessment — certification EXPIRED '+it.date+'  ('+Math.abs(it.days)+' day'+(Math.abs(it.days)===1?'':'s')+' ago)';
+    return p+'\n       Reassessment — certified through '+it.date+'  ('+it.days+' day'+(it.days===1?'':'s')+' left)';
+  };
+  if(overdueN+soonN===0){
+    const ac=ALLCLEAR_VARIANTS[weekIdx()%ALLCLEAR_VARIANTS.length].replace('{asof}',ASOF_LABEL);
+    return {subject:'Assessment check-in — all caught up', body:'Hi '+firstName(n.name)+',\n\n'+ac+'\n\nThanks,\nHaddon'};
+  }
+  let b='Hi '+firstName(n.name)+',\n\n'+v.open.replace('{asof}',ASOF_LABEL)+'\n\nPlease reply with an update on the members below.\n\n';
+  if(overdueN>0){
+    b+='>> OVERDUE — COMPLETE ASAP ('+overdueN+')\n'+sep+'\n';
+    let i=0;
+    e.iaOverdue.forEach(it=>b+=row(it,++i,'ia-ovd')+'\n');
+    e.raExpired.forEach(it=>b+=row(it,++i,'ra-exp')+'\n');
+    b+='\n';
+  }
+  if(soonN>0){
+    b+='>> COMING DUE — SCHEDULE NOW ('+soonN+')\n'+sep+'\n';
+    let i=0;
+    e.iaDue.forEach(it=>b+=row(it,++i,'ia-due')+'\n');
+    e.raExpiring.forEach(it=>b+=row(it,++i,'ra-soon')+'\n');
+    b+='\n';
+  }
+  b+=v.close.replace('{by}',by)+'\n\nThanks,\nHaddon';
+  return {subject:v.subj, body:b};
+}
+function openEmail(i){
+  const n=CURVIEW[i]; if(!n) return;
+  const out=emailFor(n);
+  document.getElementById('emTitle').textContent='Email · '+n.name;
+  document.getElementById('emSub').textContent=out.subject;
+  document.getElementById('emBody').value=out.body;
+  document.getElementById('emCopied').textContent='Copy this, then paste it into a new email to '+firstName(n.name)+'.';
+  document.getElementById('emailModal').classList.add('show');
+}
+function closeEmail(){ document.getElementById('emailModal').classList.remove('show'); }
+function copyEmail(){
+  const ta=document.getElementById('emBody');
+  const done=()=>{ document.getElementById('emCopied').innerHTML='<span class="em-copied">✓ Copied — paste into a new email</span>'; };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();document.execCommand('copy');done();}); }
+  else { ta.select(); document.execCommand('copy'); done(); }
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeEmail(); });
+document.addEventListener('click',e=>{ if(e.target&&e.target.id==='emailModal') closeEmail(); });
 
 function renderPipe(pipe){
   document.getElementById('pipeRow').innerHTML = pipe.map(p=>{
@@ -429,11 +592,15 @@ function renderTrend(trend){
 
 async function boot(){
   try{
-    const [curRows, histRows] = await Promise.all([ loadTab(TAB_CUR), loadTab(TAB_HIST) ]);
+    const [curRows, histRows, rawRows] = await Promise.all([ loadTab(TAB_CUR), loadTab(TAB_HIST), loadTab(TAB_RAW).catch(()=>null) ]);
     const detail = parseNursing(curRows);
     if(!detail.nurses.length) throw new Error('No nurse rows found in the '+TAB_CUR+' tab.');
     NURSES = detail.nurses;
     MAXCASE = Math.max.apply(null, NURSES.map(n=>n.caseload).concat([1]));
+    ASOF_LABEL = detail.asOf || fmtDate(TODAY);
+    // attach each nurse's overdue / upcoming member lists (from Nursing Raw) for the email generator
+    const rawBy = rawRows ? parseRaw(rawRows) : {};
+    NURSES.forEach(n=>{ n.email = rawBy[n.name] || {iaOverdue:[],iaDue:[],raExpired:[],raExpiring:[]}; });
     document.getElementById('asof').textContent = detail.asOf ? ('As of '+detail.asOf) : 'Live from sheet';
 
     const T = renderHero(detail);
