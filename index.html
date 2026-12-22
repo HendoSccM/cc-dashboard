@@ -260,6 +260,31 @@ function requireAuth(onUnlock){
   if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
 }
 </script>
+<style>
+.supbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.supbtn{border:1px solid #e2e8f0;background:#fff;color:#475569;font-size:14px;font-weight:800;padding:9px 18px;border-radius:999px;cursor:pointer;}
+.supbtn:hover{border-color:#0e2a5c;color:#0e2a5c;}
+.supbtn.on{background:#0e2a5c;border-color:#0e2a5c;color:#fff;box-shadow:0 4px 12px rgba(14,42,92,.25);}
+.rings{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;}
+.rcard{display:flex;align-items:center;gap:26px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px 26px;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.rcard.navy{background:linear-gradient(150deg,#091d42,#1a3a78);border:none;color:#fff;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.rsvg{flex:none;width:200px;} .rsvg svg{width:100%;height:auto;display:block;}
+.rleg{flex:1;min-width:0;}
+.rleg .rt{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;margin-bottom:8px;}
+.rcard.navy .rt{color:rgba(255,255,255,.6);}
+.rl{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:13.5px;font-weight:600;}
+.rcard.navy .rl{border-bottom-color:rgba(255,255,255,.12);}
+.rl:last-child{border-bottom:none;}
+.rl .sw{width:12px;height:12px;border-radius:4px;flex:none;}
+.rl span.lb{flex:1;}
+.rl b{font-size:20px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;}
+.rl em{font-style:normal;font-size:11px;color:#94a3b8;width:38px;text-align:right;}
+.rcard.navy .rl em{color:rgba(255,255,255,.55);}
+.rl.sep{margin-top:6px;border-top:2px solid #e2e8f0;padding-top:11px;}
+@media(max-width:1000px){.rings{grid-template-columns:1fr;}}
+@media(max-width:560px){.rcard{flex-direction:column;align-items:stretch;}.rsvg{margin:0 auto;}}
+.rings{margin-bottom:18px;}.rcard{color:#0f172a;}.rsvg svg text{font-family:inherit;}
+</style>
 </head>
 <body>
 
@@ -297,7 +322,11 @@ function requireAuth(onUnlock){
 <div id="status">Loading live data from the Department Stats sheet&hellip;</div>
 
 <div id="dash" style="display:none">
-  <div class="cards" id="cards"></div>
+  <div class="supbar" id="supBar"></div>
+  <div class="rings">
+    <div class="rcard navy"><div class="rsvg" id="cRing"></div><div class="rleg" id="cLeg"></div></div>
+    <div class="rcard"><div class="rsvg" id="sRing"></div><div class="rleg" id="sLeg"></div></div>
+  </div>
 
   <div class="tabs">
     <div class="tab-btn active" onclick="switchTab('perf',this)">&#128202; Monthly Accountability</div>
@@ -549,26 +578,35 @@ function renderHeader(){
   document.getElementById('weekLabel').textContent = 'Week '+WEEK_N+' of '+DATA_MONTH.split(' ')[0];
 }
 
+let SUP_SEL=-1;   // -1 = all teams, otherwise index into CC_DATA
+function pickSup(i){ SUP_SEL=i; renderCards(); renderPerf(); }
+function donut(segs,big,small,dark){ const R=74, CIRC=2*Math.PI*R, tot=segs.reduce((a,s)=>a+s[0],0)||1; let off=0, s='<svg viewBox="0 0 200 200" role="img" aria-label="'+big+' '+small+'"><circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+(dark?'rgba(255,255,255,.12)':'#eef2f7')+'" stroke-width="22"/>';
+  segs.forEach(g=>{ if(g[0]<=0) return; const len=g[0]/tot*CIRC; s+='<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+g[1]+'" stroke-width="22" stroke-dasharray="'+Math.max(0,len-2)+' '+(CIRC-len+2)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 100 100)"><title>'+g[2]+': '+g[0]+'</title></circle>'; off+=len; });
+  return s+'<text x="100" y="100" text-anchor="middle" font-size="38" font-weight="800" fill="'+(dark?'#fff':'#0f172a')+'">'+big+'</text><text x="100" y="121" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" fill="'+(dark?'rgba(255,255,255,.7)':'#94a3b8')+'">'+small+'</text></svg>'; }
+function legRow(col,label,val,tot,cls){ return '<div class="rl'+(cls?' '+cls:'')+'"><span class="sw" style="background:'+col+'"></span><span class="lb">'+label+'</span><b>'+val+'</b><em>'+(tot?Math.round(val/tot*100)+'%':'')+'</em></div>'; }
+// Top of page: supervisor buttons + two rings (all teams, or the one supervisor picked).
 function renderCards(){
-  let ts=0,tc=0,to=0,tp=0,behind=0,risk=0,on=0;
-  CC_DATA.forEach(s=>s.team.forEach(cc=>{
-    ts+=(cc.starting||0); tc+=(cc.completed||0); to+=(cc.overdue||0); tp+=(cc.pending||0);
-    const {st}=calc(cc);
-    if(st==='behind')behind++; else if(st==='risk')risk++; else on++;
-  }));
-  const done = tc + tp; const pct = ts ? Math.round(done/ts*100) : 0;
-  document.getElementById('cards').innerHTML=`
-    <div class="card blue"><div class="cl">Total ${DATA_MONTH.split(' ')[0]} CPRs</div><div class="cv">${ts}</div><div class="cs">Starting load across all CCs</div></div>
-    <div class="card green"><div class="cl">Total Completed CPRs</div><div class="cv">${done} <span style="font-size:17px;color:#16a34a;font-weight:800">· ${pct}%</span></div><div class="cs">${pct}% of the ${ts} ${DATA_MONTH.split(' ')[0]} load · incl. ${tp} pending docs</div></div>
-    <div class="card red"><div class="cl">Behind / At Risk</div><div class="cv">${behind+risk}</div><div class="cs">${behind} behind · ${risk} at risk · ${on} on track</div></div>
-    <div class="card amber"><div class="cl">Overdue Services</div><div class="cv">${to}</div><div class="cs">Prior-period services still open</div></div>
-    <div class="card purple"><div class="cl">Pending Documentation</div><div class="cv">${tp}</div><div class="cs">Visits done · paperwork outstanding</div></div>
-  `;
+  document.getElementById('supBar').innerHTML='<button class="supbtn'+(SUP_SEL<0?' on':'')+'" onclick="pickSup(-1)">All teams</button>'+
+    CC_DATA.map((t,i)=>'<button class="supbtn'+(i===SUP_SEL?' on':'')+'" onclick="pickSup('+i+')">'+t.supervisor+'</button>').join('');
+  let load=0,comp=0,pend=0,sched=0,need=0,ov=0; const n={on:0,risk:0,behind:0}; let ccs=0;
+  CC_DATA.forEach((t,i)=>{ if(SUP_SEL>=0&&SUP_SEL!==i) return; t.team.forEach(cc=>{
+    const {vr,st}=calc(cc), sc=Math.min(vr,cc.sch_wk1||0);
+    load+=(cc.starting||0); comp+=(cc.completed||0); pend+=(cc.pending||0); sched+=sc; need+=vr-sc; ov+=(cc.overdue||0);
+    if((cc.starting||0)>0){ ccs++; n[st]++; } }); });
+  const pct=load?Math.round((comp+pend)/load*100):0, mon=DATA_MONTH.split(' ')[0];
+  const C1=[[comp,'#34d399','Completed'],[pend,'#c4b5fd','Pending documentation'],[sched,'#60a5fa','Scheduled this week'],[need,'rgba(255,255,255,.28)','Need to schedule']];
+  document.getElementById('cRing').innerHTML=donut(C1,pct+'%','COMPLETE',true);
+  document.getElementById('cLeg').innerHTML='<div class="rt">'+load.toLocaleString()+' '+mon+' CPRs</div>'+C1.map(g=>legRow(g[1],g[2],g[0],load)).join('');
+  const C2=[[n.on,'#1a9e6e','On pace'],[n.risk,'#e8870d','At risk'],[n.behind,'#d93025','Behind']];
+  document.getElementById('sRing').innerHTML=donut(C2,n.on+'/'+ccs,'ON PACE',false);
+  document.getElementById('sLeg').innerHTML='<div class="rt">'+ccs+' coordinators</div>'+C2.map(g=>legRow(g[1],g[2],g[0],ccs)).join('')+
+    '<div class="rl sep"><span class="sw" style="background:#7f1d1d"></span><span class="lb">Overdue services</span><b style="color:#b91c1c">'+ov+'</b><em></em></div>';
 }
 
 function renderPerf(){
   let html='';
   CC_DATA.forEach((sg,si)=>{
+    if(SUP_SEL>=0&&SUP_SEL!==si) return;
     const col=SUP_COLORS[sg.supervisor]||'#555';
     const ts=sg.team.reduce((s,c)=>s+(c.starting||0),0);
     const to=sg.team.reduce((s,c)=>s+(c.overdue||0),0);

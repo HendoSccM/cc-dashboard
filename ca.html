@@ -125,6 +125,51 @@ function requireAuth(onUnlock){
   if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
 }
 </script>
+<style>
+.supbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.supbtn{border:1px solid #e2e8f0;background:#fff;color:#475569;font-size:14px;font-weight:800;padding:9px 18px;border-radius:999px;cursor:pointer;}
+.supbtn:hover{border-color:#0e2a5c;color:#0e2a5c;}
+.supbtn.on{background:#0e2a5c;border-color:#0e2a5c;color:#fff;box-shadow:0 4px 12px rgba(14,42,92,.25);}
+.rings{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;}
+.rcard{display:flex;align-items:center;gap:26px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px 26px;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.rcard.navy{background:linear-gradient(150deg,#091d42,#1a3a78);border:none;color:#fff;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.rsvg{flex:none;width:200px;} .rsvg svg{width:100%;height:auto;display:block;}
+.rleg{flex:1;min-width:0;}
+.rleg .rt{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;margin-bottom:8px;}
+.rcard.navy .rt{color:rgba(255,255,255,.6);}
+.rl{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:13.5px;font-weight:600;}
+.rcard.navy .rl{border-bottom-color:rgba(255,255,255,.12);}
+.rl:last-child{border-bottom:none;}
+.rl .sw{width:12px;height:12px;border-radius:4px;flex:none;}
+.rl span.lb{flex:1;}
+.rl b{font-size:20px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;}
+.rl em{font-style:normal;font-size:11px;color:#94a3b8;width:38px;text-align:right;}
+.rcard.navy .rl em{color:rgba(255,255,255,.55);}
+.rl.sep{margin-top:6px;border-top:2px solid #e2e8f0;padding-top:11px;}
+@media(max-width:1000px){.rings{grid-template-columns:1fr;}}
+@media(max-width:560px){.rcard{flex-direction:column;align-items:stretch;}.rsvg{margin:0 auto;}}
+.tcols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
+.tcard{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 2px 8px rgba(15,23,42,.05);overflow:hidden;}
+.thead{padding:16px 20px;color:#fff;}
+.thead .tn{font-size:17px;font-weight:800;}
+.thead .ts{font-size:12px;opacity:.85;margin-top:2px;}
+.thead .tb{height:8px;border-radius:4px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden;}
+.thead .tb i{display:block;height:100%;background:#fff;border-radius:4px;}
+.thead.gold{color:#091d42;} .thead.gold .ts{opacity:.8;} .thead.gold .tb{background:rgba(9,29,66,.18);} .thead.gold .tb i{background:#091d42;}
+.arow{padding:13px 20px;border-bottom:1px solid #f1f5f9;}
+.arow:last-child{border-bottom:none;}
+.a1{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.a1 .an{font-size:15px;font-weight:800;}
+.a1 .ap{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;}
+.abar{height:9px;border-radius:5px;background:#eef2f7;margin:7px 0 6px;overflow:hidden;}
+.abar i{display:block;height:100%;border-radius:5px;}
+.atp{font-size:12.5px;color:#374151;line-height:1.4;}
+.achip{display:inline-flex;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:800;color:#fff;margin-left:8px;vertical-align:middle;}
+.solo{margin-top:14px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 20px;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.solo b{color:#0f172a;}
+@media(max-width:900px){.tcols{grid-template-columns:1fr;}}
+.rcard{color:#0f172a;margin-bottom:18px;}.rcard.navy{color:#fff;}.tcard,.solo{color:#0f172a;}.reg{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#64748b;background:#f1f5f9;border-radius:999px;padding:2px 8px;margin-left:6px;}
+</style>
 </head>
 <body>
 
@@ -159,7 +204,8 @@ function requireAuth(onUnlock){
   <span style="color:#475569">Completed calls &amp; pending docs both count as handled.</span>
 </div>
 
-<div class="cards" id="cards"></div>
+<div class="supbar" id="supBar"></div>
+<div class="rcard navy" style="max-width:760px"><div class="rsvg" id="cRing"></div><div class="rleg" id="cLeg"></div></div>
 
 <div class="tabs">
   <div class="tab-btn active" onclick="switchTab('perf',this)">📊 Monthly Accountability</div>
@@ -188,7 +234,7 @@ function requireAuth(onUnlock){
 const SHEET_ID='1HXYz9v9gU2HZ5wjaC5YKPxt1p9ReAPd3CyeuVvCA4hk';
 const TAB_DEPT="CA Department '26";
 const TAB_HTR="CA - Hard to Reach";
-const BLOCK_COLOR={Jose:'#1e6fa8', Adijat:'#6d28d9'};
+const BLOCK_COLOR={Jose:'#0e2a5c', Adijat:'#5bb4d8'};
 // Communications-analyst teams (supervisors Adijat & Jose). Names match the CA Department tab.
 const CA_TEAMS=[
   {sup:'Adijat', members:['Leury','Leigniz','Rica','Mikaela','Liezel']},
@@ -295,16 +341,21 @@ function renderHead(){
   document.getElementById('lastUpdated').textContent=TODAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
   document.getElementById('weekLabel').textContent='Week '+WEEK_N+' of '+DATA_MONTH.split(' ')[0];
 }
+let SUP_SEL=-1;   // -1 = all teams, otherwise index into CA_TEAMS
+function pickSup(i){ SUP_SEL=i; renderCards(); renderPerf(); }
+function teamOf(t){ return t.members.map(n=>CA.find(a=>a.name===n)).filter(Boolean); }
+function donut(segs,big,small){ const R=74, CIRC=2*Math.PI*R, tot=segs.reduce((a,s)=>a+s[0],0)||1; let off=0, s='<svg viewBox="0 0 200 200" role="img" aria-label="'+big+' '+small+'"><circle cx="100" cy="100" r="'+R+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="22"/>';
+  segs.forEach(g=>{ if(g[0]<=0) return; const len=g[0]/tot*CIRC; s+='<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+g[1]+'" stroke-width="22" stroke-dasharray="'+Math.max(0,len-2)+' '+(CIRC-len+2)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 100 100)"><title>'+g[2]+': '+g[0]+'</title></circle>'; off+=len; });
+  return s+'<text x="100" y="100" text-anchor="middle" font-size="38" font-weight="800" fill="#fff">'+big+'</text><text x="100" y="121" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" fill="rgba(255,255,255,.7)">'+small+'</text></svg>'; }
+// Top of page: team buttons + one ring. "All teams" = every analyst on the sheet (incl. Laxnier); a team button = that team only.
 function renderCards(){
-  let ts=0,tc=0,to=0,tp=0,behind=0,risk=0,on=0;
-  CA.forEach(a=>{ts+=a.starting;tc+=a.completed;to+=a.overdue;tp+=a.pending;if(a.solo)return;const {st}=calc(a);if(st==='behind')behind++;else if(st==='risk')risk++;else on++;});
-  const done=tc+tp; const pct=ts?Math.round(done/ts*100):0;
-  document.getElementById('cards').innerHTML=
-    `<div class="card blue"><div class="cl">Total ${DATA_MONTH.split(' ')[0]} MCs</div><div class="cv">${ts.toLocaleString()}</div><div class="cs">Member calls assigned this month</div></div>`+
-    `<div class="card green"><div class="cl">Total Completed MCs</div><div class="cv">${done.toLocaleString()} <span style="font-size:17px;color:#16a34a;font-weight:800">· ${pct}%</span></div><div class="cs">${pct}% of the ${ts.toLocaleString()} ${DATA_MONTH.split(' ')[0]} load · incl. ${tp} pending docs</div></div>`+
-    `<div class="card red"><div class="cl">Behind / At Risk</div><div class="cv">${behind+risk}</div><div class="cs">${behind} behind · ${risk} at risk · ${on} on track</div></div>`+
-    `<div class="card amber"><div class="cl">Overdue Services</div><div class="cv">${to}</div><div class="cs">Prior-period services still open</div></div>`+
-    `<div class="card purple"><div class="cl">Pending Documentation</div><div class="cv">${tp}</div><div class="cs">Calls done · paperwork outstanding</div></div>`;
+  document.getElementById('supBar').innerHTML='<button class="supbtn'+(SUP_SEL<0?' on':'')+'" onclick="pickSup(-1)">All teams</button>'+
+    CA_TEAMS.map((t,i)=>'<button class="supbtn'+(i===SUP_SEL?' on':'')+'" onclick="pickSup('+i+')">'+t.sup+'</button>').join('');
+  const L=SUP_SEL<0?CA:teamOf(CA_TEAMS[SUP_SEL]), sum=f=>L.reduce((x,a)=>x+(a[f]||0),0);
+  const tot=sum('starting'), comp=sum('completed'), pend=sum('pending'), left=Math.max(0,tot-comp-pend), pct=tot?Math.round((comp+pend)/tot*100):0;
+  const C1=[[comp,'#34d399','Completed'],[pend,'#c4b5fd','Pending documentation'],[left,'rgba(255,255,255,.28)','Left to call']];
+  document.getElementById('cRing').innerHTML=donut(C1,pct+'%','COMPLETE');
+  document.getElementById('cLeg').innerHTML='<div class="rt">'+tot.toLocaleString()+' '+DATA_MONTH.split(' ')[0]+' member calls</div>'+C1.map(g=>'<div class="rl"><span class="sw" style="background:'+g[1]+'"></span><span class="lb">'+g[2]+'</span><b>'+g[0].toLocaleString()+'</b><em>'+(tot?Math.round(g[0]/tot*100)+'%':'')+'</em></div>').join('');
 }
 function perfRow(a){
   const {left,tgt,handled,st}=calc(a);
@@ -346,38 +397,34 @@ const PERF_HEAD=`<thead><tr>
     <th>Overdue</th>
     <th style="min-width:190px">Month Status</th>
   </tr></thead>`;
+// Teams, kept simple for the meeting: one line of progress and one talking point per analyst.
+const STC={on:'#1a9e6e',risk:'#e8870d',behind:'#d93025',none:'#94a3b8'}, STL={on:'On track',risk:'At risk',behind:'Behind',none:'No load'};
+function talk(a,c){ if(c.st==='none') return 'No calls assigned this month.';
+  let m; if(c.st==='done') m='All calls made.';
+  else { const base='Averaging '+a.wavg+' a week; needs '+c.tgt+' a week to finish by the '+DEADLINE_ORD+'.';
+    m = c.st==='on' ? ('On track. '+base) : c.st==='risk' ? ('Slightly under pace. '+base) : ('Behind. '+base); }
+  if(a.pending>0) m+=' '+a.pending+' pending doc'+(a.pending===1?'':'s')+' to file.';
+  if(a.overdue>0) m+=' '+a.overdue+' overdue service'+(a.overdue===1?'':'s')+'.';
+  return m; }
+function teamCard(title,team,color,dark){ const order={behind:0,risk:1,on:2,done:3,none:4}, rows=team.map(a=>({a,c:calc(a)}));
+  const ts=team.reduce((x,a)=>x+a.starting,0), done=team.reduce((x,a)=>x+a.completed+a.pending,0), left=rows.reduce((x,r)=>x+r.c.left,0), pct=ts?Math.min(100,Math.round(done/ts*100)):0;
+  return '<div class="tcard"><div class="thead'+(dark?' gold':'')+'" style="background:'+color+'"><div class="a1"><span class="tn">'+title+'</span><span class="tn">'+pct+'%</span></div>'+
+    '<div class="ts">'+done.toLocaleString()+' of '+ts.toLocaleString()+' calls handled · '+left.toLocaleString()+' left to call</div><div class="tb"><i style="width:'+pct+'%"></i></div></div>'+
+    rows.sort((x,y)=>order[x.c.st]-order[y.c.st]||y.c.left-x.c.left).map(r=>{ const a=r.a, c=r.c, k=c.st==='done'?'on':c.st;
+      return '<div class="arow"><div class="a1"><span class="an">'+a.name+'<span class="achip" style="background:'+STC[k]+'">'+(c.st==='done'?'All called':STL[k])+'</span></span><span class="ap">'+c.handled+'% · '+c.left+' left</span></div>'+
+        '<div class="abar"><i style="width:'+c.handled+'%;background:'+STC[k]+'"></i></div><div class="atp">'+talk(a,c)+'</div></div>'; }).join('')+'</div>'; }
 function renderPerf(){
-  const used={};
-  let html='';
-  CA_TEAMS.forEach(t=>{
-    const team=t.members.map(n=>CA.find(a=>a.name===n)).filter(Boolean);
-    team.forEach(a=>used[a.name]=1);
-    if(!team.length) return;
-    const ts=team.reduce((s,a)=>s+a.starting,0);
-    const tp=team.reduce((s,a)=>s+a.pending,0);
-    const tcomp=team.reduce((s,a)=>s+a.completed,0);
-    const done=tcomp+tp; const pct=ts?Math.round(done/ts*100):0;
-    const bh=team.filter(a=>calc(a).st==='behind').length;
-    const col=BLOCK_COLOR[t.sup]||'#555';
-    html+=`<div class="htr-sup-head" style="margin-top:6px">
-        <span class="sup-tag" style="background:${col}">${t.sup}'s Team</span>
-        <span class="htr-cnt">${team.length} analysts · <strong>${ts.toLocaleString()}</strong> total MCs · <span style="color:#16a34a"><strong>${done.toLocaleString()}</strong> completed (${pct}%)</span>${bh>0?` · <span style="color:#991b1b;font-weight:800">⚠ ${bh} behind</span>`:''}</span>
-      </div>
-      <table class="acct-table" style="margin-bottom:22px">${PERF_HEAD}<tbody>${team.map(perfRow).join('')}</tbody></table>`;
-  });
-  // Any team-roster analyst not assigned to a team (and not a solo tracker) — surface, don't drop.
+  const used={}; let html='<div class="tcols">';
+  CA_TEAMS.forEach((t,i)=>{ const team=teamOf(t); team.forEach(a=>used[a.name]=1); if(!team.length||(SUP_SEL>=0&&SUP_SEL!==i)) return;
+    html+=teamCard(t.sup+'’s Team',team,BLOCK_COLOR[t.sup]||'#475569',t.sup==='Adijat'); });
+  // Any analyst on the sheet who is not on a team roster (and not tracked individually): surface, don't drop.
   const extra=CA.filter(a=>!used[a.name] && a.starting>0 && !a.solo);
-  if(extra.length){
-    html+=`<div class="htr-sup-head" style="margin-top:6px"><span class="sup-tag" style="background:#555">Unassigned</span><span class="htr-cnt">${extra.length} analyst${extra.length!==1?'s':''}</span></div>
-      <table class="acct-table" style="margin-bottom:22px">${PERF_HEAD}<tbody>${extra.map(perfRow).join('')}</tbody></table>`;
-  }
-  // Solo / individual trackers (listed below the sheet Total row, e.g. Laxnier) — show ONLY what they started
-  // the month with and where they are now. Their monthly total still rolls into the department cards above.
-  const solos=CA.filter(a=>a.solo);
-  if(solos.length){
-    html+=`<div class="htr-sup-head" style="margin-top:6px"><span class="sup-tag" style="background:#475569">Individual Tracking</span><span class="htr-cnt">${solos.length} analyst${solos.length!==1?'s':''} · totals included in the department cards above</span></div>
-      <table class="acct-table" style="margin-bottom:22px"><thead><tr><th style="text-align:left">Communications Analyst</th><th title="MCs this analyst started the month with">Started Month With</th><th title="Where they are right now">Current</th></tr></thead><tbody>${solos.map(a=>`<tr><td><span class="cc-name">${a.name}</span></td><td class="n-num" style="font-size:15px;font-weight:800">${a.starting.toLocaleString()}</td><td class="n-num" style="font-size:15px;font-weight:800;color:#0d6e6e">${a.current.toLocaleString()}</td></tr>`).join('')}</tbody></table>`;
-  }
+  if(extra.length && SUP_SEL<0) html+=teamCard('Unassigned',extra,'#475569',false);
+  html+='</div>';
+  // Individual trackers (listed below the sheet Total row, e.g. Laxnier): started vs now, with a bar.
+  if(SUP_SEL<0) html+=CA.filter(a=>a.solo).map(a=>{ const done=Math.max(0,a.starting-a.current), p=a.starting?Math.min(100,Math.round(done/a.starting*100)):0;
+    return '<div class="solo"><div class="a1"><span class="an">'+a.name+' <span class="reg">tracked individually</span></span><span class="ap">'+p+'% · '+a.current.toLocaleString()+' left</span></div>'+
+      '<div class="abar"><i style="width:'+p+'%;background:#2f93c0"></i></div><div class="atp">Started the month with <b>'+a.starting.toLocaleString()+'</b>, now at <b>'+a.current.toLocaleString()+'</b>. Included in the total above.</div></div>'; }).join('');
   document.getElementById('perfContent').innerHTML=html;
 }
 
