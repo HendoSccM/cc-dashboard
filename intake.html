@@ -6,82 +6,244 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Second Chance CM — Intake Department</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<title>Second Chance CM — Intake</title>
 <style>
 :root{
   color-scheme: light;
   --navy:#0e2a5c; --navy-dk:#091d42; --navy-lt:#1a3a78;
-  --gold:#f5a623; --gold-lt:#fdf1d8; --sky:#5bb4d8; --sky-lt:#edf6fb;
+  --gold:#f5a623; --gold-lt:#fdf1d8; --sky:#2f93c0; --sky-lt:#edf6fb;
   --green:#1a9e6e; --green-lt:#e6f7f1; --red:#d93025; --red-lt:#fdecea;
-  --amber:#e8870d; --amber-lt:#fef3e2; --purple:#6b44c9; --purple-lt:#f0ecfb;
-  --slate:#475569; --muted:#94a3b8; --border:#e2e8f0; --bg:#f1f4f8;
+  --amber:#e8870d; --amber-lt:#fef3e2; --yellow:#eab308; --yellow-lt:#fef9c3;
+  --purple:#6b44c9; --purple-lt:#f0ecfb;
+  --slate:#475569; --muted:#94a3b8; --border:#e2e8f0; --bg:#eef2f7;
   --card:#fff; --text:#0f172a; --text-sm:#374151;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;}
-
-/* department switcher bar */
 .dept-bar{background:var(--navy-dk);}
-.dept-bar-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:8px 28px;flex-wrap:wrap;}
+.dept-bar-inner{max-width:1480px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:8px 28px;flex-wrap:wrap;}
 .dept-brand{font-weight:800;font-size:12px;letter-spacing:.3px;color:rgba(255,255,255,.9);}
 .dept-links{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
 .dept-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:12px;font-weight:700;padding:5px 12px;border-radius:6px;}
 .dept-links a:hover{background:rgba(255,255,255,.12);color:#fff;}
 .dept-links a.active{background:var(--gold);color:var(--navy-dk);}
-.dept-links .soon{color:rgba(255,255,255,.4);font-size:11px;font-weight:600;padding:5px 10px;}
-
 .app-header{background:linear-gradient(135deg,var(--navy-dk) 0%,var(--navy-lt) 100%);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:64px;box-shadow:0 2px 8px rgba(0,0,0,.25);}
 .logo-wrap{display:flex;align-items:center;gap:14px;}
 .logo-img{height:38px;width:auto;background:#fff;padding:5px 9px;border-radius:8px;}
 .header-divider{width:1px;height:32px;background:rgba(255,255,255,.2);}
 .header-title-block h1{font-size:15px;font-weight:700;color:#fff;letter-spacing:.2px;}
 .header-title-block p{font-size:11px;color:rgba(255,255,255,.55);margin-top:1px;}
+.header-meta{display:flex;align-items:center;}
 .header-badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:5px 12px;font-size:11px;color:rgba(255,255,255,.8);font-weight:500;}
 .header-badge .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;}
-
-.page{padding:24px 28px 40px;max-width:1440px;margin:0 auto;}
-.section-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:24px 0 12px;display:flex;align-items:center;gap:8px;}
+.page{padding:22px 28px 48px;max-width:1480px;margin:0 auto;}
+.section-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:26px 0 12px;display:flex;align-items:center;gap:10px;}
 .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.section-label .tools{display:flex;gap:6px;}
 
-.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
-.kpi{background:var(--card);border-radius:10px;padding:18px 20px 16px;box-shadow:0 1px 4px rgba(0,0,0,.06);position:relative;overflow:hidden;border:1px solid var(--border);}
-.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
-.kpi.navy::before{background:var(--navy);} .kpi.gold::before{background:var(--gold);} .kpi.green::before{background:var(--green);}
-.kpi.red::before{background:var(--red);} .kpi.sky::before{background:var(--sky);} .kpi.purple::before{background:var(--purple);}
-.kpi-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:10px;}
-.kpi.navy .kpi-icon{background:#e8edf6;} .kpi.gold .kpi-icon{background:var(--gold-lt);} .kpi.green .kpi-icon{background:var(--green-lt);}
-.kpi.red .kpi-icon{background:var(--red-lt);} .kpi.sky .kpi-icon{background:var(--sky-lt);} .kpi.purple .kpi-icon{background:var(--purple-lt);}
-.kpi-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);}
-.kpi-value{font-size:28px;font-weight:800;color:var(--text);margin:4px 0 3px;line-height:1;letter-spacing:-1px;}
-.kpi-sub{font-size:11px;color:var(--muted);}
+/* ── HERO ── */
+.hero{display:grid;grid-template-columns:1.15fr 2fr;gap:16px;}
+.hero-left{background:linear-gradient(150deg,var(--navy-dk),var(--navy-lt));border-radius:16px;padding:22px 24px;color:#fff;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.hero-left::after{content:'';position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:rgba(245,166,35,.14);}
+.hero-case{font-size:52px;font-weight:800;line-height:1;letter-spacing:-2px;}
+.hero-case small{font-size:15px;font-weight:600;color:rgba(255,255,255,.65);letter-spacing:0;margin-left:6px;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.7);margin-top:2px;}
+.hero-split{display:flex;gap:22px;margin-top:20px;}
+.hero-split .hs{flex:1;}
+.hero-split .hs .n{font-size:24px;font-weight:800;line-height:1;}
+.hero-split .hs .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.6);margin-top:4px;font-weight:700;}
+.hero-split .hs .l b{color:var(--gold);}
+.hero-right{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.stat .ring{position:absolute;right:14px;top:14px;}
+.stat-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+.stat-value{font-size:30px;font-weight:800;letter-spacing:-1px;margin:6px 0 2px;line-height:1;}
+.stat-sub{font-size:11px;color:var(--muted);}
+.stat.red .stat-value{color:var(--red);} .stat.amber .stat-value{color:var(--amber);}
+.stat.green .stat-value{color:var(--green);} .stat.purple .stat-value{color:var(--purple);}
+.stat.navy .stat-value{color:var(--navy);} .stat.sky .stat-value{color:var(--sky);}
 
-.card{background:var(--card);border-radius:10px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.06);padding:20px 22px;}
+/* ── CARD / PANELS ── */
+.card{background:var(--card);border-radius:14px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.05);padding:20px 22px;}
 .card-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:var(--slate);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;}
 .card-title span{font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);}
-.chart-grid-1{margin-bottom:16px;}
-.chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
 .chart-wrap{position:relative;}
+.note{font-size:11px;color:var(--muted);margin-top:10px;}
 
-.tbl-wrap{overflow-x:auto;}
-table{width:100%;border-collapse:collapse;font-size:13px;}
-thead tr{background:#f8fafc;}
-th{text-align:left;padding:9px 12px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
-td{padding:9px 12px;border-bottom:1px solid #f1f5f9;color:var(--text-sm);vertical-align:middle;}
-tr:last-child td{border-bottom:none;}
-tbody tr:hover td{background:#fafbff;}
-td.num{font-variant-numeric:tabular-nums;font-weight:600;}
-td.primary{font-weight:600;color:var(--text);}
-.minibar{display:flex;align-items:center;gap:8px;min-width:90px;}
-.mbar-bg{flex:1;height:5px;border-radius:999px;background:#e9ecef;}
-.mbar-fill{height:5px;border-radius:999px;}
-.mbar-lbl{font-size:11px;color:var(--muted);min-width:28px;font-weight:600;}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.note{font-size:11px;color:var(--muted);margin-top:6px;}
+/* ── STACKED STATUS BARS ── */
+.statusgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+.sbar-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;}
+.sbar-head .t{font-size:13px;font-weight:800;color:var(--text);}
+.sbar-head .t small{font-weight:600;color:var(--muted);font-size:11px;margin-left:6px;}
+.sbar-head .att{font-size:11px;font-weight:800;}
+.sbar{display:flex;height:26px;border-radius:7px;overflow:hidden;background:#f1f5f9;box-shadow:inset 0 0 0 1px rgba(0,0,0,.03);}
+.sbar .seg{height:100%;transition:flex .4s;min-width:0;}
+.sbar .seg:hover{filter:brightness(.92);}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;}
+.legend .li{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-sm);font-weight:600;}
+.legend .sw{width:11px;height:11px;border-radius:3px;}
+.legend .li b{font-variant-numeric:tabular-nums;}
+
+/* ── NURSE CARD GRID ── */
+.seg-toggle{display:inline-flex;background:#e2e8f0;border-radius:8px;padding:3px;gap:2px;}
+.seg-toggle button{border:none;background:transparent;font-size:11px;font-weight:700;color:var(--slate);padding:5px 11px;border-radius:6px;cursor:pointer;}
+.seg-toggle button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
+.ncard{background:var(--card);border:1px solid var(--border);border-left:5px solid var(--muted);border-radius:12px;padding:14px 16px;box-shadow:0 1px 4px rgba(15,23,42,.05);cursor:pointer;transition:box-shadow .15s,transform .15s;}
+.ncard:hover{box-shadow:0 6px 18px rgba(15,23,42,.1);transform:translateY(-1px);}
+.ncard.st-red{border-left-color:var(--red);} .ncard.st-amber{border-left-color:var(--amber);} .ncard.st-green{border-left-color:var(--green);}
+.ncard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.ncard-name{font-size:14px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:7px;}
+.ncard-name .dot{width:9px;height:9px;border-radius:50%;flex:none;}
+.st-red .dot{background:var(--red);} .st-amber .dot{background:var(--amber);} .st-green .dot{background:var(--green);}
+.ncard-case{text-align:right;line-height:1;}
+.ncard-case b{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+.ncard-case span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;margin-top:2px;}
+.loadbar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#eef2f7;margin:12px 0 10px;}
+.loadbar .seg{height:100%;}
+.loadbar .ia{background:var(--gold);} .loadbar .ra{background:var(--navy-lt);}
+.loadbar .ovd{background:var(--red);} .loadbar .exp{background:#7f1d1d;} .loadbar .soon{background:var(--amber);}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px;min-height:22px;}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;}
+.pill.r{background:var(--red-lt);color:#991b1b;} .pill.a{background:var(--amber-lt);color:#9a3412;}
+.pill.y{background:var(--yellow-lt);color:#854d0e;} .pill.x{background:#fde8e8;color:#7f1d1d;}
+.pill.g{background:var(--green-lt);color:#166534;}
+.ncard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:10.5px;color:var(--muted);font-weight:600;}
+.ncard-foot .chev{transition:transform .2s;}
+.ncard.open .ncard-foot .chev{transform:rotate(180deg);}
+.ncard-detail{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);}
+.ncard.open .ncard-detail{display:block;}
+.detail-grp{margin-bottom:10px;}
+.detail-grp:last-child{margin-bottom:0;}
+.detail-grp .gh{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:5px;}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:6px;}
+.mini .m{background:#f8fafc;border:1px solid var(--border);border-radius:7px;padding:5px 4px;text-align:center;}
+.mini .m .mv{font-size:15px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;}
+.mini .m .ml{font-size:8.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);font-weight:700;margin-top:3px;}
+.mini .m.hot .mv{color:var(--red);} .mini .m.warn .mv{color:var(--amber);} .mini .m.ok .mv{color:var(--slate);}
+/* email button + modal */
+.email-btn{border:1px solid var(--border);background:#f8fafc;color:var(--navy);border-radius:7px;font-size:11px;font-weight:800;padding:4px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.email-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.ncard-name-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+#emailModal{position:fixed;inset:0;z-index:9000;background:rgba(9,29,66,.55);display:none;align-items:center;justify-content:center;padding:20px;}
+#emailModal.show{display:flex;}
+.em-card{background:#fff;border-radius:14px;width:100%;max-width:620px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden;}
+.em-head{background:linear-gradient(135deg,var(--navy-dk),var(--navy-lt));color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;}
+.em-head .t{font-size:14px;font-weight:800;}
+.em-head .s{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;}
+.em-x{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:7px;font-size:16px;cursor:pointer;}
+.em-x:hover{background:rgba(255,255,255,.3);}
+.em-body{padding:16px 20px;overflow-y:auto;}
+.em-field{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px;}
+.em-sub{font-size:13px;font-weight:700;color:var(--text);background:#f1f5f9;border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:12px;}
+#emBody{width:100%;min-height:300px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text-sm);resize:vertical;white-space:pre;}
+.em-foot{padding:12px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.em-foot .hint{font-size:11px;color:var(--muted);}
+.em-copy{background:var(--gold);color:var(--navy-dk);border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;}
+.em-copy:hover{filter:brightness(.95);}
+.em-copied{color:var(--green);font-weight:700;font-size:12px;}
+/* at-risk reassessments + copyable IDs */
+.risk-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.risk-filter{display:inline-flex;background:#e2e8f0;border-radius:8px;padding:3px;gap:2px;}
+.risk-filter button{border:none;background:transparent;font-size:11px;font-weight:700;color:var(--slate);padding:5px 11px;border-radius:6px;cursor:pointer;}
+.risk-filter button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.copyall{border:1px solid var(--border);background:#f8fafc;color:var(--navy);border-radius:7px;font-size:11px;font-weight:800;padding:6px 11px;cursor:pointer;}
+.copyall:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.risk-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.risk-tbl th{text-align:left;padding:8px 10px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;background:#f8fafc;z-index:1;}
+.risk-tbl td{padding:8px 10px;border-bottom:1px solid #f1f5f9;color:var(--text-sm);vertical-align:middle;}
+.risk-tbl tr:hover td{background:#fafbff;}
+.risk-tbl td.mem{font-weight:700;color:var(--text);}
+.idcell{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;color:var(--navy);background:#eef2fb;border:1px solid #dbe3f4;border-radius:6px;padding:3px 8px;cursor:pointer;transition:background .12s;}
+.idcell:hover{background:var(--navy);color:#fff;}
+.idcell .ic{font-size:11px;opacity:.6;}
+.idcell.copied{background:var(--green-lt);color:#166534;border-color:#bbf7d0;}
+.dayscell{font-variant-numeric:tabular-nums;font-weight:800;}
+.dayscell.exp{color:var(--red);} .dayscell.soon{color:var(--amber);} .dayscell.ok{color:var(--slate);}
+.rk{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;}
+.rk.exp{background:#fde8e8;color:#7f1d1d;} .rk.d14{background:var(--amber-lt);color:#9a3412;} .rk.d30{background:#fef3c7;color:#92400e;} .rk.d45{background:var(--yellow-lt);color:#854d0e;}
+.rrow{padding:7px 0;border-bottom:1px solid #f1f5f9;}
+.rrow:last-child{border-bottom:none;}
+.rrow .r1{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.rrow .rn{font-size:12.5px;font-weight:700;color:var(--text);}
+.rrow .r2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:4px;}
+.trend-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+.tstat{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 14px;}
+.tstat b{display:block;font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.15;}
+.tstat span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+.tstat em{font-style:normal;font-size:11px;color:var(--muted);display:block;}
+.tstat .up{color:var(--red);} .tstat .down{color:var(--green);}
+#trendChart svg{width:100%;height:auto;display:block;}
+@media(max-width:700px){.trend-stats{grid-template-columns:repeat(2,1fr);}}
+.glance{display:grid;grid-template-columns:280px 1fr;gap:16px;}
+.g-health{background:linear-gradient(160deg,var(--navy-dk),var(--navy-lt));border-radius:16px;padding:22px 18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.g-health svg{width:190px;height:190px;display:block;}
+.g-cap{margin-top:12px;font-size:12px;color:rgba(255,255,255,.75);line-height:1.7;}
+.g-cap b{color:#fff;font-size:14px;}
+.g-cap .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;}
+.g-main{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 22px;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.g-q{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;}
+.g-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.g-tile{border:1px solid var(--border);border-left:6px solid var(--muted);border-radius:12px;padding:13px 16px;background:#fff;}
+.g-tile.red{border-left-color:#7f1d1d;background:#fff8f8;} .g-tile.org{border-left-color:var(--red);} .g-tile.amb{border-left-color:var(--amber);}
+.g-tile .gl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);}
+.g-tile b{display:block;font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin:4px 0 2px;}
+.g-tile.red b{color:#7f1d1d;} .g-tile.org b{color:var(--red);} .g-tile.amb b{color:var(--amber);}
+.g-tile .gs{font-size:11px;color:var(--muted);}
+.g-tile.click{cursor:pointer;transition:box-shadow .15s,transform .15s;}
+.g-tile.click:hover{box-shadow:0 6px 18px rgba(15,23,42,.12);transform:translateY(-1px);}
+.g-tile .go{font-size:11px;font-weight:800;color:var(--navy);margin-top:6px;}
+.g-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+.g-chip{background:#f1f5f9;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--slate);}
+.g-chip b{color:var(--text);}
+@media(max-width:1000px){.glance{grid-template-columns:1fr;}}
+@media(max-width:620px){.g-tiles{grid-template-columns:1fr;}}
+.pipe-strip{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--border);border-radius:14px;margin-top:14px;box-shadow:0 2px 8px rgba(15,23,42,.05);overflow:hidden;}
+.ps-head{background:#f5f3fd;padding:12px 18px;display:flex;flex-direction:column;justify-content:center;min-width:170px;border-right:1px solid var(--border);}
+.ps-head span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--purple);}
+.ps-head b{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1.1;color:var(--text);}
+.ps-p{flex:1;padding:12px 18px;border-right:1px solid #f1f5f9;min-width:0;}
+.ps-p:last-child{border-right:none;}
+.ps-n{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--text);}
+.ps-n b{font-size:18px;font-weight:800;}
+.ps-bar{height:5px;border-radius:3px;background:#eef2f7;margin:6px 0;overflow:hidden;}
+.ps-bar i{display:block;height:100%;background:var(--purple);border-radius:3px;}
+.ps-f{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ps-f .w{color:var(--red);font-weight:700;} .ps-f .a{color:var(--amber);font-weight:700;} .ps-f .g{color:var(--green);font-weight:700;}
+@media(max-width:800px){.pipe-strip{flex-direction:column;}.ps-head{border-right:none;border-bottom:1px solid var(--border);}.ps-p{border-right:none;border-bottom:1px solid #f1f5f9;}}
+.g-split{width:100%;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);text-align:left;}
+.gsr{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:#fff;}
+.gsr b{font-size:12px;}
+.gsb{height:5px;border-radius:3px;background:rgba(255,255,255,.14);margin:4px 0 2px;overflow:hidden;}
+.gsb i{display:block;height:100%;border-radius:3px;}
+.gsn{font-size:10.5px;color:rgba(255,255,255,.55);margin-bottom:8px;line-height:1.3;}
+.risk-empty{padding:26px;text-align:center;color:var(--muted);font-size:13px;}
+.risk-scroll{max-height:420px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;}
+.card-click{cursor:pointer;}
+.card-click:hover{text-decoration:underline;}
+#listModal{position:fixed;inset:0;z-index:9100;background:rgba(9,29,66,.55);display:none;align-items:center;justify-content:center;padding:20px;}
+#listModal.show{display:flex;}
+.lm-card{background:#fff;border-radius:14px;width:100%;max-width:760px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden;}
+.lm-head{background:linear-gradient(135deg,var(--navy-dk),var(--navy-lt));color:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.lm-head .t{font-size:14px;font-weight:800;}
+.lm-head .s{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;}
+.lm-x{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:7px;font-size:16px;cursor:pointer;}
+.lm-body{padding:14px 18px;overflow-y:auto;}
+.lm-foot{padding:10px 18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.lm-hint{font-size:11px;color:var(--muted);}
+
+/* ── PIPELINE ── */
+.pipe-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.pipe-card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--purple);border-radius:12px;padding:15px 17px;box-shadow:0 1px 4px rgba(15,23,42,.05);}
+.pipe-card .pn{font-size:13px;font-weight:800;color:var(--text);}
+.pipe-card .pt{font-size:26px;font-weight:800;letter-spacing:-1px;margin:4px 0;}
+.pipe-card .pt small{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:5px;}
+.pipe-card .pd{display:flex;gap:8px;flex-wrap:wrap;}
+
 #status{padding:40px 28px;font-size:14px;color:var(--slate);}
 #status.err{color:#991b1b;}
-@media(max-width:900px){.kpi-row{grid-template-columns:repeat(3,1fr);}.chart-grid-2,.two-col{grid-template-columns:1fr;}}
-@media(max-width:600px){.kpi-row{grid-template-columns:repeat(2,1fr);}.app-header{padding:0 16px;}.page{padding:16px;}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;}.hero-right{grid-template-columns:repeat(3,1fr);}.statusgrid{grid-template-columns:1fr;}.pipe-row{grid-template-columns:1fr;}}
+@media(max-width:620px){.hero-right{grid-template-columns:repeat(2,1fr);}.app-header{padding:0 16px;}.page{padding:16px;}}
 </style>
 <style>
 #authGate{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#091d42,#1a4e7a);display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
@@ -112,6 +274,47 @@ function requireAuth(onUnlock){
   if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
 }
 </script>
+<style>
+.rings{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;}
+.rcard{display:flex;align-items:center;gap:26px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 26px;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.rcard.navy{background:linear-gradient(150deg,var(--navy-dk),var(--navy-lt));border:none;color:#fff;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.rsvg{flex:none;width:200px;} .rsvg svg{width:100%;height:auto;display:block;}
+.rleg{flex:1;min-width:0;}
+.rleg .rt{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;}
+.rcard.navy .rt{color:rgba(255,255,255,.6);}
+.rl{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:13.5px;font-weight:600;}
+.rcard.navy .rl{border-bottom-color:rgba(255,255,255,.12);}
+.rl:last-child{border-bottom:none;}
+.rl .sw{width:12px;height:12px;border-radius:4px;flex:none;}
+.rl span.lb{flex:1;}
+.rl b{font-size:20px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;}
+.rl em{font-style:normal;font-size:11px;color:var(--muted);width:38px;text-align:right;}
+.rcard.navy .rl em{color:rgba(255,255,255,.55);}
+.rl.sep{margin-top:6px;border-top:2px solid var(--border);padding-top:11px;}
+@media(max-width:1000px){.rings{grid-template-columns:1fr;}}
+@media(max-width:560px){.rcard{flex-direction:column;align-items:stretch;}.rsvg{margin:0 auto;}}
+.rz{padding:7px 0;font-size:13.5px;font-weight:600;}
+.rz .a1{display:flex;justify-content:space-between;align-items:baseline;}
+.rz .a1 b{font-size:18px;font-weight:800;}
+.rz .abar{height:8px;border-radius:4px;background:#eef2f7;margin-top:5px;overflow:hidden;}
+.rz .abar i{display:block;height:100%;background:#0e2a5c;border-radius:4px;}
+</style>
+<style>
+#iTiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+@media(max-width:620px){#iTiles{grid-template-columns:repeat(2,1fr);}}
+.tstat .good{color:var(--green);font-weight:700;} .tstat .bad{color:var(--red);font-weight:700;}
+.rz .abar i.f{background:#d93025;}
+.rsub{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--border);}
+.rnote{font-size:11.5px;color:rgba(255,255,255,.7);margin-top:10px;line-height:1.5;}
+.rnote b{color:#fff;}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 34px;}
+@media(max-width:900px){.agrid{grid-template-columns:1fr;}}
+.rz .dl{font-size:11px;font-weight:700;margin-left:8px;} .rz .dl.up{color:var(--green);} .rz .dl.dn{color:var(--red);} .rz .dl.nw{color:var(--sky);}
+.rz .sh{font-size:11px;color:var(--muted);font-weight:600;margin-left:6px;}
+#iTrend svg,#iDispo svg{width:100%;height:auto;display:block;}
+.risk-tbl td.n,.risk-tbl th.n{text-align:right;font-variant-numeric:tabular-nums;}
+.fpill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;}
+</style>
 </head>
 <body>
 
@@ -119,23 +322,23 @@ function requireAuth(onUnlock){
   <div class="dept-bar-inner">
     <span class="dept-brand">Second Chance CM</span>
     <nav class="dept-links">
-      <a href="index.html">Care Coordinators</a>
       <a class="active">Intake</a>
-      <a href="alliant.html">Alliant</a>
+      <a href="projected.html">Projected Clients</a>
+      <a href="nursing.html">Nursing</a>
+      <a href="index.html">Care Coordinators</a>
+      <a href="ca.html">Comm Analyst</a>
       <a href="medicaid.html">Medicaid</a>
-      <a href="ca.html">CA</a>
     </nav>
   </div>
 </div>
 
 <header class="app-header">
   <div class="logo-wrap">
-    <img class="logo-img" alt="Second Chance Case Management"
-      src="logo.png">
+    <img class="logo-img" alt="Second Chance Case Management" src="logo.png">
     <div class="header-divider"></div>
     <div class="header-title-block">
-      <h1>Operations Dashboard</h1>
-      <p>Intake Department · 2026 · live from sheet</p>
+      <h1>Intake</h1>
+      <p>Referrals, DONRs and where referrals end up · live from sheet</p>
     </div>
   </div>
   <div class="header-meta">
@@ -146,82 +349,61 @@ function requireAuth(onUnlock){
 <div id="status">Loading live Intake data from the Department Stats sheet…</div>
 <div class="page" id="page" style="display:none">
 
-  <div class="section-label">Key Metrics — Year to Date</div>
-  <div class="kpi-row" id="kpis"></div>
+  <div class="section-label">Referral Volume</div>
+  <div class="trend-stats" id="iTiles"></div>
 
-  <div class="section-label">Referral Volume &amp; DONR Performance</div>
-  <div class="card chart-grid-1">
-    <div class="card-title">Monthly Referrals &amp; DONR Completion % <span>2026</span></div>
-    <div class="chart-wrap"><canvas id="referralChart" height="200"></canvas></div>
+  <div class="section-label">DONR Completion &amp; Where Referrals End Up</div>
+  <div class="rings">
+    <div class="rcard navy"><div class="rsvg" id="iRing"></div><div class="rleg" id="iLeg"></div></div>
+    <div class="rcard" style="display:block"><div class="rleg" id="iOut"></div></div>
   </div>
 
-  <div class="section-label">Monthly Disposition</div>
-  <div class="card chart-grid-1">
-    <div class="card-title">Now/Comp · Active PAs · Not Interested · No Contact <span>by month</span></div>
-    <div class="chart-wrap"><canvas id="dispoChart" height="190"></canvas></div>
-  </div>
-
-  <div class="section-label">Tech Denials</div>
-  <div class="two-col">
-    <div class="card">
-      <div class="card-title">Tech Denials by Month <span>Total vs Submitted</span></div>
-      <div class="chart-wrap"><canvas id="techChart" height="220"></canvas></div>
-      <div class="note">"Approved" isn't tracked separately in the sheet, so the chart shows Total and Submitted.</div>
-    </div>
-    <div class="card">
-      <div class="card-title">Open Tech Denials <span id="techOpenCount" style="color:var(--red);font-weight:700;"></span></div>
-      <div class="tbl-wrap" style="max-height:340px;overflow-y:auto;">
-        <table><thead><tr><th>Member</th><th>CN#</th><th>Date</th><th>Notes / Staff</th></tr></thead>
-        <tbody id="techTbody"></tbody></table>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-label">Agency Referral Breakdown</div>
+  <div class="section-label">Referrals by Month <span class="tools"><span class="seg-toggle" id="iMetric">
+    <button id="iVolBtn" style="display:none" onclick="setMetric('vol',this)">Total vs qualified</button><button class="on" id="iRefBtn" onclick="setMetric('ref',this)">Referrals vs last year</button><button onclick="setMetric('donr',this)">DONRs completed</button><button onclick="setMetric('pct',this)">Completion %</button></span></span></div>
   <div class="card">
-    <div class="card-title">Referrals by Agency <span>Year to Date '26</span></div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr id="agencyHead"></tr></thead>
-        <tbody id="agencyTbody"></tbody>
-      </table>
-    </div>
+    <div class="card-title"><span id="iRange" style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:var(--slate)"></span></div>
+    <div id="iTrend"></div>
+    <div class="legend" style="justify-content:center" id="iTrendLeg"></div>
   </div>
 
-  <div class="section-label">Top Provider Performance</div>
+  <div class="section-label">Where Referrals Ended Up, by Month</div>
   <div class="card">
-    <div class="card-title">Provider Performance <span>live</span></div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr>
-          <th>Provider</th><th>Now/Comp</th><th>Active PAs</th><th>Not Int.</th>
-          <th>No Contact</th><th>Metriport %</th><th>Faulty %</th>
-        </tr></thead>
-        <tbody id="provTbody"></tbody>
-      </table>
-    </div>
+    <div id="iDispo"></div>
+    <div class="legend" style="justify-content:center" id="iDispoLeg"></div>
   </div>
+
+  <div class="section-label">Top Referral Sources <span class="tools"><button class="copyall" id="iAgTog" onclick="tog('iAgPanel','iAgTog','all agencies by month')">Show all agencies by month</button></span></div>
+  <div class="card"><div class="agrid" id="iAgTop"></div></div>
+  <div class="card" id="iAgPanel" style="display:none;margin-top:14px"><div class="risk-scroll"><table class="risk-tbl"><thead><tr id="iAgHead"></tr></thead><tbody id="iAgBody"></tbody></table></div></div>
+
+  <div class="section-label">Provider Performance <span class="tools"><button class="copyall" id="iPvTog" onclick="tog('iPvPanel','iPvTog','provider table')">Show provider table</button></span></div>
+  <div class="card"><div class="agrid" id="iPvTop"></div></div>
+  <div class="card" id="iPvPanel" style="display:none;margin-top:14px"><div class="risk-scroll"><table class="risk-tbl"><thead><tr id="iPvHead"></tr></thead><tbody id="iPvBody"></tbody></table></div></div>
 
 </div>
 
 <script>
 const SHEET_ID='1HXYz9v9gU2HZ5wjaC5YKPxt1p9ReAPd3CyeuVvCA4hk';
-const TAB="Intake Department '26";
-const TAB_ALLIANT="Alliant Numbers '26";  // holds the Tech Denials section
-const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TAB_CUR="Intake Department '27", TAB_HIST="Intake Department '26", CUR_YR='2027', HIST_YR='2026';
 const MSHORT=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-// Match a sheet cell (full name OR short, incl. the sheet's "Febuary" misspelling) to a 0-based month index.
-function monthIdx(name){name=String(name||'').trim().toLowerCase();if(!name)return -1;if(name.startsWith('feb'))return 1;for(let k=0;k<12;k++){if(MONTHS[k].toLowerCase().startsWith(name))return k;}return -1;}
-const CUR_M=new Date().getMonth();   // 0=Jan … current month, auto-advances each month
-const N_MONTHS=CUR_M+1;              // months elapsed through the current one
-const C={navy:'#0e2a5c',gold:'#f5a623',sky:'#5bb4d8',green:'#1a9e6e',red:'#d93025',amber:'#e8870d',purple:'#6b44c9',slate:'#94a3b8'};
-
+const MONTHKEY={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+// Column positions (0 = column A). The sheet's section headers come back blank for number columns, so positions are fixed per year.
+// 2027 added: Pending (not yet screened), Qualified Referrals, Blocked Creation, and the four faulty-referral reasons.
+const L27={m:{ref:1,donr:2,pend:4,qual:7},
+  d:{nowComp:1,activePA:2,blocked:4,notInt:6,noContact:7,noMed:8,dup:9,denied:10,ooc:11},
+  p:{nowComp:1,activePA:2,blocked:4,notInt:6,noContact:7,metE:8,metS:9,faulty:11,noMed:12,dup:13,denied:14,ooc:15}};
+const L26={m:{ref:1,donr:2},
+  d:{nowComp:1,activePA:2,notInt:6,noContact:7},
+  p:{nowComp:1,activePA:2,notInt:6,noContact:7,metE:8,metS:9,faulty:11}};
+const CATS=[['nowComp','Now/Comp','#1a9e6e'],['activePA','Active PAs','#2f93c0'],['blocked','Blocked Creation','#6b44c9'],['notInt','Not Interested','#e8870d'],['noContact','No Contact','#d93025'],
+  ['noMed','No SOURCE Medicaid','#475569'],['dup','Duplicate Referral','#94a3b8'],['denied','Denied by Other CMA','#b45309'],['ooc','Out of County','#cbd5e1']];
+const FAULTY=['noMed','dup','denied','ooc'];
 let _cb=0;
 function loadTab(tab){return new Promise(function(res,rej){
   const cb='__gv'+(_cb++);const s=document.createElement('script');
   const tm=setTimeout(function(){cl();rej(new Error('timed out reaching the sheet'));},20000);
   function cl(){clearTimeout(tm);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s);}
-  window[cb]=function(r){cl();try{if(!r||!r.table)throw new Error('bad response');res(tableToRows(r.table));}catch(e){rej(e);}};
+  window[cb]=function(r){cl();try{if(!r||!r.table)throw new Error((r&&r.errors&&r.errors[0]&&r.errors[0].detailed_message)||'bad response');res(tableToRows(r.table));}catch(e){rej(e);}};
   s.onerror=function(){cl();rej(new Error('could not reach the sheet'));};
   s.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?sheet='+encodeURIComponent(tab)+'&tqx=reqId:0;responseHandler:'+cb+';out:json&t='+Date.now();
   document.head.appendChild(s);
@@ -229,157 +411,155 @@ function loadTab(tab){return new Promise(function(res,rej){
 function cellStr(c){if(!c)return '';return (c.f!=null?c.f:(c.v==null?'':c.v));}
 function tableToRows(t){return [t.cols.map(c=>c.label||'')].concat(t.rows.map(r=>(r.c||[]).map(cellStr)));}
 const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n;};
+const monIdx=s=>{const k=String(s||'').trim().toLowerCase().slice(0,3);return (k in MONTHKEY)?MONTHKEY[k]:-1;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString();
+const pctOf=(a,b)=>b>0?a/b*100:0;
 
-function parseIntake(rows){
-  let firstMonth=-1,paMonth=-1,prov=-1;
-  rows.forEach((r,i)=>{
-    const a=String(r[0]||'').trim(), d=String(r[3]||'').trim();
-    if(a==='Month'&&d==="DONR's completed"&&firstMonth<0)firstMonth=i;
-    else if(a==='Month'&&d==='Active PAs'&&paMonth<0)paMonth=i;
-    if(a==='Top Providers Performance')prov=i;
-  });
-  const agencies=[];
-  for(let i=1;i<firstMonth;i++){const r=rows[i];const name=String(r[0]||'').trim();if(!name)continue;
-    agencies.push({name,total:num(r[1]),q1:num(r[2]),mo:Array.from({length:N_MONTHS},(_,k)=>num(r[6+k]))});}
-  const monthly=[]; let totals={ref:0,donr:0,pct:0};
-  for(let i=firstMonth+1;i<paMonth;i++){const r=rows[i];const m=String(r[0]||'').trim();
-    if(m==='Total'){totals={ref:num(r[1]),donr:num(r[2]),pct:num(r[6])};continue;}
-    const mi=monthIdx(m); if(mi>=0&&mi<=CUR_M)monthly.push({ref:num(r[1]),donr:num(r[2]),pct:num(r[6])});}
-  const pa=[];
-  for(let i=paMonth+1;i<prov;i++){const r=rows[i];const m=String(r[0]||'').trim();
-    const mi=monthIdx(m); if(mi>=0&&mi<=CUR_M)pa.push({nowComp:num(r[1]),activePA:num(r[2]),notInt:num(r[6]),noContact:num(r[7])});}
-  const providers=[]; let metTot={entries:0,succ:0,pct:0};
-  for(let i=prov+1;i<rows.length;i++){const r=rows[i];const name=String(r[0]||'').trim();
-    if(!name){metTot={entries:num(r[8]),succ:num(r[9]),pct:num(r[10])};break;}
-    providers.push({name,nowComp:num(r[1]),activePA:num(r[2]),notInt:num(r[6]),noContact:num(r[7]),metPct:num(r[10]),faulty:num(r[11])});}
-  return {agencies,monthly,pa,totals,providers,metTot};
+function parseIntake(rows,L){
+  const out={ok:false,has:false,L,agencies:[],monthly:[],dispo:[],providers:[],lastM:-1};
+  for(let k=0;k<12;k++){out.monthly.push({ref:0,donr:0,pend:0,qual:0});out.dispo.push({});}
+  const mRows=[]; let prov=-1;
+  rows.forEach((r,i)=>{const a=String(r[0]==null?'':r[0]).trim(); if(a==='Month')mRows.push(i); if(a==='Top Providers Performance'&&prov<0)prov=i;});
+  if(mRows.length<2||prov<0) return out;
+  out.ok=true;
+  for(let i=0;i<mRows[0];i++){const r=rows[i], name=String(r[0]==null?'':r[0]).trim();
+    if(!name||String(r[1]==null?'':r[1]).trim()==='Total') continue;
+    const mo=[]; for(let k=0;k<12;k++) mo.push(num(r[6+k]));
+    out.agencies.push({name,mo}); }
+  for(let i=mRows[0]+1;i<mRows[1];i++){const r=rows[i], mi=monIdx(r[0]); if(mi<0) continue;
+    const o=out.monthly[mi]; Object.keys(L.m).forEach(k=>o[k]=num(r[L.m[k]])); if(o.ref>0) out.lastM=Math.max(out.lastM,mi); }
+  for(let i=mRows[1]+1;i<prov;i++){const r=rows[i], mi=monIdx(r[0]); if(mi<0) continue;
+    const o=out.dispo[mi]; let any=0; Object.keys(L.d).forEach(k=>{o[k]=num(r[L.d[k]]);any+=o[k];}); if(any>0) out.lastM=Math.max(out.lastM,mi); }
+  for(let i=prov+1;i<rows.length;i++){const r=rows[i], name=String(r[0]==null?'':r[0]).trim(); if(!name) break;
+    const p={name}; Object.keys(L.p).forEach(k=>p[k]=num(r[L.p[k]])); out.providers.push(p); }
+  out.has=out.lastM>=0;
+  return out;
 }
 
-// Tech denials live in the Alliant tab: a "Current Tech Denials" list + a "Tech Denials by Month" block.
-function parseTech(rows){
-  let openStart=-1,monthStart=-1,countyStart=-1;
-  rows.forEach((r,i)=>{
-    const a=String(r[0]||'').trim();
-    if(a==='Current Tech Denials')openStart=i;
-    else if(a==='Tech Denials by Month')monthStart=i;
-    else if(a==='Due Back by County')countyStart=i;
-  });
-  const open=[];
-  if(openStart>=0){
-    const stop=monthStart>=0?monthStart:rows.length;
-    for(let i=openStart+1;i<stop;i++){
-      const cell=String(rows[i][0]||'').trim(); if(!cell) continue;
-      const m=cell.match(/^(.*?)(\d{3,7})\s*$/);
-      open.push({ name:(m?m[1]:cell).replace(/[,\s]+$/,'').trim(), cn:m?m[2]:'', date:String(rows[i][5]||'').trim(), notes:String(rows[i][6]||'').trim() });
-    }
-  }
-  const months=[];
-  if(monthStart>=0){
-    const stop=countyStart>=0?countyStart:rows.length;
-    for(let i=monthStart+1;i<stop;i++){
-      const mi=monthIdx(rows[i][0]);
-      if(mi>=0&&mi<=CUR_M) months.push({total:num(rows[i][1]),sub:num(rows[i][2])});
-    }
-  }
-  return {open, months};
+function copyText(t){ try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t); }catch(e){} }
+function tog(panel,btn,what){ const p=document.getElementById(panel), open=p.style.display==='none'; p.style.display=open?'block':'none'; document.getElementById(btn).textContent=(open?'Hide ':'Show ')+what; }
+function donut(segs,big,small){ const R=74, CIRC=2*Math.PI*R, tot=segs.reduce((a,s)=>a+s[0],0)||1; let off=0, s='<svg viewBox="0 0 200 200" role="img" aria-label="'+big+' '+small+'"><circle cx="100" cy="100" r="'+R+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="22"/>';
+  segs.forEach(g=>{ if(g[0]<=0) return; const len=g[0]/tot*CIRC; s+='<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+g[1]+'" stroke-width="22" stroke-dasharray="'+Math.max(0,len-2)+' '+(CIRC-len+2)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 100 100)"><title>'+g[2]+': '+g[0]+'</title></circle>'; off+=len; });
+  return s+'<text x="100" y="100" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">'+big+'</text><text x="100" y="121" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" fill="rgba(255,255,255,.7)">'+small+'</text></svg>'; }
+function delta(now,was,unit){ if(!(was>0)) return '&nbsp;'; const d=now-was; return '<span class="'+(d>=0?'good':'bad')+'">'+(d>0?'▲ +':(d<0?'▼ ':'— '))+(unit==='pt'?d.toFixed(1)+' pts':fmt(d))+'</span> vs '+HIST_YR; }
+
+let D=null, METRIC='ref';
+function setMetric(m,btn){ METRIC=m; document.querySelectorAll('#iMetric button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); drawTrend(); }
+function mVal(o,m){ return m==='pct'?pctOf(o.donr,o.ref):o[m]; }
+function drawVol(){
+  const {cur,yr,lastM}=D, W=1000,Ht=270,pl=42,pr=8,pt=30,pb=30, ih=Ht-pt-pb;
+  document.getElementById('iRange').textContent='Total referrals vs qualified referrals by month · '+yr;
+  document.getElementById('iTrendLeg').innerHTML='<div class="li"><span class="sw" style="background:#a9bfe0"></span>Total referrals that came in</div><div class="li"><span class="sw" style="background:#0e2a5c"></span>Qualified referrals</div><div class="li"><span class="sw" style="background:#f5a623"></span>Qualified, latest month</div>';
+  let mx=0; for(let i=0;i<=lastM;i++) mx=Math.max(mx,cur.monthly[i].ref,cur.monthly[i].qual);
+  const top=Math.max(10,Math.ceil(mx/20)*20), gw=(W-pl-pr)/12, bw=Math.min(30,gw*0.36), y=v=>pt+ih-(v/top*ih);
+  let s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Total vs qualified referrals by month">';
+  for(let g=0;g<=4;g++){ const v=top*g/4, yy=y(v); s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#eef2f7"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#94a3b8">'+Math.round(v)+'</text>'; }
+  for(let i=0;i<12;i++){ const cx=pl+gw*i+gw/2;
+    if(i<=lastM){ const t=cur.monthly[i].ref, q=cur.monthly[i].qual;
+      s+='<rect x="'+(cx-bw-1.5)+'" y="'+y(t)+'" width="'+bw+'" height="'+(pt+ih-y(t))+'" rx="3" fill="#a9bfe0"><title>'+MSHORT[i]+' total referrals: '+t+'</title></rect><text x="'+(cx-bw/2-1.5)+'" y="'+(y(t)-5)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">'+fmt(t)+'</text>';
+      s+='<rect x="'+(cx+1.5)+'" y="'+y(q)+'" width="'+bw+'" height="'+(pt+ih-y(q))+'" rx="3" fill="'+(i===lastM?'#f5a623':'#0e2a5c')+'"><title>'+MSHORT[i]+' qualified: '+q+'</title></rect><text x="'+(cx+1.5+bw/2)+'" y="'+(y(q)-16)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">'+fmt(q)+'</text><text x="'+(cx+1.5+bw/2)+'" y="'+(y(q)-5)+'" text-anchor="middle" font-size="10" fill="#64748b">'+Math.round(pctOf(q,t))+'%</text>'; }
+    s+='<text x="'+cx+'" y="'+(Ht-9)+'" text-anchor="middle" font-size="11" fill="'+(i<=lastM?'#64748b':'#cbd5e1')+'">'+MSHORT[i]+'</text>'; }
+  document.getElementById('iTrend').innerHTML=s+'</svg>';
+}
+function drawTrend(){
+  if(METRIC==='vol') return drawVol();
+  const {cur,prev,yr,lastM}=D, isPct=METRIC==='pct', lbl={ref:'Referrals',donr:'DONRs completed',pct:'DONR completion %'}[METRIC];
+  document.getElementById('iRange').textContent=lbl+' by month · '+yr+(prev?(' vs '+HIST_YR):'');
+  document.getElementById('iTrendLeg').innerHTML=(prev?'<div class="li"><span class="sw" style="background:#cbd5e1"></span>'+HIST_YR+'</div>':'')+'<div class="li"><span class="sw" style="background:#0e2a5c"></span>'+yr+'</div><div class="li"><span class="sw" style="background:#f5a623"></span>Latest month</div>';
+  const W=1000,Ht=270,pl=42,pr=8,pt=26,pb=30, ih=Ht-pt-pb, cv=[],pv=[];
+  for(let i=0;i<12;i++){ cv.push(i<=lastM?mVal(cur.monthly[i],METRIC):null); pv.push(prev&&prev.monthly[i].ref>0?mVal(prev.monthly[i],METRIC):null); }
+  const mx=Math.max.apply(null,cv.concat(pv).map(v=>v||0)), top=isPct?100:Math.max(10,Math.ceil(mx/20)*20), gw=(W-pl-pr)/12, bw=prev?Math.min(30,gw*0.36):Math.min(44,gw*0.5), y=v=>pt+ih-(v/top*ih), sh=v=>isPct?Math.round(v)+'%':fmt(v);
+  let s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+lbl+' by month">';
+  for(let g=0;g<=4;g++){ const v=top*g/4, yy=y(v); s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#eef2f7"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#94a3b8">'+sh(v)+'</text>'; }
+  for(let i=0;i<12;i++){ const cx=pl+gw*i+gw/2, m=cv[i], p=pv[i];
+    if(p!=null){ s+='<rect x="'+(cx-bw-1.5)+'" y="'+y(p)+'" width="'+bw+'" height="'+(pt+ih-y(p))+'" rx="3" fill="#cbd5e1"><title>'+MSHORT[i]+' '+HIST_YR+': '+sh(p)+'</title></rect><text x="'+(cx-bw/2-1.5)+'" y="'+(y(p)-5)+'" text-anchor="middle" font-size="10" fill="#94a3b8">'+sh(p)+'</text>'; }
+    if(m!=null){ const x=prev?(cx+1.5):(cx-bw/2); s+='<rect x="'+x+'" y="'+y(m)+'" width="'+bw+'" height="'+(pt+ih-y(m))+'" rx="3" fill="'+(i===lastM?'#f5a623':'#0e2a5c')+'"><title>'+MSHORT[i]+' '+yr+': '+sh(m)+'</title></rect><text x="'+(x+bw/2)+'" y="'+(y(m)-5)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">'+sh(m)+'</text>'; }
+    s+='<text x="'+cx+'" y="'+(Ht-9)+'" text-anchor="middle" font-size="11" fill="'+((m!=null||p!=null)?'#64748b':'#cbd5e1')+'">'+MSHORT[i]+'</text>'; }
+  document.getElementById('iTrend').innerHTML=s+'</svg>';
+}
+function drawDispo(cats){
+  const {cur,lastM}=D, W=1000,Ht=250,pl=42,pr=8,pt=22,pb=30, ih=Ht-pt-pb, tot=[];
+  for(let i=0;i<12;i++) tot.push(i<=lastM?cats.reduce((a,c)=>a+(cur.dispo[i][c[0]]||0),0):0);
+  const top=Math.max(10,Math.ceil(Math.max.apply(null,tot)/20)*20), gw=(W-pl-pr)/12, bw=Math.min(46,gw*0.55), hOf=v=>v/top*ih;
+  let s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Where referrals ended up by month">';
+  for(let g=0;g<=4;g++){ const v=top*g/4, yy=pt+ih-hOf(v); s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#eef2f7"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#94a3b8">'+Math.round(v)+'</text>'; }
+  for(let i=0;i<12;i++){ const cx=pl+gw*i+gw/2; let yy=pt+ih;
+    if(i<=lastM){ cats.forEach(c=>{ const v=cur.dispo[i][c[0]]||0; if(v<=0) return; const h=hOf(v); yy-=h; s+='<rect x="'+(cx-bw/2)+'" y="'+yy+'" width="'+bw+'" height="'+Math.max(0,h-1)+'" fill="'+c[2]+'"><title>'+MSHORT[i]+' · '+c[1]+': '+v+'</title></rect>'+(h>=14?'<text x="'+cx+'" y="'+(yy+h/2+4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">'+v+'</text>':''); });
+      if(tot[i]>0) s+='<text x="'+cx+'" y="'+(yy-5)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">'+tot[i]+'</text>'; }
+    s+='<text x="'+cx+'" y="'+(Ht-9)+'" text-anchor="middle" font-size="11" fill="'+(i<=lastM?'#64748b':'#cbd5e1')+'">'+MSHORT[i]+'</text>'; }
+  document.getElementById('iDispo').innerHTML=s+'</svg>';
+  document.getElementById('iDispoLeg').innerHTML=cats.map(c=>'<div class="li"><span class="sw" style="background:'+c[2]+'"></span>'+c[1]+'</div>').join('');
 }
 
-function kpiCard(cls,icon,label,val,sub){
-  return `<div class="kpi ${cls}"><div class="kpi-icon">${icon}</div><div class="kpi-label">${label}</div><div class="kpi-value">${val}</div><div class="kpi-sub">${sub}</div></div>`;
+function render(c,h){
+  const cur=c.has?c:h, prev=c.has&&h.has?h:null, yr=c.has?CUR_YR:HIST_YR, lastM=cur.lastM, isNew=!!cur.L.m.pend;
+  D={cur,prev,yr,lastM};
+  const sumM=(o,k)=>{let t=0;for(let i=0;i<=lastM;i++)t+=o.monthly[i][k]||0;return t;}, sumD=(o,k)=>{let t=0;for(let i=0;i<=lastM;i++)t+=o.dispo[i][k]||0;return t;};
+  const ref=sumM(cur,'ref'), donr=sumM(cur,'donr'), pend=sumM(cur,'pend'), qual=sumM(cur,'qual'), pct=pctOf(donr,ref);
+  const pRef=prev?sumM(prev,'ref'):0, pDonr=prev?sumM(prev,'donr'):0, L=cur.monthly[lastM], PL=prev?prev.monthly[lastM]:null, span=lastM>0?('Jan – '+MSHORT[lastM]):'Jan';
+  // ticker: volume and momentum only (the completion breakdown lives in the ring)
+  const nMo=lastM+1, avg=ref/nMo, pAvg=prev?pRef/nMo:0;
+  let topA=null, agAll=0; cur.agencies.forEach(a=>{let t=0;for(let i=0;i<=lastM;i++)t+=a.mo[i]||0; agAll+=t; if(!topA||t>topA.n) topA={name:a.name,n:t};});
+  let busy=0; for(let i=0;i<=lastM;i++) if(cur.monthly[i].ref>cur.monthly[busy].ref) busy=i;
+  document.getElementById('iTiles').innerHTML=
+    '<div class="tstat"><span>'+yr+' referrals</span><b>'+fmt(ref)+'</b><em>'+(prev?delta(ref,pRef):span)+'</em></div>'+
+    '<div class="tstat" style="border-color:#f5a623;background:#fffaf0"><span>Latest month · '+MSHORT[lastM]+'</span><b>'+fmt(L.ref)+'</b><em>'+(PL?delta(L.ref,PL.ref):'referrals came in')+'</em></div>'+
+    '<div class="tstat"><span>Average per month</span><b>'+fmt(avg)+'</b><em>'+(prev?delta(Math.round(avg),Math.round(pAvg)):'referrals a month')+'</em></div>'+
+    (isNew?'<div class="tstat"><span>Quality rate</span><b>'+Math.round(pctOf(qual,ref))+'%</b><em>'+fmt(qual)+' of '+fmt(ref)+' qualified</em></div>'
+          :'<div class="tstat"><span>Busiest month</span><b>'+MSHORT[busy]+'</b><em>'+fmt(cur.monthly[busy].ref)+' referrals</em></div>')+
+    (topA&&topA.n>0?'<div class="tstat"><span>Top referral source</span><b style="font-size:17px;line-height:1.5">'+esc(topA.name)+'</b><em>'+fmt(topA.n)+' referrals · '+Math.round(pctOf(topA.n,agAll))+'% of all</em></div>':'');
+  // ring
+  const reasonSum=FAULTY.reduce((a,k)=>a+sumD(cur,k),0), faulty=qual>0?Math.max(0,ref-pend-qual):reasonSum;
+  let segs,big,small,title;
+  if(qual>0){ segs=[[donr,'#34d399','DONRs completed'],[Math.max(0,qual-donr),'#fbbf24','Qualified, DONR not done yet'],[pend,'#60a5fa','Pending qualification'],[faulty,'#f87171','Faulty referrals']]; big=Math.round(pctOf(donr,qual))+'%'; small='OF QUALIFIED'; title='DONR completion · qualified referrals'; }
+  else { segs=[[donr,'#34d399','DONRs completed'],[Math.max(0,ref-donr),'#94a3b8','No DONR completed']]; big=Math.round(pct)+'%'; small='COMPLETED'; title='DONR completion · all referrals'; }
+  document.getElementById('iRing').innerHTML=donut(segs,big,small);
+  document.getElementById('iLeg').innerHTML='<div class="rt">'+title+' · '+span+' '+yr+'</div>'+segs.map(g=>'<div class="rl"><span class="sw" style="background:'+g[1]+'"></span><span class="lb">'+g[2]+'</span><b>'+fmt(g[0])+'</b><em>'+Math.round(pctOf(g[0],ref))+'%</em></div>').join('')+
+    '<div class="rnote">'+(qual>0?'Counting every referral, completion is <b>'+pct.toFixed(1)+'%</b>. ':'')+(prev&&pRef>0?'Same months in '+HIST_YR+': <b>'+pctOf(pDonr,pRef).toFixed(1)+'%</b> of all referrals.':'')+'</div>';
+  // where referrals end up
+  const cats=CATS.filter(x=>x[0] in cur.L.d), outc=cats.filter(x=>FAULTY.indexOf(x[0])<0), flt=cats.filter(x=>FAULTY.indexOf(x[0])>=0);
+  const bar=(x,mx,cls)=>{const v=sumD(cur,x[0]);return '<div class="rz"><div class="a1"><span>'+x[1]+'</span><b>'+fmt(v)+'</b></div><div class="abar"><i'+(cls?' class="'+cls+'"':'')+' style="width:'+Math.round(pctOf(v,mx))+'%"></i></div></div>';};
+  const mxO=Math.max.apply(null,outc.map(x=>sumD(cur,x[0])).concat([1])), mxF=Math.max.apply(null,flt.map(x=>sumD(cur,x[0])).concat([1]));
+  document.getElementById('iOut').innerHTML='<div class="rt">Where referrals ended up · '+span+' '+yr+'</div>'+outc.map(x=>bar(x,mxO)).join('')+
+    (flt.length?'<div class="rsub">Why referrals were faulty · '+fmt(reasonSum)+' total</div>'+flt.map(x=>bar(x,mxF,'f')).join(''):'');
+  const vb=document.getElementById('iVolBtn'), rb=document.getElementById('iRefBtn');
+  if(qual>0){ vb.style.display=''; vb.className='on'; rb.className=''; METRIC='vol'; } else { vb.style.display='none'; }
+  drawTrend(); drawDispo(cats);
+  // agencies
+  const ytd=a=>{let t=0;for(let i=0;i<=lastM;i++)t+=a.mo[i]||0;return t;}, pBy={}; if(prev) prev.agencies.forEach(a=>pBy[a.name.toLowerCase()]=ytd(a));
+  const ag=cur.agencies.map(a=>({name:a.name,mo:a.mo,n:ytd(a)})).sort((a,b)=>b.n-a.n), agTot=ag.reduce((a,x)=>a+x.n,0), mxA=ag.length?Math.max(1,ag[0].n):1;
+  document.getElementById('iAgTop').innerHTML=ag.filter(a=>a.n>0).slice(0,8).map(a=>{ let dl=''; if(prev){ const was=pBy[a.name.toLowerCase()]; dl=was>0?'<span class="dl '+(a.n>=was?'up':'dn')+'">'+(a.n>=was?'▲ +':'▼ ')+(a.n-was)+'</span>':'<span class="dl nw">new</span>'; }
+    return '<div class="rz"><div class="a1"><span>'+esc(a.name)+'<span class="sh">'+Math.round(pctOf(a.n,agTot))+'% of referrals</span></span><b>'+fmt(a.n)+dl+'</b></div><div class="abar"><i style="width:'+Math.round(a.n/mxA*100)+'%"></i></div></div>'; }).join('')||'<div class="risk-empty">No agency referrals entered yet.</div>';
+  document.getElementById('iAgHead').innerHTML='<th>Agency</th><th class="n">'+yr+' total</th>'+MSHORT.slice(0,lastM+1).map(m=>'<th class="n">'+m+'</th>').join('');
+  document.getElementById('iAgBody').innerHTML=ag.map(a=>'<tr><td class="mem">'+esc(a.name)+'</td><td class="n"><b>'+(a.n||'–')+'</b></td>'+a.mo.slice(0,lastM+1).map(v=>'<td class="n">'+(v||'–')+'</td>').join('')+'</tr>').join('');
+  // providers
+  const P=cur.providers.map(p=>Object.assign({},p,{tot:(p.nowComp||0)+(p.activePA||0)+(p.blocked||0)+(p.notInt||0)+(p.noContact||0)})), hasF=P.some(p=>p.faulty>0);
+  const fcol=v=>v>=40?['#fdecea','#991b1b']:v>=20?['#fef3e2','#9a3412']:['#e6f7f1','#166534'];
+  const topP=P.filter(p=>p.tot>0||p.faulty>0).sort((a,b)=>hasF?(b.faulty-a.faulty):(b.tot-a.tot)).slice(0,8), mxP=hasF?100:Math.max.apply(null,topP.map(p=>p.tot).concat([1]));
+  document.getElementById('iPvTop').innerHTML=topP.map(p=>{ const v=hasF?p.faulty:p.tot, c=fcol(p.faulty);
+    return '<div class="rz"><div class="a1"><span>'+esc(p.name)+'<span class="sh">'+(p.nowComp||0)+' now/comp · '+(p.activePA||0)+' active PAs</span></span><b>'+(hasF?v.toFixed(0)+'%':fmt(v))+'</b></div><div class="abar"><i style="width:'+Math.round(v/mxP*100)+'%;background:'+(hasF?c[1]:'#0e2a5c')+'"></i></div></div>'; }).join('')||'<div class="risk-empty">No provider numbers entered yet.</div>';
+  if(topP.length) document.getElementById('iPvTop').insertAdjacentHTML('beforebegin','<div class="rleg" style="margin-bottom:6px"><div class="rt">'+(hasF?'Highest faulty-referral rates':'Most referral outcomes')+'</div></div>');
+  const pc=[['nowComp','Now/Comp'],['activePA','Active PAs'],['blocked','Blocked'],['notInt','Not Int.'],['noContact','No Contact'],['noMed','No Medicaid'],['dup','Duplicate'],['denied','Denied'],['ooc','Out of County']].filter(x=>x[0] in cur.L.p);
+  document.getElementById('iPvHead').innerHTML='<th>Provider</th>'+pc.map(x=>'<th class="n">'+x[1]+'</th>').join('')+'<th class="n">Metriport</th><th class="n">Faulty %</th>';
+  document.getElementById('iPvBody').innerHTML=P.map(p=>{ const c=fcol(p.faulty); return '<tr><td class="mem">'+esc(p.name)+'</td>'+pc.map(x=>'<td class="n">'+(p[x[0]]||'–')+'</td>').join('')+'<td class="n">'+(p.metE>0?Math.round(pctOf(p.metS,p.metE))+'% <span style="color:#94a3b8">('+p.metS+'/'+p.metE+')</span>':'–')+'</td><td class="n">'+(p.faulty>0?'<span class="fpill" style="background:'+c[0]+';color:'+c[1]+'">'+p.faulty.toFixed(1)+'%</span>':'–')+'</td></tr>'; }).join('');
+  document.getElementById('asof').textContent=c.has?'Live from sheet':('Showing '+HIST_YR+' · '+CUR_YR+' tab is empty');
 }
-
-function render(d){
-  const sumPA=d.pa.reduce((s,x)=>s+x.activePA,0);
-  const sumNC=d.pa.reduce((s,x)=>s+x.nowComp,0);
-  const ytdLbl='Jan – '+MSHORT[Math.min(CUR_M,11)]+' 2026';
-  document.getElementById('kpis').innerHTML=
-    kpiCard('navy','📥','YTD Referrals',d.totals.ref.toLocaleString(),ytdLbl)+
-    kpiCard('green','✅','DONRs Completed',d.totals.donr.toLocaleString(),d.totals.pct.toFixed(2)+'% completion rate')+
-    kpiCard('gold','🔄','Now / Comp',sumNC.toLocaleString(),ytdLbl)+
-    kpiCard('sky','📄','Active PAs',sumPA.toLocaleString(),ytdLbl)+
-    kpiCard('purple','🔬','Metriport Success',Math.round(d.metTot.pct)+'%',d.metTot.succ+' / '+d.metTot.entries+' entries')+
-    kpiCard('red','⚠️','Open Tech Denials',(d.tech?d.tech.open.length:0),'pending resolution');
-
-  // referral chart
-  new Chart(document.getElementById('referralChart'),{
-    data:{labels:MSHORT.slice(0,d.monthly.length),datasets:[
-      {type:'bar',label:'Referrals',data:d.monthly.map(m=>m.ref),backgroundColor:C.navy,borderRadius:5,yAxisID:'y',order:2},
-      {type:'bar',label:'DONRs',data:d.monthly.map(m=>m.donr),backgroundColor:C.sky,borderRadius:5,yAxisID:'y',order:2},
-      {type:'line',label:'DONR %',data:d.monthly.map(m=>m.pct),borderColor:C.gold,backgroundColor:C.gold,tension:.3,yAxisID:'y1',order:1,pointRadius:4}
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},
-      scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'}},y1:{position:'right',beginAtZero:true,max:100,grid:{drawOnChartArea:false},ticks:{callback:v=>v+'%'}}}}
-  });
-  // disposition chart
-  new Chart(document.getElementById('dispoChart'),{
-    type:'bar',
-    data:{labels:MSHORT.slice(0,d.pa.length),datasets:[
-      {label:'Now/Comp',data:d.pa.map(m=>m.nowComp),backgroundColor:C.green,borderRadius:4},
-      {label:'Active PAs',data:d.pa.map(m=>m.activePA),backgroundColor:C.sky,borderRadius:4},
-      {label:'Not Interested',data:d.pa.map(m=>m.notInt),backgroundColor:C.amber,borderRadius:4},
-      {label:'No Contact',data:d.pa.map(m=>m.noContact),backgroundColor:C.red,borderRadius:4}
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'}}}}
-  });
-
-  // tech denials chart + open list
-  if(d.tech){
-    new Chart(document.getElementById('techChart'),{type:'bar',
-      data:{labels:MSHORT.slice(0,d.tech.months.length),datasets:[
-        {label:'Total',data:d.tech.months.map(m=>m.total),backgroundColor:C.navy,borderRadius:4},
-        {label:'Submitted',data:d.tech.months.map(m=>m.sub),backgroundColor:C.sky,borderRadius:4}
-      ]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'}}}}
-    });
-    document.getElementById('techOpenCount').textContent=d.tech.open.length+' pending';
-    document.getElementById('techTbody').innerHTML=d.tech.open.map(o=>
-      `<tr><td class="primary" style="font-size:12px">${o.name}</td><td class="num">${o.cn||'—'}</td><td>${o.date||'—'}</td><td style="font-size:12px;color:var(--text-sm)">${o.notes||'—'}</td></tr>`
-    ).join('')||'<tr><td colspan="4" style="color:var(--muted)">No open tech denials.</td></tr>';
-  }
-
-  // agency table (sorted desc by total)
-  const grand=d.totals.ref||d.agencies.reduce((s,a)=>s+a.total,0);
-  const ag=d.agencies.slice().sort((a,b)=>b.total-a.total);
-  const monCols=MSHORT.slice(0,N_MONTHS);
-  document.getElementById('agencyHead').innerHTML=
-    '<th style="min-width:180px;">Agency</th><th>Total</th><th>Q1</th>'+
-    monCols.map(m=>`<th>${m}</th>`).join('')+
-    '<th style="min-width:110px;">Share</th>';
-  document.getElementById('agencyTbody').innerHTML=ag.map(a=>{
-    const pct=grand?Math.round(a.total/grand*100):0;
-    const share=Math.min(pct*3,100);
-    const color=pct>=20?C.navy:pct>=8?C.sky:C.slate;
-    const cell=v=>v>0?v:'—';
-    return `<tr><td class="primary">${a.name}</td><td class="num">${a.total||'—'}</td><td class="num">${a.q1||'—'}</td>`+
-      (a.mo||[]).map(v=>`<td>${cell(v)}</td>`).join('')+
-      `<td><div class="minibar"><div class="mbar-bg"><div class="mbar-fill" style="width:${share}%;background:${color};"></div></div><span class="mbar-lbl">${pct}%</span></div></td></tr>`;
-  }).join('');
-
-  // provider table
-  document.getElementById('provTbody').innerHTML=d.providers.map(p=>{
-    const fc=p.faulty>=40?C.red:p.faulty>=20?C.amber:C.green;
-    return `<tr><td class="primary">${p.name}</td><td class="num">${p.nowComp}</td><td class="num">${p.activePA}</td>
-      <td class="num">${p.notInt}</td><td class="num">${p.noContact}</td>
-      <td><span style="font-weight:700;color:${C.sky}">${p.metPct?p.metPct+'%':'—'}</span></td>
-      <td><span style="font-weight:700;color:${fc}">${p.faulty?p.faulty.toFixed(2)+'%':'—'}</span></td></tr>`;
-  }).join('');
-}
-
-requireAuth(async function(){
+async function boot(){
   try{
-    const [rows, aRows]=await Promise.all([ loadTab(TAB), loadTab(TAB_ALLIANT) ]);
-    const d=parseIntake(rows);
-    d.tech=parseTech(aRows);
-    if(!d.monthly.length) throw new Error('Could not read the Intake tab layout.');
-    document.getElementById('asof').textContent='As of '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-    render(d);
+    const P=window.__INTAKE_ROWS__;
+    const [cRows,hRows]= P ? [P.cur,P.hist] : await Promise.all([ loadTab(TAB_CUR).catch(()=>[]), loadTab(TAB_HIST) ]);
+    const cur=parseIntake(cRows||[],L27), hist=parseIntake(hRows||[],L26);
+    if(!cur.has && !hist.has) throw new Error('No Intake numbers found in the sheet.');
+    render(cur,hist);
     document.getElementById('status').style.display='none';
     document.getElementById('page').style.display='block';
   }catch(e){
-    const s=document.getElementById('status');s.className='err';
-    s.innerHTML='Could not load live Intake data: '+e.message+'<br><br>If the sheet sharing or the Intake Department tab name changed, this page needs a quick update. Reload to retry.';
+    const s=document.getElementById('status'); s.className='err';
+    s.innerHTML='Could not load live Intake data: '+e.message+'<br><br>If this mentions the sheet not being publicly viewable, the Department Stats sheet needs to be shared as “anyone with the link can view.” Reload to try again.';
   }
-});
+}
+requireAuth(boot);
 </script>
 </body>
 </html>

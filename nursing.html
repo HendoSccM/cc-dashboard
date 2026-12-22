@@ -7,7 +7,6 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Second Chance CM — Nursing Assessments</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
 <style>
 :root{
   color-scheme: light;
@@ -143,6 +142,95 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 .em-copy{background:var(--gold);color:var(--navy-dk);border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;}
 .em-copy:hover{filter:brightness(.95);}
 .em-copied{color:var(--green);font-weight:700;font-size:12px;}
+/* at-risk reassessments + copyable IDs */
+.risk-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.risk-filter{display:inline-flex;background:#e2e8f0;border-radius:8px;padding:3px;gap:2px;}
+.risk-filter button{border:none;background:transparent;font-size:11px;font-weight:700;color:var(--slate);padding:5px 11px;border-radius:6px;cursor:pointer;}
+.risk-filter button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.copyall{border:1px solid var(--border);background:#f8fafc;color:var(--navy);border-radius:7px;font-size:11px;font-weight:800;padding:6px 11px;cursor:pointer;}
+.copyall:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.risk-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.risk-tbl th{text-align:left;padding:8px 10px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;background:#f8fafc;z-index:1;}
+.risk-tbl td{padding:8px 10px;border-bottom:1px solid #f1f5f9;color:var(--text-sm);vertical-align:middle;}
+.risk-tbl tr:hover td{background:#fafbff;}
+.risk-tbl td.mem{font-weight:700;color:var(--text);}
+.idcell{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;color:var(--navy);background:#eef2fb;border:1px solid #dbe3f4;border-radius:6px;padding:3px 8px;cursor:pointer;transition:background .12s;}
+.idcell:hover{background:var(--navy);color:#fff;}
+.idcell .ic{font-size:11px;opacity:.6;}
+.idcell.copied{background:var(--green-lt);color:#166534;border-color:#bbf7d0;}
+.dayscell{font-variant-numeric:tabular-nums;font-weight:800;}
+.dayscell.exp{color:var(--red);} .dayscell.soon{color:var(--amber);} .dayscell.ok{color:var(--slate);}
+.rk{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;}
+.rk.exp{background:#fde8e8;color:#7f1d1d;} .rk.d14{background:var(--amber-lt);color:#9a3412;} .rk.d30{background:#fef3c7;color:#92400e;} .rk.d45{background:var(--yellow-lt);color:#854d0e;}
+.rrow{padding:7px 0;border-bottom:1px solid #f1f5f9;}
+.rrow:last-child{border-bottom:none;}
+.rrow .r1{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.rrow .rn{font-size:12.5px;font-weight:700;color:var(--text);}
+.rrow .r2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:4px;}
+.trend-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+.tstat{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 14px;}
+.tstat b{display:block;font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.15;}
+.tstat span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+.tstat em{font-style:normal;font-size:11px;color:var(--muted);display:block;}
+.tstat .up{color:var(--red);} .tstat .down{color:var(--green);}
+#trendChart svg{width:100%;height:auto;display:block;}
+@media(max-width:700px){.trend-stats{grid-template-columns:repeat(2,1fr);}}
+.glance{display:grid;grid-template-columns:280px 1fr;gap:16px;}
+.g-health{background:linear-gradient(160deg,var(--navy-dk),var(--navy-lt));border-radius:16px;padding:22px 18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.g-health svg{width:190px;height:190px;display:block;}
+.g-cap{margin-top:12px;font-size:12px;color:rgba(255,255,255,.75);line-height:1.7;}
+.g-cap b{color:#fff;font-size:14px;}
+.g-cap .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;}
+.g-main{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 22px;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.g-q{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;}
+.g-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.g-tile{border:1px solid var(--border);border-left:6px solid var(--muted);border-radius:12px;padding:13px 16px;background:#fff;}
+.g-tile.red{border-left-color:#7f1d1d;background:#fff8f8;} .g-tile.org{border-left-color:var(--red);} .g-tile.amb{border-left-color:var(--amber);}
+.g-tile .gl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);}
+.g-tile b{display:block;font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin:4px 0 2px;}
+.g-tile.red b{color:#7f1d1d;} .g-tile.org b{color:var(--red);} .g-tile.amb b{color:var(--amber);}
+.g-tile .gs{font-size:11px;color:var(--muted);}
+.g-tile.click{cursor:pointer;transition:box-shadow .15s,transform .15s;}
+.g-tile.click:hover{box-shadow:0 6px 18px rgba(15,23,42,.12);transform:translateY(-1px);}
+.g-tile .go{font-size:11px;font-weight:800;color:var(--navy);margin-top:6px;}
+.g-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+.g-chip{background:#f1f5f9;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--slate);}
+.g-chip b{color:var(--text);}
+@media(max-width:1000px){.glance{grid-template-columns:1fr;}}
+@media(max-width:620px){.g-tiles{grid-template-columns:1fr;}}
+.pipe-strip{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--border);border-radius:14px;margin-top:14px;box-shadow:0 2px 8px rgba(15,23,42,.05);overflow:hidden;}
+.ps-head{background:#f5f3fd;padding:12px 18px;display:flex;flex-direction:column;justify-content:center;min-width:170px;border-right:1px solid var(--border);}
+.ps-head span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--purple);}
+.ps-head b{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1.1;color:var(--text);}
+.ps-p{flex:1;padding:12px 18px;border-right:1px solid #f1f5f9;min-width:0;}
+.ps-p:last-child{border-right:none;}
+.ps-n{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--text);}
+.ps-n b{font-size:18px;font-weight:800;}
+.ps-bar{height:5px;border-radius:3px;background:#eef2f7;margin:6px 0;overflow:hidden;}
+.ps-bar i{display:block;height:100%;background:var(--purple);border-radius:3px;}
+.ps-f{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ps-f .w{color:var(--red);font-weight:700;} .ps-f .a{color:var(--amber);font-weight:700;} .ps-f .g{color:var(--green);font-weight:700;}
+@media(max-width:800px){.pipe-strip{flex-direction:column;}.ps-head{border-right:none;border-bottom:1px solid var(--border);}.ps-p{border-right:none;border-bottom:1px solid #f1f5f9;}}
+.g-split{width:100%;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);text-align:left;}
+.gsr{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:#fff;}
+.gsr b{font-size:12px;}
+.gsb{height:5px;border-radius:3px;background:rgba(255,255,255,.14);margin:4px 0 2px;overflow:hidden;}
+.gsb i{display:block;height:100%;border-radius:3px;}
+.gsn{font-size:10.5px;color:rgba(255,255,255,.55);margin-bottom:8px;line-height:1.3;}
+.risk-empty{padding:26px;text-align:center;color:var(--muted);font-size:13px;}
+.risk-scroll{max-height:420px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;}
+.card-click{cursor:pointer;}
+.card-click:hover{text-decoration:underline;}
+#listModal{position:fixed;inset:0;z-index:9100;background:rgba(9,29,66,.55);display:none;align-items:center;justify-content:center;padding:20px;}
+#listModal.show{display:flex;}
+.lm-card{background:#fff;border-radius:14px;width:100%;max-width:760px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden;}
+.lm-head{background:linear-gradient(135deg,var(--navy-dk),var(--navy-lt));color:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.lm-head .t{font-size:14px;font-weight:800;}
+.lm-head .s{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;}
+.lm-x{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:7px;font-size:16px;cursor:pointer;}
+.lm-body{padding:14px 18px;overflow-y:auto;}
+.lm-foot{padding:10px 18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.lm-hint{font-size:11px;color:var(--muted);}
 
 /* ── PIPELINE ── */
 .pipe-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
@@ -193,12 +281,12 @@ function requireAuth(onUnlock){
   <div class="dept-bar-inner">
     <span class="dept-brand">Second Chance CM</span>
     <nav class="dept-links">
-      <a href="index.html">Care Coordinators</a>
       <a href="intake.html">Intake</a>
-      <a href="alliant.html">Alliant</a>
+      <a href="projected.html">Projected Clients</a>
       <a class="active">Nursing</a>
+      <a href="index.html">Care Coordinators</a>
+      <a href="ca.html">Comm Analyst</a>
       <a href="medicaid.html">Medicaid</a>
-      <a href="ca.html">CA</a>
     </nav>
   </div>
 </div>
@@ -221,23 +309,65 @@ function requireAuth(onUnlock){
 <div class="page" id="page" style="display:none">
 
   <div class="section-label">At a Glance</div>
-  <div class="hero">
-    <div class="hero-left">
-      <div class="hero-case" id="heroCase">–<small>members</small></div>
-      <div class="hero-sub" id="heroSub">across the nursing team</div>
-      <div class="hero-split">
-        <div class="hs"><div class="n" id="heroIA">–</div><div class="l">Initial <b id="heroIAo">–</b> due/ovd</div></div>
-        <div class="hs"><div class="n" id="heroRA">–</div><div class="l">Reassess <b id="heroRAx">–</b> at risk</div></div>
-        <div class="hs"><div class="n" id="heroNurses">–</div><div class="l">Nurses</div></div>
-      </div>
+  <div class="glance">
+    <div class="g-health">
+      <div id="gDonut"></div>
+      <div class="g-cap" id="gCap"></div>
     </div>
-    <div class="hero-right" id="heroStats"></div>
+    <div class="g-main">
+      <div class="g-q">What needs attention</div>
+      <div class="g-tiles" id="gTiles"></div>
+      <div class="g-foot" id="gFoot"></div>
+    </div>
   </div>
 
-  <div class="section-label">Assessment Status — Whole Team</div>
+  <div class="pipe-strip" id="pipeRow"></div>
+
+  <div class="section-label">Monthly Assessments — This Year vs Last Year</div>
   <div class="card">
-    <div class="statusgrid" id="statusGrid"></div>
-    <div class="note">Each bar is the full set of assessments; the colored slivers on the right are what needs attention. Hover a segment for its count.</div>
+    <div class="card-title"><span id="trendRange" style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:var(--slate)">Monthly assessments</span>
+      <span class="risk-filter" id="trendMetric">
+        <button data-m="back" class="on">Total due back</button>
+        <button data-m="ia">Initial</button>
+        <button data-m="ra">Reassess</button>
+      </span>
+    </div>
+    <div class="trend-stats" id="trendStats"></div>
+    <div id="trendChart"></div>
+    <div class="legend" style="justify-content:center" id="trendLegend"></div>
+    <div class="note">Each month shows this year next to the same month last year. The current month is highlighted in gold. New months appear as their numbers are entered in the sheet.</div>
+  </div>
+
+  <div class="section-label">Tech Denials <span class="tools"><button class="copyall" id="techToggle" onclick="toggleTech()">Show open list</button></span></div>
+  <div class="card">
+    <div class="trend-stats" id="techStats"></div>
+    <div id="techChart"></div>
+    <div class="legend" style="justify-content:center"><div class="li"><span class="sw" style="background:#cbd5e1"></span>Denials</div><div class="li"><span class="sw" style="background:#6b44c9"></span>Submitted for reconsideration</div><div class="li"><span class="sw" style="background:#1a9e6e"></span>Approved</div></div>
+    <div id="techPanel" style="display:none;margin-top:14px">
+      <div class="risk-scroll"><table class="risk-tbl"><thead><tr><th>Member</th><th>Case #</th><th>Denied</th><th>Reconsideration sent</th><th>Owner</th></tr></thead><tbody id="techTbody"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="section-label">Team-wide: Reassessments Expired &amp; Expiring <span class="tools"><button class="copyall" id="riskToggle" onclick="toggleRisk()">Show all</button></span></div>
+  <div class="card" id="riskPanel" style="display:none">
+    <div class="card-title">
+      <span id="riskCount">Certifications expired or lapsing soon</span>
+      <span class="risk-toolbar">
+        <span class="risk-filter" id="riskFilter">
+          <button data-f="all" class="on">All at-risk</button>
+          <button data-f="expired">Expired only</button>
+          <button data-f="14">≤14 days</button>
+        </span>
+        <button class="copyall" onclick="copyAllRisk()">⧉ Copy all case #s</button>
+      </span>
+    </div>
+    <div class="risk-scroll">
+      <table class="risk-tbl">
+        <thead><tr><th>Member</th><th>Case #</th><th>Nurse</th><th>Certified Through</th><th>Days</th><th>Status</th></tr></thead>
+        <tbody id="riskTbody"></tbody>
+      </table>
+    </div>
+    <div class="note">Click any case # to copy it for CRM lookup, or “Copy all” to grab the whole list. Expired certifications are listed first.</div>
   </div>
 
   <div class="section-label">
@@ -251,18 +381,24 @@ function requireAuth(onUnlock){
     </span>
   </div>
   <div class="ngrid" id="ngrid"></div>
-  <div class="note" id="gridNote">Tap any nurse to expand their full Initial &amp; Reassessment detail.</div>
+  <div class="note" id="gridNote">Click “details” on any nurse to see who is expired or close to expiring (with click-to-copy case #s) plus their full breakdown.</div>
 
-  <div class="section-label">Monthly Assessment Trend</div>
-  <div class="card">
-    <div class="card-title">Initial Assessments &amp; Reassessments by Month <span id="trendRange">2026</span></div>
-    <div class="chart-wrap"><canvas id="trendChart" height="150"></canvas></div>
-    <div class="note">Monthly totals of Initial Assessments (IA) and Reassessments (RA) completed / due back. History from Alliant Numbers '26; 2027 months appear as they're entered.</div>
+</div>
+
+<div id="listModal">
+  <div class="lm-card">
+    <div class="lm-head">
+      <div><div class="t" id="lmTitle">At-risk reassessments</div><div class="s" id="lmSub"></div></div>
+      <button class="lm-x" onclick="closeList()">&times;</button>
+    </div>
+    <div class="lm-body">
+      <table class="risk-tbl">
+        <thead><tr><th>Member</th><th>Case #</th><th>Type</th><th>Date</th><th>Days</th><th>Status</th></tr></thead>
+        <tbody id="lmTbody"></tbody>
+      </table>
+    </div>
+    <div class="lm-foot"><span class="lm-hint">Click a case # to copy it.</span><button class="copyall" onclick="copyListIds()">⧉ Copy all case #s</button></div>
   </div>
-
-  <div class="section-label">Review &amp; Submission Pipeline</div>
-  <div class="pipe-row" id="pipeRow"></div>
-
 </div>
 
 <div id="emailModal">
@@ -388,53 +524,46 @@ function renderHero(detail){
   const iaTotal=t.iaTotal||sum('iaTotal'), iaOvd=t.iaOvd||sum('iaOvd'), iaDue7=t.iaDue7||sum('iaDue7');
   const raTotal=t.raTotal||sum('raTotal');
   const ra45=(t.ra45||sum('ra45')), ra30=(t.ra30||sum('ra30')), ra2wk=(t.ra2wk||sum('ra2wk')), raExp=(t.raExp||sum('raExp'));
-  const raRisk=ra45+ra30+ra2wk+raExp;
+  const raSoon=ra45+ra30+ra2wk;
   const pipeTotal=detail.pipe.reduce((a,p)=>a+p.total,0);
-  const needAttn=iaOvd+raExp;             // act now
   const clearNurses=nn.filter(n=>statusOf(n)==='green').length;
-
-  document.getElementById('heroCase').innerHTML = caseload.toLocaleString()+'<small>members</small>';
-  document.getElementById('heroSub').textContent = iaTotal+raTotal+' assessments on the team';
-  document.getElementById('heroIA').textContent = iaTotal;
-  document.getElementById('heroIAo').textContent = iaOvd;
-  document.getElementById('heroRA').textContent = raTotal;
-  document.getElementById('heroRAx').textContent = raRisk;
-  document.getElementById('heroNurses').textContent = nn.length;
-
-  const stats=[
-    {c:'red', l:'Act Now', v:needAttn, s:iaOvd+' IA overdue · '+raExp+' RA expired'},
-    {c:'amber', l:'Coming Due', v:iaDue7+ra2wk+ra30+ra45, s:'IA ≤7d + RA ≤45d window'},
-    {c:'green', l:'Nurses Clear', v:clearNurses+'/'+nn.length, s:'no overdue or expired'},
-    {c:'sky', l:'Initial Assessments', v:iaTotal, s:iaOvd+' due/ovd · '+iaDue7+' ≤7d'},
-    {c:'navy', l:'Reassessments', v:raTotal, s:raRisk+' within 45d · '+raExp+' expired'},
-    {c:'purple', l:'In Pipeline', v:pipeTotal, s:detail.pipe.length+' in review/submit'}
-  ];
-  document.getElementById('heroStats').innerHTML = stats.map(s=>
-    '<div class="stat '+s.c+'"><div class="stat-label">'+s.l+'</div><div class="stat-value">'+s.v+'</div><div class="stat-sub">'+s.s+'</div></div>'
-  ).join('');
+  const all=iaTotal+raTotal, now=iaOvd+raExp, soon=iaDue7+raSoon, ok=Math.max(0,all-now-soon);
+  const onTrack=Math.max(0,all-now);   // on track = not overdue / not expired (due-soon items still count as on track)
+  const okPct=all>0?Math.round(onTrack/all*100):0;
+  // health ring: on track / coming due / act now
+  const R=70, CIRC=2*Math.PI*R; let off=0;
+  const arc=(v,color)=>{ if(v<=0||all<=0) return ''; const len=v/all*CIRC; const s='<circle cx="95" cy="95" r="'+R+'" fill="none" stroke="'+color+'" stroke-width="18" stroke-dasharray="'+len+' '+(CIRC-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 95 95)"/>'; off+=len; return s; };
+  document.getElementById('gDonut').innerHTML='<svg viewBox="0 0 190 190" role="img" aria-label="'+okPct+'% of assessments on track">'+
+    '<circle cx="95" cy="95" r="'+R+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="18"/>'+
+    arc(ok,'#34d399')+arc(soon,'#fbbf24')+arc(now,'#f87171')+
+    '<text x="95" y="93" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">'+okPct+'%</text>'+
+    '<text x="95" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.7)" letter-spacing="1">ON TRACK</text></svg>';
+  document.getElementById('gCap').innerHTML='<b>'+all.toLocaleString()+'</b> assessments · <b>'+nn.length+'</b> nurses<br>'+
+    '<span class="dot" style="background:#34d399"></span>'+onTrack+' on track &nbsp; <span class="dot" style="background:#f87171"></span>'+now+' overdue<br><span class="dot" style="background:#fbbf24"></span>'+soon+' of the on-track are coming due'+
+    '<div class="g-split">'+splitRow('Initial',Math.max(0,iaTotal-iaOvd),iaTotal)+splitRow('Reassess',Math.max(0,raTotal-raExp),raTotal)+'</div>';
+  document.getElementById('gTiles').innerHTML=
+    '<div class="g-tile red click" onclick="showExpired()"><div class="gl">Reassessments expired</div><b>'+raExp+'</b><div class="gs">certification has lapsed</div><div class="go">See who →</div></div>'+
+    '<div class="g-tile org"><div class="gl">Initial assessments overdue</div><b>'+iaOvd+'</b><div class="gs">past their due date · of '+iaTotal+' initial</div></div>'+
+    '<div class="g-tile amb"><div class="gl">Coming due</div><b>'+soon+'</b><div class="gs">'+iaDue7+' initial within 7 days · '+raSoon+' reassess within 45 days</div></div>';
+  document.getElementById('gFoot').innerHTML=
+    '<span class="g-chip"><b>'+caseload.toLocaleString()+'</b> members on caseload</span>'+
+    '<span class="g-chip"><b>'+clearNurses+' of '+nn.length+'</b> nurses fully clear</span>'+
+    '<span class="g-chip"><b>'+pipeTotal+'</b> in review / submission</span>';
   return {iaTotal,iaOvd,iaDue7,raTotal,ra45,ra30,ra2wk,raExp};
+}
+function splitRow(label,ok,total){ const p=total>0?Math.round(ok/total*100):0, c=p>=90?'#34d399':(p>=70?'#fbbf24':'#f87171');
+  return '<div class="gsr"><span>'+label+'</span><b style="color:'+c+'">'+p+'% on track</b></div><div class="gsb"><i style="width:'+p+'%;background:'+c+'"></i></div><div class="gsn">'+ok+' of '+total+'</div>'; }
+function showExpired(){
+  RISKFILTER='expired';
+  document.querySelectorAll('#riskFilter button').forEach(x=>x.classList.toggle('on',x.dataset.f==='expired'));
+  renderRisk();
+  const p=document.getElementById('riskPanel'); p.style.display='block';
+  document.getElementById('riskToggle').textContent='Hide list';
+  p.scrollIntoView({behavior:'smooth',block:'center'});
 }
 
 function seg(w,color,label,val){ if(w<=0) return ''; return '<div class="seg" style="flex:'+w+';background:'+color+'" title="'+label+': '+val+'"></div>'; }
 function li(color,label,val){ return '<div class="li"><span class="sw" style="background:'+color+'"></span>'+label+' <b>'+val+'</b></div>'; }
-function renderStatusBars(T){
-  const iaOk=Math.max(0,T.iaTotal-T.iaDue7-T.iaOvd);
-  const raOk=Math.max(0,T.raTotal-T.ra45-T.ra30-T.ra2wk-T.raExp);
-  const iaAtt=T.iaDue7+T.iaOvd, raAtt=T.ra45+T.ra30+T.ra2wk+T.raExp;
-  const html=
-  '<div class="sbar-block">'+
-    '<div class="sbar-head"><div class="t">Initial Assessments <small>'+T.iaTotal+' total</small></div><div class="att" style="color:var(--red)">'+iaAtt+' need attention</div></div>'+
-    '<div class="sbar">'+seg(iaOk,C.green,'On track',iaOk)+seg(T.iaDue7,C.amber,'Due within 7 days',T.iaDue7)+seg(T.iaOvd,C.red,'Due / overdue',T.iaOvd)+'</div>'+
-    '<div class="legend">'+li(C.green,'On track',iaOk)+li(C.amber,'Due ≤7d',T.iaDue7)+li(C.red,'Due / overdue',T.iaOvd)+'</div>'+
-  '</div>'+
-  '<div class="sbar-block">'+
-    '<div class="sbar-head"><div class="t">Reassessments <small>'+T.raTotal+' total</small></div><div class="att" style="color:var(--amber)">'+raAtt+' within 45 days</div></div>'+
-    '<div class="sbar">'+seg(raOk,C.green,'Clear',raOk)+seg(T.ra45,'#eab308','31–45 days',T.ra45)+seg(T.ra30,C.amber,'15–30 days',T.ra30)+seg(T.ra2wk,'#ea580c','0–14 days',T.ra2wk)+seg(T.raExp,'#7f1d1d','Expired',T.raExp)+'</div>'+
-    '<div class="legend">'+li(C.green,'Clear',raOk)+li('#eab308','31–45d',T.ra45)+li(C.amber,'15–30d',T.ra30)+li('#ea580c','0–14d',T.ra2wk)+li('#7f1d1d','Expired',T.raExp)+'</div>'+
-  '</div>';
-  document.getElementById('statusGrid').innerHTML=html;
-}
-
 function nurseCard(n,idx){
   const st=statusOf(n);
   const iaOk=Math.max(0,n.iaTotal-n.iaDue7-n.iaOvd);
@@ -447,8 +576,8 @@ function nurseCard(n,idx){
     seg(raOk,C.navy,'RA clear',raOk)+seg(raRisk,C.amber,'RA ≤45d',raRisk)+seg(n.raExp,'#7f1d1d','RA expired',n.raExp)+'</div>';
   const pills=[];
   if(n.iaOvd>0) pills.push('<span class="pill r">'+n.iaOvd+' IA overdue</span>');
-  if(n.raExp>0) pills.push('<span class="pill x">'+n.raExp+' RA expired</span>');
-  if(raRisk>0) pills.push('<span class="pill a">'+raRisk+' RA ≤45d</span>');
+  if(n.raExp>0) pills.push('<span class="pill x" style="cursor:pointer" onclick="event.stopPropagation();this.closest(\'.ncard\').classList.add(\'open\')" title="See who is expired">'+n.raExp+' RA expired ⧉</span>');
+  if(raRisk>0) pills.push('<span class="pill a" style="cursor:pointer" onclick="event.stopPropagation();this.closest(\'.ncard\').classList.add(\'open\')" title="See expiring reassessments">'+raRisk+' RA ≤45d ⧉</span>');
   if(n.iaDue7>0) pills.push('<span class="pill y">'+n.iaDue7+' IA due ≤7d</span>');
   if(!pills.length) pills.push('<span class="pill g">All clear</span>');
   const mi=(cls,v,l)=>'<div class="m '+cls+'"><div class="mv">'+(v>0?v:'–')+'</div><div class="ml">'+l+'</div></div>';
@@ -457,6 +586,14 @@ function nurseCard(n,idx){
      mi('ok',n.iaTotal,'Total')+mi(n.iaDue7>0?'warn':'ok',n.iaDue7,'Due ≤7d')+mi(n.iaOvd>0?'hot':'ok',n.iaOvd,'Due / Ovd')+'</div></div>'+
    '<div class="detail-grp"><div class="gh">Reassessments (certification window)</div><div class="mini">'+
      mi('ok',n.raTotal,'Total')+mi(n.ra45>0?'warn':'ok',n.ra45,'31–45d')+mi(n.ra30>0?'warn':'ok',n.ra30,'15–30d')+mi(n.ra2wk>0?'hot':'ok',n.ra2wk,'0–14d')+mi(n.raExp>0?'hot':'ok',n.raExp,'Expired')+'</div></div>';
+  // who is expired / close to expiring for THIS nurse — shown inside the card's details
+  const em=n.email||{};
+  const risk=[].concat(em.raExpired||[],em.raExpiring||[]).sort((a,b)=>a.days-b.days);
+  const riskHtml = risk.length
+    ? '<div class="detail-grp"><div class="gh">Reassessments expired / expiring ('+risk.length+')</div>'+risk.map(it=>{ const s=raStatus(it.days);
+        return '<div class="rrow"><div class="r1"><span class="rn">'+it.member+'</span>'+idCell(it.cs)+'</div>'+
+          '<div class="r2"><span class="rk '+s.k+'">'+s.label+'</span><span>certified through '+it.date+'</span><span class="dayscell '+dayCls(it.days)+'">'+dayTxt(it.days)+'</span></div></div>'; }).join('')+'</div>'
+    : '<div class="detail-grp"><div class="gh">Reassessments expired / expiring</div><div class="note" style="margin:0">None expired or within 45 days.</div></div>';
   return '<div class="ncard st-'+st+'" data-i="'+idx+'" onclick="this.classList.toggle(\'open\')">'+
     '<div class="ncard-top"><div class="ncard-name-wrap"><div class="ncard-name"><span class="dot"></span>'+n.name+'</div>'+
       '<button class="email-btn" onclick="event.stopPropagation();openEmail('+idx+')" title="Draft an overdue-assessment email for '+n.name+'">✉ Email</button></div>'+
@@ -464,7 +601,7 @@ function nurseCard(n,idx){
     bar+
     '<div class="pillrow">'+pills.join('')+'</div>'+
     '<div class="ncard-foot"><span>'+n.iaTotal+' IA · '+n.raTotal+' RA</span><span><span class="chev">▾</span> details</span></div>'+
-    '<div class="ncard-detail">'+detail+'</div>'+
+    '<div class="ncard-detail" onclick="event.stopPropagation()">'+riskHtml+detail+'</div>'+
   '</div>';
 }
 function renderGrid(sort){
@@ -565,30 +702,145 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeEmail(); });
 document.addEventListener('click',e=>{ if(e.target&&e.target.id==='emailModal') closeEmail(); });
 
 function renderPipe(pipe){
-  document.getElementById('pipeRow').innerHTML = pipe.map(p=>{
-    const d=[];
-    if(p.iaOvd>0) d.push('<span class="pill r">'+p.iaOvd+' IA due/ovd</span>');
-    if(p.ra45>0) d.push('<span class="pill a">'+p.ra45+' RA ≤45d</span>');
-    if(p.raExp>0) d.push('<span class="pill x">'+p.raExp+' RA expired</span>');
-    if(!d.length) d.push('<span class="pill g">clear</span>');
-    return '<div class="pipe-card"><div class="pn">'+p.person+'</div><div class="pt">'+p.total+'<small>assessments</small></div>'+
-      '<div class="pd">'+d.join('')+'</div><div class="note" style="margin-top:8px">'+p.iaTotal+' initial · '+p.raTotal+' reassess</div></div>';
-  }).join('');
+  // One slim strip: total waiting, then each reviewer with their count and only the flags that matter.
+  const total=pipe.reduce((a,p)=>a+p.total,0), mx=Math.max.apply(null,pipe.map(p=>p.total).concat([1]));
+  document.getElementById('pipeRow').innerHTML='<div class="ps-head"><span>In review / submission</span><b>'+total+'</b></div>'+
+    pipe.map(p=>{ const f=[];
+      if(p.raExp>0) f.push('<span class="w">'+p.raExp+' reassess expired</span>');
+      if(p.iaOvd>0) f.push('<span class="w">'+p.iaOvd+' initial overdue</span>');
+      if(p.ra45>0) f.push('<span class="a">'+p.ra45+' reassess ≤45d</span>');
+      if(!f.length) f.push('<span class="g">nothing overdue</span>');
+      return '<div class="ps-p"><div class="ps-n"><span>'+p.person+'</span><b>'+p.total+'</b></div><div class="ps-bar"><i style="width:'+Math.round(p.total/mx*100)+'%"></i></div><div class="ps-f">'+f.join(' · ')+'</div></div>';
+    }).join('');
 }
 
-function renderTrend(trend){
-  document.getElementById('trendRange').textContent = trend.length ? (trend[0].label+' – '+trend[trend.length-1].label) : '';
-  new Chart(document.getElementById('trendChart'),{
-    data:{labels:trend.map(m=>m.label),datasets:[
-      {type:'bar',label:'Total Due Back',data:trend.map(m=>m.back),backgroundColor:'rgba(47,147,192,.16)',borderColor:'rgba(47,147,192,.4)',borderWidth:1,order:3,barPercentage:.7,categoryPercentage:.8},
-      {type:'line',label:'Initial Assessments',data:trend.map(m=>m.ia),borderColor:C.gold,backgroundColor:C.gold,tension:.35,pointRadius:3,borderWidth:2.5,order:1},
-      {type:'line',label:'Reassessments',data:trend.map(m=>m.ra),borderColor:C.navy,backgroundColor:C.navy,tension:.35,pointRadius:3,borderWidth:2.5,order:2}
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,font:{size:11}}}},
-      scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{size:11}}},x:{grid:{display:false},ticks:{font:{size:11}}}}}
-  });
+// Monthly trend: current year vs the same months last year. Pure inline SVG (no chart library).
+const HIST_YR='2026', CUR_YR='2027';
+let TREND={hist:[],cur:[]}, TMETRIC='back';
+const TLAB={back:'Total due back',ia:'Initial assessments',ra:'Reassessments'};
+function dlt(now,was){ if(was==null) return '<em>no prior data</em>'; const d=now-was, p=was>0?Math.round(d/was*100):null;
+  return '<em><b style="display:inline;font-size:12px;color:var(--navy)">'+(d>0?'▲ +':(d<0?'▼ ':'— '))+d+'</b>'+(p==null?'':' ('+(p>0?'+':'')+p+'%)')+' vs '+was+'</em>'; }
+function renderTrend(hist,cur){ TREND={hist:hist||[],cur:cur||[]}; drawTrend(); }
+function drawTrend(){
+  const el=document.getElementById('trendChart'), st=document.getElementById('trendStats'), k=TMETRIC;
+  const H=TREND.hist, C=TREND.cur, hBy={}, cBy={}; H.forEach(m=>hBy[m.mi]=m); C.forEach(m=>cBy[m.mi]=m);
+  document.getElementById('trendRange').textContent=TLAB[k]+' by month · '+CUR_YR+' vs '+HIST_YR;
+  document.getElementById('trendLegend').innerHTML='<div class="li"><span class="sw" style="background:#cbd5e1"></span>'+HIST_YR+'</div><div class="li"><span class="sw" style="background:#0e2a5c"></span>'+CUR_YR+'</div><div class="li"><span class="sw" style="background:#f5a623"></span>Current month</div>';
+  if(!H.length && !C.length){ st.innerHTML=''; el.innerHTML='<div class="risk-empty">No monthly numbers entered yet.</div>'; return; }
+  const f=C.length?C[C.length-1]:null;   // current month = latest month of this year with numbers
+  if(f){
+    const same=hBy[f.mi], prior=f.mi>0?cBy[f.mi-1]:hBy[11];
+    const ytdC=C.reduce((a,m)=>a+m[k],0), ytdH=C.reduce((a,m)=>a+(hBy[m.mi]?hBy[m.mi][k]:0),0);
+    const priorLbl=f.mi>0?(MSHORT[f.mi-1]+' '+CUR_YR):('Dec '+HIST_YR);
+    st.innerHTML=
+      '<div class="tstat" style="border-color:#f5a623;background:#fffaf0"><span>Current month · '+MSHORT[f.mi]+' '+CUR_YR+'</span><b>'+f[k]+'</b><em>'+f.ia+' initial · '+f.ra+' reassess</em></div>'+
+      '<div class="tstat"><span>vs '+MSHORT[f.mi]+' '+HIST_YR+' (same month)</span><b>'+(same?same[k]:'–')+'</b>'+dlt(f[k],same?same[k]:null)+'</div>'+
+      '<div class="tstat"><span>vs last month · '+priorLbl+'</span><b>'+(prior?prior[k]:'–')+'</b>'+dlt(f[k],prior?prior[k]:null)+'</div>'+
+      '<div class="tstat"><span>'+CUR_YR+' year to date</span><b>'+ytdC.toLocaleString()+'</b>'+dlt(ytdC,ytdH||null).replace(' vs ',' vs same months '+HIST_YR+': ')+'</div>';
+  } else {
+    const peak=H.reduce((a,m)=>m[k]>a[k]?m:a,H[0]), tot=H.reduce((a,m)=>a+m[k],0);
+    st.innerHTML='<div class="tstat"><span>'+HIST_YR+' total</span><b>'+tot.toLocaleString()+'</b><em>&nbsp;</em></div><div class="tstat"><span>'+HIST_YR+' monthly avg</span><b>'+Math.round(tot/H.length)+'</b><em>&nbsp;</em></div><div class="tstat"><span>Busiest month</span><b>'+MSHORT[peak.mi]+'</b><em>'+peak[k]+'</em></div><div class="tstat"><span>'+CUR_YR+'</span><b>–</b><em>no months entered yet</em></div>';
+  }
+  const W=1000,Ht=300,pl=38,pr=8,pt=26,pb=30, ih=Ht-pt-pb;
+  const mx=Math.max.apply(null,H.concat(C).map(m=>m[k]).concat([1]));
+  const top=Math.max(50,Math.ceil(mx/50)*50), gw=(W-pl-pr)/12, bw=Math.min(30,gw*0.34), y=v=>pt+ih-(v/top*ih);
+  let s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Monthly assessments, this year vs last year">';
+  for(let g=0;g<=4;g++){ const v=top*g/4, yy=y(v); s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#eef2f7"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#94a3b8">'+v+'</text>'; }
+  for(let i=0;i<12;i++){ const cx=pl+gw*i+gw/2, hm=hBy[i], cm=cBy[i], isF=f&&f.mi===i;
+    if(isF) s+='<rect x="'+(cx-gw/2+3)+'" y="'+(pt-14)+'" width="'+(gw-6)+'" height="'+(ih+14+pb-4)+'" rx="8" fill="#fff7e6"/>';
+    if(hm){ s+='<rect x="'+(cx-bw-1.5)+'" y="'+y(hm[k])+'" width="'+bw+'" height="'+(pt+ih-y(hm[k]))+'" rx="3" fill="#cbd5e1"><title>'+MSHORT[i]+' '+HIST_YR+' — '+TLAB[k]+': '+hm[k]+'</title></rect>';
+      s+='<text x="'+(cx-bw/2-1.5)+'" y="'+(y(hm[k])-5)+'" text-anchor="middle" font-size="10" fill="#94a3b8">'+hm[k]+'</text>'; }
+    if(cm){ s+='<rect x="'+(cx+1.5)+'" y="'+y(cm[k])+'" width="'+bw+'" height="'+(pt+ih-y(cm[k]))+'" rx="3" fill="'+(isF?'#f5a623':'#0e2a5c')+'"><title>'+MSHORT[i]+' '+CUR_YR+' — '+TLAB[k]+': '+cm[k]+'</title></rect>';
+      s+='<text x="'+(cx+bw/2+1.5)+'" y="'+(y(cm[k])-5)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">'+cm[k]+'</text>'; }
+    s+='<text x="'+cx+'" y="'+(Ht-9)+'" text-anchor="middle" font-size="11" font-weight="'+(isF?800:400)+'" fill="'+(isF?'#0f172a':'#64748b')+'">'+MSHORT[i]+'</text>'; }
+  el.innerHTML=s+'</svg>';
 }
+
+// ── TECH DENIALS (moved here from the old Alliant tab) ──
+function parseTech(rows){
+  let os=-1, ms=-1, end=rows.length;
+  rows.forEach((r,i)=>{ const a=String(r[0]||'').trim(); if(a==='Current Tech Denials') os=i; else if(a==='Tech Denials by Month') ms=i; else if(a==='Due Back by County' && end===rows.length) end=i; });
+  const months=[], open=[];
+  if(ms>=0) for(let i=ms+1;i<end;i++){ const mi=monIdx(rows[i][0]); if(mi<0) continue;
+    const has=[1,2,3].some(c=>String(rows[i][c]==null?'':rows[i][c]).trim()!=='');
+    months.push({mi,total:num(rows[i][1]),sub:num(rows[i][2]),appr:num(rows[i][3]),has}); }
+  if(os>=0) for(let i=os+1;i<(ms>=0?ms:end);i++){ const nm=String(rows[i][0]||'').trim(); if(!nm) continue;
+    const m=nm.match(/^(.*?)[\s,]*\(?#?(\d{4,})\)?\s*$/);
+    open.push({member:m?m[1].trim():nm, cs:m?m[2]:'', recon:String(rows[i][2]==null?'':rows[i][2]).trim(), denied:String(rows[i][5]==null?'':rows[i][5]).trim(), owner:String(rows[i][6]==null?'':rows[i][6]).trim()}); }
+  return {months,open};
+}
+// this year's numbers once any are entered, otherwise last year's
+function pickTech(curRows,histRows){ const c=parseTech(curRows), hh=parseTech(histRows);
+  const useCur=c.months.some(m=>m.has&&(m.total||m.sub||m.appr));
+  return {yr:useCur?CUR_YR:HIST_YR, months:(useCur?c.months:hh.months).filter(m=>m.has), open:c.open.length?c.open:hh.open}; }
+function toggleTech(){ const p=document.getElementById('techPanel'); const open=p.style.display==='none'; p.style.display=open?'block':'none'; document.getElementById('techToggle').textContent=open?'Hide open list':('Show open list ('+TECHN+')'); }
+let TECHN=0;
+function renderTech(t){
+  const M=t.months, sum=f=>M.reduce((a,m)=>a+m[f],0); TECHN=t.open.length;
+  document.getElementById('techToggle').textContent='Show open list ('+TECHN+')';
+  const tot=sum('total'), sub=sum('sub'), ap=sum('appr');
+  document.getElementById('techStats').innerHTML=
+    '<div class="tstat" style="border-color:#f5a623;background:#fffaf0"><span>Open right now</span><b>'+t.open.length+'</b><em>current tech denials</em></div>'+
+    '<div class="tstat"><span>'+t.yr+' denials</span><b>'+tot+'</b><em>'+(M.length?Math.round(tot/M.length):0)+' per month</em></div>'+
+    '<div class="tstat"><span>Sent for reconsideration</span><b>'+sub+'</b><em>'+(tot?Math.round(sub/tot*100):0)+'% of denials</em></div>'+
+    '<div class="tstat"><span>Approved</span><b>'+ap+'</b><em>'+(sub?Math.round(ap/sub*100):0)+'% of those sent</em></div>';
+  const el=document.getElementById('techChart');
+  if(!M.length){ el.innerHTML='<div class="risk-empty">No tech-denial numbers entered yet.</div>'; }
+  else { const W=1000,Ht=200,pl=38,pr=8,pt=20,pb=28, ih=Ht-pt-pb, by={}; M.forEach(m=>by[m.mi]=m);
+    const top=Math.max(10,Math.ceil(Math.max.apply(null,M.map(m=>Math.max(m.total,m.sub,m.appr)))/10)*10), gw=(W-pl-pr)/12, bw=Math.min(18,gw*0.22), y=v=>pt+ih-(v/top*ih);
+    let s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Tech denials by month">';
+    for(let g=0;g<=2;g++){ const v=top*g/2, yy=y(v); s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#eef2f7"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#94a3b8">'+v+'</text>'; }
+    for(let i=0;i<12;i++){ const cx=pl+gw*i+gw/2, m=by[i];
+      if(m){ [['total','#cbd5e1','Denials'],['sub','#6b44c9','Submitted'],['appr','#1a9e6e','Approved']].forEach((d,k)=>{ const x=cx-bw*1.5-2+k*(bw+2);
+        s+='<rect x="'+x+'" y="'+y(m[d[0]])+'" width="'+bw+'" height="'+(pt+ih-y(m[d[0]]))+'" rx="2" fill="'+d[1]+'"><title>'+MSHORT[i]+' '+t.yr+' — '+d[2]+': '+m[d[0]]+'</title></rect>'; });
+        s+='<text x="'+(cx-bw-2)+'" y="'+(y(m.total)-4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">'+m.total+'</text>'; }
+      s+='<text x="'+cx+'" y="'+(Ht-8)+'" text-anchor="middle" font-size="11" fill="#64748b">'+MSHORT[i]+'</text>'; }
+    el.innerHTML=s+'</svg>'; }
+  document.getElementById('techTbody').innerHTML = t.open.length ? t.open.map(o=>'<tr><td class="mem">'+o.member+'</td><td>'+(o.cs?idCell(o.cs):'–')+'</td><td>'+(o.denied||'–')+'</td><td>'+(o.recon||'–')+'</td><td>'+(o.owner||'–')+'</td></tr>').join('') : '<tr><td colspan="5"><div class="risk-empty">No open tech denials listed.</div></td></tr>';
+}
+
+// ── REASSESSMENTS AT RISK (expired + expiring) + copyable case #s ──
+let RISK=[], RISKFILTER='all', LMIDS=[];
+function raStatus(days){ if(days<0) return {k:'exp',label:'EXPIRED'}; if(days<=14) return {k:'d14',label:'≤14 DAYS'}; if(days<=30) return {k:'d30',label:'15–30 DAYS'}; return {k:'d45',label:'31–45 DAYS'}; }
+function dayTxt(d){ return d<0 ? (Math.abs(d)+'d ago') : (d+'d left'); }
+function dayCls(d){ return d<0?'exp':(d<=14?'soon':'ok'); }
+function copyText(t){ try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t); else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } }catch(e){} }
+function idCell(cs){ return '<span class="idcell" title="Click to copy" onclick="event.stopPropagation();copyId(this,\''+cs+'\')">'+cs+' <span class="ic">⧉</span></span>'; }
+function copyId(el,cs){ copyText(cs); const o=el.innerHTML; el.classList.add('copied'); el.innerHTML=cs+' ✓'; setTimeout(()=>{el.classList.remove('copied');el.innerHTML=o;},1100); }
+function buildRisk(){
+  RISK=[];
+  NURSES.forEach(n=>{ const e=n.email||{}; (e.raExpired||[]).forEach(it=>RISK.push(Object.assign({nurse:n.name},it))); (e.raExpiring||[]).forEach(it=>RISK.push(Object.assign({nurse:n.name},it))); });
+  RISK.sort((a,b)=>a.days-b.days);
+}
+function riskFiltered(){ let x=RISK.slice(); if(RISKFILTER==='expired') x=x.filter(i=>i.days<0); else if(RISKFILTER==='14') x=x.filter(i=>i.days<=14); return x; }
+function renderRisk(){
+  const exp=RISK.filter(i=>i.days<0).length;
+  document.getElementById('riskCount').textContent = exp+' expired · '+(RISK.length-exp)+' expiring within 45 days';
+  const items=riskFiltered();
+  document.getElementById('riskTbody').innerHTML = items.length ? items.map(it=>{
+    const st=raStatus(it.days);
+    return '<tr><td class="mem">'+it.member+'</td><td>'+idCell(it.cs)+'</td><td>'+it.nurse+'</td><td>'+it.date+'</td>'+
+      '<td class="dayscell '+dayCls(it.days)+'">'+dayTxt(it.days)+'</td><td><span class="rk '+st.k+'">'+st.label+'</span></td></tr>';
+  }).join('') : '<tr><td colspan="6"><div class="risk-empty">Nothing in this view.</div></td></tr>';
+}
+function toggleRisk(){ const p=document.getElementById('riskPanel'); const open=p.style.display==='none'; p.style.display=open?'block':'none'; document.getElementById('riskToggle').textContent=open?'Hide list':('Show all '+RISK.length); }
+function copyAllRisk(){ const items=riskFiltered(); copyText(items.map(i=>i.cs).join('\n')); const b=event&&event.target; if(b){const o=b.textContent;b.textContent='✓ Copied '+items.length+' case #s';setTimeout(()=>b.textContent=o,1300);} }
+// per-nurse drill-down modal
+function openNurseList(i){
+  const n=CURVIEW[i]; if(!n) return; const e=n.email||{};
+  const rows=[]; (e.raExpired||[]).forEach(it=>rows.push(Object.assign({type:'RA'},it))); (e.raExpiring||[]).forEach(it=>rows.push(Object.assign({type:'RA'},it)));
+  rows.sort((a,b)=>a.days-b.days); LMIDS=rows.map(r=>r.cs);
+  document.getElementById('lmTitle').textContent=n.name+' — reassessments at risk';
+  document.getElementById('lmSub').textContent=(e.raExpired.length)+' expired · '+(e.raExpiring.length)+' expiring ≤45d (as of '+ASOF_LABEL+')';
+  document.getElementById('lmTbody').innerHTML = rows.length ? rows.map(it=>{ const st=raStatus(it.days);
+    return '<tr><td class="mem">'+it.member+'</td><td>'+idCell(it.cs)+'</td><td>'+it.type+'</td><td>'+it.date+'</td><td class="dayscell '+dayCls(it.days)+'">'+dayTxt(it.days)+'</td><td><span class="rk '+st.k+'">'+st.label+'</span></td></tr>';
+  }).join('') : '<tr><td colspan="6"><div class="risk-empty">No reassessments at risk for this nurse.</div></td></tr>';
+  document.getElementById('listModal').classList.add('show');
+}
+function closeList(){ document.getElementById('listModal').classList.remove('show'); }
+function copyListIds(){ copyText(LMIDS.join('\n')); }
+document.addEventListener('click',e=>{ if(e.target&&e.target.id==='listModal') closeList(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeList(); });
 
 async function boot(){
   try{
@@ -604,14 +856,15 @@ async function boot(){
     document.getElementById('asof').textContent = detail.asOf ? ('As of '+detail.asOf) : 'Live from sheet';
 
     const T = renderHero(detail);
-    renderStatusBars(T);
     renderGrid('attention');
     renderPipe(detail.pipe);
+    renderTech(pickTech(curRows, histRows));
+    buildRisk(); renderRisk();
+    document.getElementById('trendMetric').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); TMETRIC=b.dataset.m; drawTrend(); });
+    document.getElementById('riskToggle').textContent='Show all '+RISK.length;
+    document.getElementById('riskFilter').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); RISKFILTER=b.dataset.f; renderRisk(); });
 
-    let trend = parseMonthly(histRows, "'26");
-    const cur2027 = parseMonthly(curRows, "'27").filter(m=>m.ia>0||m.ra>0||m.back>0);
-    trend = trend.concat(cur2027);
-    renderTrend(trend);
+    renderTrend(parseMonthly(histRows, "'26"), parseMonthly(curRows, "'27").filter(m=>m.ia>0||m.ra>0||m.back>0));
 
     // sort toggle
     document.getElementById('sortToggle').addEventListener('click',function(e){

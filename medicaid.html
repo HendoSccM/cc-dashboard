@@ -7,70 +7,243 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Second Chance CM — Medicaid</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
 <style>
 :root{
   color-scheme: light;
   --navy:#0e2a5c; --navy-dk:#091d42; --navy-lt:#1a3a78;
-  --gold:#f5a623; --gold-lt:#fdf1d8; --sky:#5bb4d8; --sky-lt:#edf6fb;
+  --gold:#f5a623; --gold-lt:#fdf1d8; --sky:#2f93c0; --sky-lt:#edf6fb;
   --green:#1a9e6e; --green-lt:#e6f7f1; --red:#d93025; --red-lt:#fdecea;
-  --amber:#e8870d; --amber-lt:#fef3e2; --purple:#6b44c9; --purple-lt:#f0ecfb;
-  --slate:#475569; --muted:#94a3b8; --border:#e2e8f0; --bg:#f1f4f8;
+  --amber:#e8870d; --amber-lt:#fef3e2; --yellow:#eab308; --yellow-lt:#fef9c3;
+  --purple:#6b44c9; --purple-lt:#f0ecfb;
+  --slate:#475569; --muted:#94a3b8; --border:#e2e8f0; --bg:#eef2f7;
   --card:#fff; --text:#0f172a; --text-sm:#374151;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;}
 .dept-bar{background:var(--navy-dk);}
-.dept-bar-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:8px 28px;flex-wrap:wrap;}
+.dept-bar-inner{max-width:1480px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:8px 28px;flex-wrap:wrap;}
 .dept-brand{font-weight:800;font-size:12px;letter-spacing:.3px;color:rgba(255,255,255,.9);}
 .dept-links{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
 .dept-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:12px;font-weight:700;padding:5px 12px;border-radius:6px;}
 .dept-links a:hover{background:rgba(255,255,255,.12);color:#fff;}
 .dept-links a.active{background:var(--gold);color:var(--navy-dk);}
-.dept-links .soon{color:rgba(255,255,255,.4);font-size:11px;font-weight:600;padding:5px 10px;}
 .app-header{background:linear-gradient(135deg,var(--navy-dk) 0%,var(--navy-lt) 100%);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:64px;box-shadow:0 2px 8px rgba(0,0,0,.25);}
 .logo-wrap{display:flex;align-items:center;gap:14px;}
 .logo-img{height:38px;width:auto;background:#fff;padding:5px 9px;border-radius:8px;}
 .header-divider{width:1px;height:32px;background:rgba(255,255,255,.2);}
 .header-title-block h1{font-size:15px;font-weight:700;color:#fff;letter-spacing:.2px;}
 .header-title-block p{font-size:11px;color:rgba(255,255,255,.55);margin-top:1px;}
+.header-meta{display:flex;align-items:center;}
 .header-badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:5px 12px;font-size:11px;color:rgba(255,255,255,.8);font-weight:500;}
 .header-badge .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;}
-.page{padding:24px 28px 40px;max-width:1440px;margin:0 auto;}
-.section-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:24px 0 12px;display:flex;align-items:center;gap:8px;}
+.page{padding:22px 28px 48px;max-width:1480px;margin:0 auto;}
+.section-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:26px 0 12px;display:flex;align-items:center;gap:10px;}
 .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
-.kpi{background:var(--card);border-radius:10px;padding:18px 20px 16px;box-shadow:0 1px 4px rgba(0,0,0,.06);position:relative;overflow:hidden;border:1px solid var(--border);}
-.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
-.kpi.navy::before{background:var(--navy);} .kpi.gold::before{background:var(--gold);} .kpi.green::before{background:var(--green);}
-.kpi.red::before{background:var(--red);} .kpi.sky::before{background:var(--sky);} .kpi.purple::before{background:var(--purple);}
-.kpi-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:10px;}
-.kpi.navy .kpi-icon{background:#e8edf6;} .kpi.gold .kpi-icon{background:var(--gold-lt);} .kpi.green .kpi-icon{background:var(--green-lt);}
-.kpi.red .kpi-icon{background:var(--red-lt);} .kpi.sky .kpi-icon{background:var(--sky-lt);} .kpi.purple .kpi-icon{background:var(--purple-lt);}
-.kpi-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);}
-.kpi-value{font-size:28px;font-weight:800;color:var(--text);margin:4px 0 3px;line-height:1;letter-spacing:-1px;}
-.kpi-sub{font-size:11px;color:var(--muted);}
-.card{background:var(--card);border-radius:10px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.06);padding:20px 22px;}
+.section-label .tools{display:flex;gap:6px;}
+
+/* ── HERO ── */
+.hero{display:grid;grid-template-columns:1.15fr 2fr;gap:16px;}
+.hero-left{background:linear-gradient(150deg,var(--navy-dk),var(--navy-lt));border-radius:16px;padding:22px 24px;color:#fff;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.hero-left::after{content:'';position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:rgba(245,166,35,.14);}
+.hero-case{font-size:52px;font-weight:800;line-height:1;letter-spacing:-2px;}
+.hero-case small{font-size:15px;font-weight:600;color:rgba(255,255,255,.65);letter-spacing:0;margin-left:6px;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.7);margin-top:2px;}
+.hero-split{display:flex;gap:22px;margin-top:20px;}
+.hero-split .hs{flex:1;}
+.hero-split .hs .n{font-size:24px;font-weight:800;line-height:1;}
+.hero-split .hs .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.6);margin-top:4px;font-weight:700;}
+.hero-split .hs .l b{color:var(--gold);}
+.hero-right{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.stat .ring{position:absolute;right:14px;top:14px;}
+.stat-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+.stat-value{font-size:30px;font-weight:800;letter-spacing:-1px;margin:6px 0 2px;line-height:1;}
+.stat-sub{font-size:11px;color:var(--muted);}
+.stat.red .stat-value{color:var(--red);} .stat.amber .stat-value{color:var(--amber);}
+.stat.green .stat-value{color:var(--green);} .stat.purple .stat-value{color:var(--purple);}
+.stat.navy .stat-value{color:var(--navy);} .stat.sky .stat-value{color:var(--sky);}
+
+/* ── CARD / PANELS ── */
+.card{background:var(--card);border-radius:14px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.05);padding:20px 22px;}
 .card-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:var(--slate);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;}
 .card-title span{font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);}
-.chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
 .chart-wrap{position:relative;}
-.tbl-wrap{overflow-x:auto;}
-table{width:100%;border-collapse:collapse;font-size:13px;}
-thead tr{background:#f8fafc;}
-th{text-align:left;padding:9px 12px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
-td{padding:9px 12px;border-bottom:1px solid #f1f5f9;color:var(--text-sm);vertical-align:middle;}
-tr:last-child td{border-bottom:none;}
-tbody tr:hover td{background:#fafbff;}
-td.primary{font-weight:600;color:var(--text);}
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;}
-.bg{background:var(--green-lt);color:#166534;} .by{background:#fef9c3;color:#854d0e;} .br{background:var(--red-lt);color:#991b1b;} .bb{background:var(--sky-lt);color:#0369a1;} .bn{background:#e8edf6;color:var(--navy);}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.mbar-bg{height:5px;border-radius:999px;background:#e9ecef;} .mbar-fill{height:5px;border-radius:999px;}
+.note{font-size:11px;color:var(--muted);margin-top:10px;}
+
+/* ── STACKED STATUS BARS ── */
+.statusgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+.sbar-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;}
+.sbar-head .t{font-size:13px;font-weight:800;color:var(--text);}
+.sbar-head .t small{font-weight:600;color:var(--muted);font-size:11px;margin-left:6px;}
+.sbar-head .att{font-size:11px;font-weight:800;}
+.sbar{display:flex;height:26px;border-radius:7px;overflow:hidden;background:#f1f5f9;box-shadow:inset 0 0 0 1px rgba(0,0,0,.03);}
+.sbar .seg{height:100%;transition:flex .4s;min-width:0;}
+.sbar .seg:hover{filter:brightness(.92);}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;}
+.legend .li{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-sm);font-weight:600;}
+.legend .sw{width:11px;height:11px;border-radius:3px;}
+.legend .li b{font-variant-numeric:tabular-nums;}
+
+/* ── NURSE CARD GRID ── */
+.seg-toggle{display:inline-flex;background:#e2e8f0;border-radius:8px;padding:3px;gap:2px;}
+.seg-toggle button{border:none;background:transparent;font-size:11px;font-weight:700;color:var(--slate);padding:5px 11px;border-radius:6px;cursor:pointer;}
+.seg-toggle button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
+.ncard{background:var(--card);border:1px solid var(--border);border-left:5px solid var(--muted);border-radius:12px;padding:14px 16px;box-shadow:0 1px 4px rgba(15,23,42,.05);cursor:pointer;transition:box-shadow .15s,transform .15s;}
+.ncard:hover{box-shadow:0 6px 18px rgba(15,23,42,.1);transform:translateY(-1px);}
+.ncard.st-red{border-left-color:var(--red);} .ncard.st-amber{border-left-color:var(--amber);} .ncard.st-green{border-left-color:var(--green);}
+.ncard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.ncard-name{font-size:14px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:7px;}
+.ncard-name .dot{width:9px;height:9px;border-radius:50%;flex:none;}
+.st-red .dot{background:var(--red);} .st-amber .dot{background:var(--amber);} .st-green .dot{background:var(--green);}
+.ncard-case{text-align:right;line-height:1;}
+.ncard-case b{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+.ncard-case span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;margin-top:2px;}
+.loadbar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#eef2f7;margin:12px 0 10px;}
+.loadbar .seg{height:100%;}
+.loadbar .ia{background:var(--gold);} .loadbar .ra{background:var(--navy-lt);}
+.loadbar .ovd{background:var(--red);} .loadbar .exp{background:#7f1d1d;} .loadbar .soon{background:var(--amber);}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px;min-height:22px;}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;}
+.pill.r{background:var(--red-lt);color:#991b1b;} .pill.a{background:var(--amber-lt);color:#9a3412;}
+.pill.y{background:var(--yellow-lt);color:#854d0e;} .pill.x{background:#fde8e8;color:#7f1d1d;}
+.pill.g{background:var(--green-lt);color:#166534;}
+.ncard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:10.5px;color:var(--muted);font-weight:600;}
+.ncard-foot .chev{transition:transform .2s;}
+.ncard.open .ncard-foot .chev{transform:rotate(180deg);}
+.ncard-detail{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);}
+.ncard.open .ncard-detail{display:block;}
+.detail-grp{margin-bottom:10px;}
+.detail-grp:last-child{margin-bottom:0;}
+.detail-grp .gh{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:5px;}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:6px;}
+.mini .m{background:#f8fafc;border:1px solid var(--border);border-radius:7px;padding:5px 4px;text-align:center;}
+.mini .m .mv{font-size:15px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;}
+.mini .m .ml{font-size:8.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);font-weight:700;margin-top:3px;}
+.mini .m.hot .mv{color:var(--red);} .mini .m.warn .mv{color:var(--amber);} .mini .m.ok .mv{color:var(--slate);}
+/* email button + modal */
+.email-btn{border:1px solid var(--border);background:#f8fafc;color:var(--navy);border-radius:7px;font-size:11px;font-weight:800;padding:4px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.email-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.ncard-name-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+#emailModal{position:fixed;inset:0;z-index:9000;background:rgba(9,29,66,.55);display:none;align-items:center;justify-content:center;padding:20px;}
+#emailModal.show{display:flex;}
+.em-card{background:#fff;border-radius:14px;width:100%;max-width:620px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden;}
+.em-head{background:linear-gradient(135deg,var(--navy-dk),var(--navy-lt));color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;}
+.em-head .t{font-size:14px;font-weight:800;}
+.em-head .s{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;}
+.em-x{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:7px;font-size:16px;cursor:pointer;}
+.em-x:hover{background:rgba(255,255,255,.3);}
+.em-body{padding:16px 20px;overflow-y:auto;}
+.em-field{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px;}
+.em-sub{font-size:13px;font-weight:700;color:var(--text);background:#f1f5f9;border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:12px;}
+#emBody{width:100%;min-height:300px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text-sm);resize:vertical;white-space:pre;}
+.em-foot{padding:12px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.em-foot .hint{font-size:11px;color:var(--muted);}
+.em-copy{background:var(--gold);color:var(--navy-dk);border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;}
+.em-copy:hover{filter:brightness(.95);}
+.em-copied{color:var(--green);font-weight:700;font-size:12px;}
+/* at-risk reassessments + copyable IDs */
+.risk-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.risk-filter{display:inline-flex;background:#e2e8f0;border-radius:8px;padding:3px;gap:2px;}
+.risk-filter button{border:none;background:transparent;font-size:11px;font-weight:700;color:var(--slate);padding:5px 11px;border-radius:6px;cursor:pointer;}
+.risk-filter button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.copyall{border:1px solid var(--border);background:#f8fafc;color:var(--navy);border-radius:7px;font-size:11px;font-weight:800;padding:6px 11px;cursor:pointer;}
+.copyall:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.risk-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.risk-tbl th{text-align:left;padding:8px 10px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;background:#f8fafc;z-index:1;}
+.risk-tbl td{padding:8px 10px;border-bottom:1px solid #f1f5f9;color:var(--text-sm);vertical-align:middle;}
+.risk-tbl tr:hover td{background:#fafbff;}
+.risk-tbl td.mem{font-weight:700;color:var(--text);}
+.idcell{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;color:var(--navy);background:#eef2fb;border:1px solid #dbe3f4;border-radius:6px;padding:3px 8px;cursor:pointer;transition:background .12s;}
+.idcell:hover{background:var(--navy);color:#fff;}
+.idcell .ic{font-size:11px;opacity:.6;}
+.idcell.copied{background:var(--green-lt);color:#166534;border-color:#bbf7d0;}
+.dayscell{font-variant-numeric:tabular-nums;font-weight:800;}
+.dayscell.exp{color:var(--red);} .dayscell.soon{color:var(--amber);} .dayscell.ok{color:var(--slate);}
+.rk{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;}
+.rk.exp{background:#fde8e8;color:#7f1d1d;} .rk.d14{background:var(--amber-lt);color:#9a3412;} .rk.d30{background:#fef3c7;color:#92400e;} .rk.d45{background:var(--yellow-lt);color:#854d0e;}
+.rrow{padding:7px 0;border-bottom:1px solid #f1f5f9;}
+.rrow:last-child{border-bottom:none;}
+.rrow .r1{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.rrow .rn{font-size:12.5px;font-weight:700;color:var(--text);}
+.rrow .r2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:4px;}
+.trend-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+.tstat{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 14px;}
+.tstat b{display:block;font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.15;}
+.tstat span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+.tstat em{font-style:normal;font-size:11px;color:var(--muted);display:block;}
+.tstat .up{color:var(--red);} .tstat .down{color:var(--green);}
+#trendChart svg{width:100%;height:auto;display:block;}
+@media(max-width:700px){.trend-stats{grid-template-columns:repeat(2,1fr);}}
+.glance{display:grid;grid-template-columns:280px 1fr;gap:16px;}
+.g-health{background:linear-gradient(160deg,var(--navy-dk),var(--navy-lt));border-radius:16px;padding:22px 18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.g-health svg{width:190px;height:190px;display:block;}
+.g-cap{margin-top:12px;font-size:12px;color:rgba(255,255,255,.75);line-height:1.7;}
+.g-cap b{color:#fff;font-size:14px;}
+.g-cap .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;}
+.g-main{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 22px;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.g-q{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;}
+.g-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.g-tile{border:1px solid var(--border);border-left:6px solid var(--muted);border-radius:12px;padding:13px 16px;background:#fff;}
+.g-tile.red{border-left-color:#7f1d1d;background:#fff8f8;} .g-tile.org{border-left-color:var(--red);} .g-tile.amb{border-left-color:var(--amber);}
+.g-tile .gl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);}
+.g-tile b{display:block;font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin:4px 0 2px;}
+.g-tile.red b{color:#7f1d1d;} .g-tile.org b{color:var(--red);} .g-tile.amb b{color:var(--amber);}
+.g-tile .gs{font-size:11px;color:var(--muted);}
+.g-tile.click{cursor:pointer;transition:box-shadow .15s,transform .15s;}
+.g-tile.click:hover{box-shadow:0 6px 18px rgba(15,23,42,.12);transform:translateY(-1px);}
+.g-tile .go{font-size:11px;font-weight:800;color:var(--navy);margin-top:6px;}
+.g-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+.g-chip{background:#f1f5f9;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--slate);}
+.g-chip b{color:var(--text);}
+@media(max-width:1000px){.glance{grid-template-columns:1fr;}}
+@media(max-width:620px){.g-tiles{grid-template-columns:1fr;}}
+.pipe-strip{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--border);border-radius:14px;margin-top:14px;box-shadow:0 2px 8px rgba(15,23,42,.05);overflow:hidden;}
+.ps-head{background:#f5f3fd;padding:12px 18px;display:flex;flex-direction:column;justify-content:center;min-width:170px;border-right:1px solid var(--border);}
+.ps-head span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--purple);}
+.ps-head b{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1.1;color:var(--text);}
+.ps-p{flex:1;padding:12px 18px;border-right:1px solid #f1f5f9;min-width:0;}
+.ps-p:last-child{border-right:none;}
+.ps-n{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--text);}
+.ps-n b{font-size:18px;font-weight:800;}
+.ps-bar{height:5px;border-radius:3px;background:#eef2f7;margin:6px 0;overflow:hidden;}
+.ps-bar i{display:block;height:100%;background:var(--purple);border-radius:3px;}
+.ps-f{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ps-f .w{color:var(--red);font-weight:700;} .ps-f .a{color:var(--amber);font-weight:700;} .ps-f .g{color:var(--green);font-weight:700;}
+@media(max-width:800px){.pipe-strip{flex-direction:column;}.ps-head{border-right:none;border-bottom:1px solid var(--border);}.ps-p{border-right:none;border-bottom:1px solid #f1f5f9;}}
+.g-split{width:100%;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);text-align:left;}
+.gsr{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:#fff;}
+.gsr b{font-size:12px;}
+.gsb{height:5px;border-radius:3px;background:rgba(255,255,255,.14);margin:4px 0 2px;overflow:hidden;}
+.gsb i{display:block;height:100%;border-radius:3px;}
+.gsn{font-size:10.5px;color:rgba(255,255,255,.55);margin-bottom:8px;line-height:1.3;}
+.risk-empty{padding:26px;text-align:center;color:var(--muted);font-size:13px;}
+.risk-scroll{max-height:420px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;}
+.card-click{cursor:pointer;}
+.card-click:hover{text-decoration:underline;}
+#listModal{position:fixed;inset:0;z-index:9100;background:rgba(9,29,66,.55);display:none;align-items:center;justify-content:center;padding:20px;}
+#listModal.show{display:flex;}
+.lm-card{background:#fff;border-radius:14px;width:100%;max-width:760px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden;}
+.lm-head{background:linear-gradient(135deg,var(--navy-dk),var(--navy-lt));color:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.lm-head .t{font-size:14px;font-weight:800;}
+.lm-head .s{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;}
+.lm-x{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:7px;font-size:16px;cursor:pointer;}
+.lm-body{padding:14px 18px;overflow-y:auto;}
+.lm-foot{padding:10px 18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.lm-hint{font-size:11px;color:var(--muted);}
+
+/* ── PIPELINE ── */
+.pipe-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.pipe-card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--purple);border-radius:12px;padding:15px 17px;box-shadow:0 1px 4px rgba(15,23,42,.05);}
+.pipe-card .pn{font-size:13px;font-weight:800;color:var(--text);}
+.pipe-card .pt{font-size:26px;font-weight:800;letter-spacing:-1px;margin:4px 0;}
+.pipe-card .pt small{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:5px;}
+.pipe-card .pd{display:flex;gap:8px;flex-wrap:wrap;}
+
 #status{padding:40px 28px;font-size:14px;color:var(--slate);}
 #status.err{color:#991b1b;}
-@media(max-width:900px){.kpi-row{grid-template-columns:repeat(3,1fr);}.chart-grid-2,.two-col{grid-template-columns:1fr;}}
-@media(max-width:600px){.kpi-row{grid-template-columns:repeat(2,1fr);}.app-header{padding:0 16px;}.page{padding:16px;}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;}.hero-right{grid-template-columns:repeat(3,1fr);}.statusgrid{grid-template-columns:1fr;}.pipe-row{grid-template-columns:1fr;}}
+@media(max-width:620px){.hero-right{grid-template-columns:repeat(2,1fr);}.app-header{padding:0 16px;}.page{padding:16px;}}
 </style>
 <style>
 #authGate{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#091d42,#1a4e7a);display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
@@ -101,6 +274,31 @@ function requireAuth(onUnlock){
   if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
 }
 </script>
+<style>
+.rings{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;}
+.rcard{display:flex;align-items:center;gap:26px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 26px;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.rcard.navy{background:linear-gradient(150deg,var(--navy-dk),var(--navy-lt));border:none;color:#fff;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.rsvg{flex:none;width:200px;} .rsvg svg{width:100%;height:auto;display:block;}
+.rleg{flex:1;min-width:0;}
+.rleg .rt{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;}
+.rcard.navy .rt{color:rgba(255,255,255,.6);}
+.rl{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:13.5px;font-weight:600;}
+.rcard.navy .rl{border-bottom-color:rgba(255,255,255,.12);}
+.rl:last-child{border-bottom:none;}
+.rl .sw{width:12px;height:12px;border-radius:4px;flex:none;}
+.rl span.lb{flex:1;}
+.rl b{font-size:20px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;}
+.rl em{font-style:normal;font-size:11px;color:var(--muted);width:38px;text-align:right;}
+.rcard.navy .rl em{color:rgba(255,255,255,.55);}
+.rl.sep{margin-top:6px;border-top:2px solid var(--border);padding-top:11px;}
+@media(max-width:1000px){.rings{grid-template-columns:1fr;}}
+@media(max-width:560px){.rcard{flex-direction:column;align-items:stretch;}.rsvg{margin:0 auto;}}
+.rz{padding:7px 0;font-size:13.5px;font-weight:600;}
+.rz .a1{display:flex;justify-content:space-between;align-items:baseline;}
+.rz .a1 b{font-size:18px;font-weight:800;}
+.rz .abar{height:8px;border-radius:4px;background:#eef2f7;margin-top:5px;overflow:hidden;}
+.rz .abar i{display:block;height:100%;background:#0e2a5c;border-radius:4px;}
+</style>
 </head>
 <body>
 
@@ -108,85 +306,68 @@ function requireAuth(onUnlock){
   <div class="dept-bar-inner">
     <span class="dept-brand">Second Chance CM</span>
     <nav class="dept-links">
-      <a href="index.html">Care Coordinators</a>
       <a href="intake.html">Intake</a>
-      <a href="alliant.html">Alliant</a>
+      <a href="projected.html">Projected Clients</a>
+      <a href="nursing.html">Nursing</a>
+      <a href="index.html">Care Coordinators</a>
+      <a href="ca.html">Comm Analyst</a>
       <a class="active">Medicaid</a>
-      <a href="ca.html">CA</a>
     </nav>
   </div>
 </div>
 
 <header class="app-header">
   <div class="logo-wrap">
-    <img class="logo-img" alt="Second Chance Case Management"
-      src="logo.png">
+    <img class="logo-img" alt="Second Chance Case Management" src="logo.png">
     <div class="header-divider"></div>
     <div class="header-title-block">
-      <h1>Operations Dashboard</h1>
-      <p>Medicaid · 2026 · live from sheet</p>
+      <h1>Medicaid</h1>
+      <p>Approvals, pending and discharges · live from sheet</p>
     </div>
   </div>
   <div class="header-meta">
-    <div class="header-badge"><span class="dot"></span><span id="asof">Loading…</span></div><a href="scorecard.html" style="color:rgba(255,255,255,.25);text-decoration:none;font-size:10px;font-weight:600;letter-spacing:.5px;margin-left:12px;vertical-align:middle" title="">v26.4</a>
+    <div class="header-badge"><span class="dot"></span><span id="asof">Loading…</span></div>
   </div>
 </header>
 
 <div id="status">Loading live Medicaid data from the Department Stats sheet…</div>
 <div class="page" id="page" style="display:none">
 
-  <div class="section-label">Key Metrics — Year to Date</div>
-  <div class="kpi-row" id="kpis"></div>
+  <div class="section-label">Medicaid Ticker</div>
+  <div class="trend-stats" id="mTiles"></div>
 
-  <div class="section-label">Approvals Trend &amp; Pipeline</div>
-  <div class="chart-grid-2">
-    <div class="card">
-      <div class="card-title">Monthly Approvals <span>2026</span></div>
-      <div class="chart-wrap"><canvas id="apprChart" height="220"></canvas></div>
-    </div>
-    <div class="card">
-      <div class="card-title">CCSP Nonapproved Breakdown <span>Current Pipeline</span></div>
-      <div class="chart-wrap" style="display:flex;align-items:center;justify-content:center;"><canvas id="donut" height="220"></canvas></div>
-    </div>
+  <div class="section-label">Waiting on Approval &amp; Discharges</div>
+  <div class="rings">
+    <div class="rcard navy"><div class="rsvg" id="mRing"></div><div class="rleg" id="mLeg"></div></div>
+    <div class="rcard" style="display:block"><div class="rleg" id="mReasons"></div></div>
   </div>
 
-  <div class="section-label">Recent Approvals &amp; Discharges</div>
-  <div class="two-col">
-    <div class="card">
-      <div class="card-title">Recent Approvals <span id="apprCount" style="color:var(--green);font-weight:700;"></span></div>
-      <div class="tbl-wrap">
-        <table><thead><tr><th>Member</th><th>Approval Date</th><th>Brokered</th><th>Notes</th></tr></thead>
-        <tbody id="apprTbody"></tbody></table>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">Discharged Members <span id="dischCount" style="color:var(--red);font-weight:700;"></span></div>
-      <div class="tbl-wrap" style="max-height:300px;overflow-y:auto;">
-        <table><thead><tr><th>Member</th><th>Reason</th></tr></thead>
-        <tbody id="dischTbody"></tbody></table>
-      </div>
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
-        <div class="card-title" style="margin-bottom:10px;">Discharge Reason Breakdown</div>
-        <div id="reasonBreakdown" style="display:flex;flex-direction:column;gap:8px;"></div>
-      </div>
-    </div>
+  <div class="section-label">Approvals by Month</div>
+  <div class="card">
+    <div class="card-title"><span id="mRange" style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:var(--slate)">Approvals by month</span></div>
+    <div id="mChart"></div>
+    <div class="legend" style="justify-content:center" id="mLegend"></div>
   </div>
+
+  <div class="section-label">Recent Approvals <span class="tools"><button class="copyall" onclick="copyIds(APPR)">⧉ Copy all case #s</button></span></div>
+  <div class="card"><div class="risk-scroll"><table class="risk-tbl"><thead><tr><th>Member</th><th>Case #</th><th>Approved</th><th>Brokered</th><th>Issue</th></tr></thead><tbody id="mAppr"></tbody></table></div></div>
+
+  <div class="section-label">Discharged Members <span class="tools"><button class="copyall" id="mDisTog" onclick="togDis()">Show list</button></span></div>
+  <div class="card" id="mDisPanel" style="display:none"><div class="risk-scroll"><table class="risk-tbl"><thead><tr><th>Member</th><th>Case #</th><th>Reason</th></tr></thead><tbody id="mDis"></tbody></table></div></div>
 
 </div>
 
 <script>
 const SHEET_ID='1HXYz9v9gU2HZ5wjaC5YKPxt1p9ReAPd3CyeuVvCA4hk';
-const TAB="Medicaid '26";
-const MN=['January','February','Febuary','March','April','May','June','July','August','September','October','November','December'];
-const MSHORT={January:'Jan',February:'Feb',Febuary:'Feb',March:'Mar',April:'Apr',May:'May',June:'Jun',July:'Jul',August:'Aug',September:'Sep',October:'Oct',November:'Nov',December:'Dec'};
-const C={navy:'#0e2a5c',gold:'#f5a623',sky:'#5bb4d8',green:'#1a9e6e',red:'#d93025',amber:'#e8870d',purple:'#6b44c9',slate:'#94a3b8'};
-
+const TAB_CUR="Medicaid 27' ", TAB_HIST="Medicaid '26", CUR_YR='2027', HIST_YR='2026';
+const MSHORT=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHKEY={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
 let _cb=0;
 function loadTab(tab){return new Promise(function(res,rej){
   const cb='__gv'+(_cb++);const s=document.createElement('script');
   const tm=setTimeout(function(){cl();rej(new Error('timed out reaching the sheet'));},20000);
   function cl(){clearTimeout(tm);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s);}
-  window[cb]=function(r){cl();try{if(!r||!r.table)throw new Error('bad response');res(tableToRows(r.table));}catch(e){rej(e);}};
+  window[cb]=function(r){cl();try{if(!r||!r.table)throw new Error((r&&r.errors&&r.errors[0]&&r.errors[0].detailed_message)||'bad response');res(tableToRows(r.table));}catch(e){rej(e);}};
   s.onerror=function(){cl();rej(new Error('could not reach the sheet'));};
   s.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?sheet='+encodeURIComponent(tab)+'&tqx=reqId:0;responseHandler:'+cb+';out:json&t='+Date.now();
   document.head.appendChild(s);
@@ -194,92 +375,88 @@ function loadTab(tab){return new Promise(function(res,rej){
 function cellStr(c){if(!c)return '';return (c.f!=null?c.f:(c.v==null?'':c.v));}
 function tableToRows(t){return [t.cols.map(c=>c.label||'')].concat(t.rows.map(r=>(r.c||[]).map(cellStr)));}
 const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n;};
+const monIdx=s=>{const k=String(s||'').trim().toLowerCase().slice(0,3);return (k in MONTHKEY)?MONTHKEY[k]:-1;};
+function splitId(s){ const m=String(s).match(/^(.*?)[\s,]*\(?#?(\d{4,})\)?\s*$/); return m?{member:m[1].trim(),cs:m[2]}:{member:String(s).trim(),cs:''}; }
 
+// Sheet layout: left block (cols 0–3) = CCSP nonapproved counts, then an "Approvals" list, then a "Discharged" list.
+// Right block (cols 4–5) = approvals per month, ending at the first "Total" row (anything below it is ignored).
 function parseMedicaid(rows){
-  const nonapp={}; let nonappTotal=0, ytd=0; const monthly=[]; const approvals=[]; const discharged=[]; let mode='';
-  rows.forEach((r,i)=>{
-    const c0=String(r[0]||'').trim(), c4=String(r[4]||'').trim();
-    if(MN.includes(c4)) monthly.push({m:c4, n:num(r[5])});
-    else if(c4==='Total') ytd=num(r[5]);
-    if(['QMB','Nursing Home','None'].includes(c0)) nonapp[c0]=num(r[1]);
-    else if(c0==='Total' && mode==='' && String(r[1]||'')!=='') nonappTotal=num(r[1]);
-    if(c0==='Approvals'){mode='appr';return;}
-    if(c0==='Discharged'){mode='disc';return;}
-    if(mode==='appr' && c0) approvals.push({member:c0,date:String(r[1]||'').trim(),brokered:/yes/i.test(String(r[2]||'')),issue:String(r[3]||'').trim()});
-    if(mode==='disc' && c0) discharged.push({member:c0,reason:String(r[1]||'').trim()});
+  const nonapp=[]; let nonappTotal=null; const monthly=[], approvals=[], discharged=[]; let mode='', monthsDone=false, isTab=false;
+  rows.forEach(r=>{ const c0=String(r[0]==null?'':r[0]).trim(), c4=String(r[4]==null?'':r[4]).trim();
+    if(/CCSP Nonapproved/i.test(c0)) isTab=true;
+    if(!monthsDone){ const mi=monIdx(c4); if(c4==='Total') monthsDone=true; else if(mi>=0 && String(r[5]==null?'':r[5]).trim()!=='' ) monthly.push({mi,n:num(r[5])}); }
+    if(c0==='Approvals'){ mode='appr'; return; }
+    if(c0==='Discharged'){ mode='disc'; return; }
+    if(mode===''){ if(c0==='Total'){ if(String(r[1]==null?'':r[1]).trim()!=='') nonappTotal=num(r[1]); } else if(c0 && !/CCSP Nonapproved/i.test(c0) && String(r[1]==null?'':r[1]).trim()!=='') nonapp.push({label:c0,n:num(r[1])}); }
+    else if(mode==='appr' && c0){ const x=splitId(c0); approvals.push({member:x.member,cs:x.cs,date:String(r[1]==null?'':r[1]).trim(),brokered:/yes/i.test(String(r[2]||'')),issue:String(r[3]==null?'':r[3]).trim()}); }
+    else if(mode==='disc' && c0){ const x=splitId(c0); discharged.push({member:x.member,cs:x.cs,reason:String(r[1]==null?'':r[1]).trim()||'Not given'}); }
   });
-  return {nonapp,nonappTotal,ytd,monthly,approvals,discharged};
+  if(nonappTotal==null) nonappTotal=nonapp.reduce((a,x)=>a+x.n,0);
+  return {isTab,nonapp,nonappTotal,monthly,approvals,discharged,has:(nonappTotal>0||monthly.length>0||approvals.length>0||discharged.length>0)};
 }
+function copyText(t){ try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t); else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } }catch(e){} }
+function idCell(cs){ return cs?'<span class="idcell" title="Click to copy" onclick="copyId(this,\''+cs+'\')">'+cs+' <span class="ic">⧉</span></span>':'–'; }
+function copyId(el,cs){ copyText(cs); const o=el.innerHTML; el.classList.add('copied'); el.innerHTML=cs+' ✓'; setTimeout(()=>{el.classList.remove('copied');el.innerHTML=o;},1100); }
+function copyIds(list){ copyText(list.map(x=>x.cs).filter(Boolean).join('\n')); const b=event&&event.target; if(b){const o=b.textContent;b.textContent='✓ Copied';setTimeout(()=>b.textContent=o,1200);} }
+function togDis(){ const p=document.getElementById('mDisPanel'), open=p.style.display==='none'; p.style.display=open?'block':'none'; document.getElementById('mDisTog').textContent=open?'Hide list':('Show list ('+DISC.length+')'); }
+function donut(segs,big,small){ const R=74, CIRC=2*Math.PI*R, tot=segs.reduce((a,s)=>a+s[0],0)||1; let off=0, s='<svg viewBox="0 0 200 200" role="img" aria-label="'+big+' '+small+'"><circle cx="100" cy="100" r="'+R+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="22"/>';
+  segs.forEach(g=>{ if(g[0]<=0) return; const len=g[0]/tot*CIRC; s+='<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+g[1]+'" stroke-width="22" stroke-dasharray="'+Math.max(0,len-2)+' '+(CIRC-len+2)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 100 100)"><title>'+g[2]+': '+g[0]+'</title></circle>'; off+=len; });
+  return s+'<text x="100" y="100" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">'+big+'</text><text x="100" y="121" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" fill="rgba(255,255,255,.7)">'+small+'</text></svg>'; }
 
-function kpiCard(cls,icon,label,val,sub){return `<div class="kpi ${cls}"><div class="kpi-icon">${icon}</div><div class="kpi-label">${label}</div><div class="kpi-value">${val}</div><div class="kpi-sub">${sub}</div></div>`;}
-
-function render(d){
-  const brokered=d.approvals.filter(a=>a.brokered).length;
-  const curMonthName=new Date().toLocaleDateString('en-US',{month:'long'});
-  const ytdLbl='Jan – '+(MSHORT[curMonthName]||curMonthName)+' 2026';
-  const thisMonth=(d.monthly.find(m=>m.m===curMonthName||(m.m==='Febuary'&&curMonthName==='February'))||{n:0}).n;
-  const qmb=d.nonapp.QMB||0;
-  document.getElementById('kpis').innerHTML=
-    kpiCard('green','✅','YTD Approvals',d.ytd,ytdLbl)+
-    kpiCard('navy','📋','Nonapproved Total',d.nonappTotal,'Active CCSP pipeline')+
-    kpiCard('sky','🏷️','QMB',qmb,'of '+d.nonappTotal+' nonapproved')+
-    kpiCard('red','🚪','Discharged YTD',d.discharged.length,'Year to date')+
-    kpiCard('gold','🤝','Brokered Approvals',brokered,'of '+d.approvals.length+' recent')+
-    kpiCard('purple','📆','Approvals This Month',thisMonth,curMonthName+' 2026');
-
-  // monthly approvals chart (Jan..current)
-  const cm=new Date().getMonth();
-  const mUpto=d.monthly.slice(0,cm+1);
-  new Chart(document.getElementById('apprChart'),{type:'bar',
-    data:{labels:mUpto.map(m=>MSHORT[m.m]||m.m),datasets:[{label:'Approvals',data:mUpto.map(m=>m.n),backgroundColor:C.green,borderRadius:5}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'}}}}
-  });
-  // donut
-  const labels=Object.keys(d.nonapp), vals=labels.map(k=>d.nonapp[k]);
-  new Chart(document.getElementById('donut'),{type:'doughnut',
-    data:{labels,datasets:[{data:vals,backgroundColor:[C.sky,C.amber,C.slate,C.purple]}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}
-  });
-
-  // approvals table
-  document.getElementById('apprCount').textContent=d.approvals.length+' recent';
-  document.getElementById('apprTbody').innerHTML=d.approvals.map(a=>
-    `<tr><td class="primary" style="font-size:12px">${a.member}</td><td>${a.date||'—'}</td><td><span class="badge ${a.brokered?'bg':'br'}">${a.brokered?'Yes':'No'}</span></td><td style="font-size:11px;color:${a.issue?'var(--amber)':'var(--muted)'}">${a.issue||'—'}</td></tr>`
-  ).join('');
-
-  // discharged table
-  document.getElementById('dischCount').textContent=d.discharged.length+' YTD';
-  document.getElementById('dischTbody').innerHTML=d.discharged.map(x=>{
-    const r=x.reason.toLowerCase();
-    let cls='bn';
-    if(/voluntary/.test(r))cls='bg'; else if(/death/.test(r))cls='br'; else if(/refused|non-?compliance|unable/.test(r))cls='by'; else if(/waiver|transition|moved/.test(r))cls='bb';
-    return `<tr><td class="primary" style="font-size:12px">${x.member}</td><td><span class="badge ${cls}">${x.reason||'—'}</span></td></tr>`;
-  }).join('');
-
-  // reason breakdown
-  const counts={}; d.discharged.forEach(x=>{const k=x.reason||'Other';counts[k]=(counts[k]||0)+1;});
-  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-  const max=sorted.length?sorted[0][1]:1;
-  const palette=[C.green,C.amber,C.red,C.sky,C.slate,C.purple,C.navy];
-  document.getElementById('reasonBreakdown').innerHTML=sorted.map((e,i)=>
-    `<div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--text-sm)">${e[0]}</span><span style="font-weight:700">${e[1]}</span></div><div class="mbar-bg"><div class="mbar-fill" style="width:${Math.round(e[1]/max*100)}%;background:${palette[i%palette.length]}"></div></div></div>`
-  ).join('');
+let APPR=[], DISC=[];
+function render(cur,hist){
+  const snap=cur.has?cur:hist, snapYr=cur.has?CUR_YR:HIST_YR;        // lists + counts: this year once it has data
+  const useCur=cur.monthly.length>0, M=useCur?cur.monthly:hist.monthly, yr=useCur?CUR_YR:HIST_YR, P=useCur?hist.monthly:[];
+  APPR=snap.approvals; DISC=snap.discharged;
+  const ytd=M.reduce((a,m)=>a+m.n,0), last=M.length?M[M.length-1]:null, prev=M.length>1?M[M.length-2]:null, d=last&&prev?last.n-prev.n:null;
+  document.getElementById('mTiles').innerHTML=
+    '<div class="tstat"><span>'+yr+' approvals</span><b>'+ytd+'</b><em>'+(M.length?Math.round(ytd/M.length):0)+' a month on average</em></div>'+
+    '<div class="tstat" style="border-color:#f5a623;background:#fffaf0"><span>Latest month'+(last?' · '+MSHORT[last.mi]:'')+'</span><b>'+(last?last.n:'–')+'</b><em>'+(d==null?'&nbsp;':((d>0?'▲ +':(d<0?'▼ ':'— '))+d+' vs '+MSHORT[prev.mi]+' ('+prev.n+')'))+'</em></div>'+
+    '<div class="tstat"><span>Waiting on approval</span><b>'+snap.nonappTotal+'</b><em>CCSP not yet approved</em></div>'+
+    '<div class="tstat"><span>Discharged</span><b>'+DISC.length+'</b><em>'+snapYr+' list</em></div>';
+  // ring: who is waiting on Medicaid approval
+  const RC=['#fbbf24','#60a5fa','#34d399','#f87171','#c4b5fd'];
+  const segs=snap.nonapp.map((x,i)=>[x.n,RC[i%RC.length],x.label]);
+  document.getElementById('mRing').innerHTML=donut(segs,snap.nonappTotal,'WAITING');
+  document.getElementById('mLeg').innerHTML='<div class="rt">CCSP waiting on Medicaid approval</div>'+segs.map(g=>'<div class="rl"><span class="sw" style="background:'+g[1]+'"></span><span class="lb">'+g[2]+'</span><b>'+g[0]+'</b><em>'+(snap.nonappTotal?Math.round(g[0]/snap.nonappTotal*100):0)+'%</em></div>').join('');
+  // discharge reasons
+  const by={}; DISC.forEach(x=>by[x.reason]=(by[x.reason]||0)+1); const R=Object.keys(by).map(k=>[k,by[k]]).sort((a,b)=>b[1]-a[1]), mx=R.length?R[0][1]:1;
+  document.getElementById('mReasons').innerHTML='<div class="rt">Why members were discharged · '+DISC.length+' total</div>'+(R.length?R.map(x=>'<div class="rz"><div class="a1"><span>'+x[0]+'</span><b>'+x[1]+'</b></div><div class="abar"><i style="width:'+Math.round(x[1]/mx*100)+'%"></i></div></div>').join(''):'<div class="risk-empty">No discharges listed.</div>');
+  // approvals by month
+  document.getElementById('mRange').textContent='Approvals by month · '+yr+(P.length?(' vs '+HIST_YR):'');
+  document.getElementById('mLegend').innerHTML=(P.length?'<div class="li"><span class="sw" style="background:#cbd5e1"></span>'+HIST_YR+'</div>':'')+'<div class="li"><span class="sw" style="background:#0e2a5c"></span>'+yr+'</div><div class="li"><span class="sw" style="background:#f5a623"></span>Latest month</div>';
+  const el=document.getElementById('mChart');
+  if(!M.length){ el.innerHTML='<div class="risk-empty">No monthly approvals entered yet.</div>'; }
+  else { const W=1000,Ht=260,pl=38,pr=8,pt=26,pb=30, ih=Ht-pt-pb, mBy={}, pBy={}; M.forEach(m=>mBy[m.mi]=m); P.forEach(m=>pBy[m.mi]=m);
+    const top=Math.max(10,Math.ceil(Math.max.apply(null,M.concat(P).map(m=>m.n))/5)*5), gw=(W-pl-pr)/12, bw=P.length?Math.min(30,gw*0.34):Math.min(44,gw*0.5), y=v=>pt+ih-(v/top*ih);
+    let s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Approvals by month">';
+    for(let g=0;g<=4;g++){ const v=top*g/4, yy=y(v); s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#eef2f7"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#94a3b8">'+Math.round(v)+'</text>'; }
+    for(let i=0;i<12;i++){ const cx=pl+gw*i+gw/2, m=mBy[i], p=pBy[i], isL=last&&last.mi===i;
+      if(p){ s+='<rect x="'+(cx-bw-1.5)+'" y="'+y(p.n)+'" width="'+bw+'" height="'+(pt+ih-y(p.n))+'" rx="3" fill="#cbd5e1"><title>'+MSHORT[i]+' '+HIST_YR+': '+p.n+'</title></rect><text x="'+(cx-bw/2-1.5)+'" y="'+(y(p.n)-5)+'" text-anchor="middle" font-size="10" fill="#94a3b8">'+p.n+'</text>'; }
+      if(m){ const x=P.length?(cx+1.5):(cx-bw/2); s+='<rect x="'+x+'" y="'+y(m.n)+'" width="'+bw+'" height="'+(pt+ih-y(m.n))+'" rx="3" fill="'+(isL?'#f5a623':'#0e2a5c')+'"><title>'+MSHORT[i]+' '+yr+': '+m.n+'</title></rect><text x="'+(x+bw/2)+'" y="'+(y(m.n)-5)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">'+m.n+'</text>'; }
+      s+='<text x="'+cx+'" y="'+(Ht-9)+'" text-anchor="middle" font-size="11" fill="'+((m||p)?'#64748b':'#cbd5e1')+'">'+MSHORT[i]+'</text>'; }
+    el.innerHTML=s+'</svg>'; }
+  document.getElementById('mAppr').innerHTML=APPR.length?APPR.slice().reverse().map(a=>'<tr><td class="mem">'+a.member+'</td><td>'+idCell(a.cs)+'</td><td>'+(a.date||'–')+'</td><td>'+(a.brokered?'<span class="rk" style="background:var(--green-lt);color:#166534">Brokered</span>':'<span class="rk" style="background:#f1f5f9;color:#64748b">No</span>')+'</td><td>'+(a.issue||'–')+'</td></tr>').join(''):'<tr><td colspan="5"><div class="risk-empty">No approvals listed.</div></td></tr>';
+  document.getElementById('mDis').innerHTML=DISC.length?DISC.map(a=>'<tr><td class="mem">'+a.member+'</td><td>'+idCell(a.cs)+'</td><td>'+a.reason+'</td></tr>').join(''):'<tr><td colspan="3"><div class="risk-empty">No discharges listed.</div></td></tr>';
+  document.getElementById('mDisTog').textContent='Show list ('+DISC.length+')';
 }
-
-requireAuth(async function(){
+async function boot(){
   try{
-    const rows=await loadTab(TAB);
-    const d=parseMedicaid(rows);
-    if(!d.monthly.length && !d.approvals.length) throw new Error('Could not read the Medicaid tab layout.');
-    document.getElementById('asof').textContent='As of '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-    render(d);
+    const P=window.__MED_ROWS__;
+    const [cRows,hRows]= P ? [P.cur,P.hist] : await Promise.all([ loadTab(TAB_CUR).catch(()=>[]), loadTab(TAB_HIST) ]);
+    let cur=parseMedicaid(cRows||[]); const hist=parseMedicaid(hRows||[]);
+    if(!cur.isTab) cur=parseMedicaid([]);          // wrong/missing tab → treat this year as empty
+    if(!cur.has && !hist.has) throw new Error('No Medicaid numbers found in the sheet.');
+    render(cur,hist);
+    document.getElementById('asof').textContent='Live from sheet';
     document.getElementById('status').style.display='none';
     document.getElementById('page').style.display='block';
   }catch(e){
-    const s=document.getElementById('status');s.className='err';
-    s.innerHTML='Could not load live Medicaid data: '+e.message+'<br><br>If the sheet sharing or the Medicaid tab name changed, this page needs a quick update. Reload to retry.';
+    const s=document.getElementById('status'); s.className='err';
+    s.innerHTML='Could not load live Medicaid data: '+e.message+'<br><br>If this mentions the sheet not being publicly viewable, the Department Stats sheet needs to be shared as “anyone with the link can view.” Reload to try again.';
   }
-});
+}
+requireAuth(boot);
 </script>
 </body>
 </html>

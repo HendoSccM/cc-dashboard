@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Chance CM — Projected Clients</title>
+<style>
+:root{
+  color-scheme: light;
+  --navy:#0e2a5c; --navy-dk:#091d42; --navy-lt:#1a3a78;
+  --gold:#f5a623; --gold-lt:#fdf1d8; --sky:#2f93c0; --sky-lt:#edf6fb;
+  --green:#1a9e6e; --green-lt:#e6f7f1; --red:#d93025; --red-lt:#fdecea;
+  --amber:#e8870d; --amber-lt:#fef3e2; --yellow:#eab308; --yellow-lt:#fef9c3;
+  --purple:#6b44c9; --purple-lt:#f0ecfb;
+  --slate:#475569; --muted:#94a3b8; --border:#e2e8f0; --bg:#eef2f7;
+  --card:#fff; --text:#0f172a; --text-sm:#374151;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;}
+.dept-bar{background:var(--navy-dk);}
+.dept-bar-inner{max-width:1480px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:8px 28px;flex-wrap:wrap;}
+.dept-brand{font-weight:800;font-size:12px;letter-spacing:.3px;color:rgba(255,255,255,.9);}
+.dept-links{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.dept-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:12px;font-weight:700;padding:5px 12px;border-radius:6px;}
+.dept-links a:hover{background:rgba(255,255,255,.12);color:#fff;}
+.dept-links a.active{background:var(--gold);color:var(--navy-dk);}
+.app-header{background:linear-gradient(135deg,var(--navy-dk) 0%,var(--navy-lt) 100%);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:64px;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.logo-wrap{display:flex;align-items:center;gap:14px;}
+.logo-img{height:38px;width:auto;background:#fff;padding:5px 9px;border-radius:8px;}
+.header-divider{width:1px;height:32px;background:rgba(255,255,255,.2);}
+.header-title-block h1{font-size:15px;font-weight:700;color:#fff;letter-spacing:.2px;}
+.header-title-block p{font-size:11px;color:rgba(255,255,255,.55);margin-top:1px;}
+.header-meta{display:flex;align-items:center;}
+.header-badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:5px 12px;font-size:11px;color:rgba(255,255,255,.8);font-weight:500;}
+.header-badge .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;}
+.page{padding:22px 28px 48px;max-width:1480px;margin:0 auto;}
+.section-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:26px 0 12px;display:flex;align-items:center;gap:10px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.section-label .tools{display:flex;gap:6px;}
+
+/* ── HERO ── */
+.hero{display:grid;grid-template-columns:1.15fr 2fr;gap:16px;}
+.hero-left{background:linear-gradient(150deg,var(--navy-dk),var(--navy-lt));border-radius:16px;padding:22px 24px;color:#fff;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.hero-left::after{content:'';position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:rgba(245,166,35,.14);}
+.hero-case{font-size:52px;font-weight:800;line-height:1;letter-spacing:-2px;}
+.hero-case small{font-size:15px;font-weight:600;color:rgba(255,255,255,.65);letter-spacing:0;margin-left:6px;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.7);margin-top:2px;}
+.hero-split{display:flex;gap:22px;margin-top:20px;}
+.hero-split .hs{flex:1;}
+.hero-split .hs .n{font-size:24px;font-weight:800;line-height:1;}
+.hero-split .hs .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.6);margin-top:4px;font-weight:700;}
+.hero-split .hs .l b{color:var(--gold);}
+.hero-right{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.stat .ring{position:absolute;right:14px;top:14px;}
+.stat-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+.stat-value{font-size:30px;font-weight:800;letter-spacing:-1px;margin:6px 0 2px;line-height:1;}
+.stat-sub{font-size:11px;color:var(--muted);}
+.stat.red .stat-value{color:var(--red);} .stat.amber .stat-value{color:var(--amber);}
+.stat.green .stat-value{color:var(--green);} .stat.purple .stat-value{color:var(--purple);}
+.stat.navy .stat-value{color:var(--navy);} .stat.sky .stat-value{color:var(--sky);}
+
+/* ── CARD / PANELS ── */
+.card{background:var(--card);border-radius:14px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.05);padding:20px 22px;}
+.card-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:var(--slate);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;}
+.card-title span{font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);}
+.chart-wrap{position:relative;}
+.note{font-size:11px;color:var(--muted);margin-top:10px;}
+
+/* ── STACKED STATUS BARS ── */
+.statusgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+.sbar-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;}
+.sbar-head .t{font-size:13px;font-weight:800;color:var(--text);}
+.sbar-head .t small{font-weight:600;color:var(--muted);font-size:11px;margin-left:6px;}
+.sbar-head .att{font-size:11px;font-weight:800;}
+.sbar{display:flex;height:26px;border-radius:7px;overflow:hidden;background:#f1f5f9;box-shadow:inset 0 0 0 1px rgba(0,0,0,.03);}
+.sbar .seg{height:100%;transition:flex .4s;min-width:0;}
+.sbar .seg:hover{filter:brightness(.92);}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;}
+.legend .li{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-sm);font-weight:600;}
+.legend .sw{width:11px;height:11px;border-radius:3px;}
+.legend .li b{font-variant-numeric:tabular-nums;}
+
+/* ── NURSE CARD GRID ── */
+.seg-toggle{display:inline-flex;background:#e2e8f0;border-radius:8px;padding:3px;gap:2px;}
+.seg-toggle button{border:none;background:transparent;font-size:11px;font-weight:700;color:var(--slate);padding:5px 11px;border-radius:6px;cursor:pointer;}
+.seg-toggle button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
+.ncard{background:var(--card);border:1px solid var(--border);border-left:5px solid var(--muted);border-radius:12px;padding:14px 16px;box-shadow:0 1px 4px rgba(15,23,42,.05);cursor:pointer;transition:box-shadow .15s,transform .15s;}
+.ncard:hover{box-shadow:0 6px 18px rgba(15,23,42,.1);transform:translateY(-1px);}
+.ncard.st-red{border-left-color:var(--red);} .ncard.st-amber{border-left-color:var(--amber);} .ncard.st-green{border-left-color:var(--green);}
+.ncard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.ncard-name{font-size:14px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:7px;}
+.ncard-name .dot{width:9px;height:9px;border-radius:50%;flex:none;}
+.st-red .dot{background:var(--red);} .st-amber .dot{background:var(--amber);} .st-green .dot{background:var(--green);}
+.ncard-case{text-align:right;line-height:1;}
+.ncard-case b{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+.ncard-case span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;margin-top:2px;}
+.loadbar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#eef2f7;margin:12px 0 10px;}
+.loadbar .seg{height:100%;}
+.loadbar .ia{background:var(--gold);} .loadbar .ra{background:var(--navy-lt);}
+.loadbar .ovd{background:var(--red);} .loadbar .exp{background:#7f1d1d;} .loadbar .soon{background:var(--amber);}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px;min-height:22px;}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;}
+.pill.r{background:var(--red-lt);color:#991b1b;} .pill.a{background:var(--amber-lt);color:#9a3412;}
+.pill.y{background:var(--yellow-lt);color:#854d0e;} .pill.x{background:#fde8e8;color:#7f1d1d;}
+.pill.g{background:var(--green-lt);color:#166534;}
+.ncard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:10.5px;color:var(--muted);font-weight:600;}
+.ncard-foot .chev{transition:transform .2s;}
+.ncard.open .ncard-foot .chev{transform:rotate(180deg);}
+.ncard-detail{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);}
+.ncard.open .ncard-detail{display:block;}
+.detail-grp{margin-bottom:10px;}
+.detail-grp:last-child{margin-bottom:0;}
+.detail-grp .gh{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:5px;}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:6px;}
+.mini .m{background:#f8fafc;border:1px solid var(--border);border-radius:7px;padding:5px 4px;text-align:center;}
+.mini .m .mv{font-size:15px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;}
+.mini .m .ml{font-size:8.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);font-weight:700;margin-top:3px;}
+.mini .m.hot .mv{color:var(--red);} .mini .m.warn .mv{color:var(--amber);} .mini .m.ok .mv{color:var(--slate);}
+/* email button + modal */
+.email-btn{border:1px solid var(--border);background:#f8fafc;color:var(--navy);border-radius:7px;font-size:11px;font-weight:800;padding:4px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.email-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.ncard-name-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+#emailModal{position:fixed;inset:0;z-index:9000;background:rgba(9,29,66,.55);display:none;align-items:center;justify-content:center;padding:20px;}
+#emailModal.show{display:flex;}
+.em-card{background:#fff;border-radius:14px;width:100%;max-width:620px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden;}
+.em-head{background:linear-gradient(135deg,var(--navy-dk),var(--navy-lt));color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;}
+.em-head .t{font-size:14px;font-weight:800;}
+.em-head .s{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;}
+.em-x{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:7px;font-size:16px;cursor:pointer;}
+.em-x:hover{background:rgba(255,255,255,.3);}
+.em-body{padding:16px 20px;overflow-y:auto;}
+.em-field{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px;}
+.em-sub{font-size:13px;font-weight:700;color:var(--text);background:#f1f5f9;border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin-bottom:12px;}
+#emBody{width:100%;min-height:300px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text-sm);resize:vertical;white-space:pre;}
+.em-foot{padding:12px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.em-foot .hint{font-size:11px;color:var(--muted);}
+.em-copy{background:var(--gold);color:var(--navy-dk);border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;}
+.em-copy:hover{filter:brightness(.95);}
+.em-copied{color:var(--green);font-weight:700;font-size:12px;}
+/* at-risk reassessments + copyable IDs */
+.risk-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.risk-filter{display:inline-flex;background:#e2e8f0;border-radius:8px;padding:3px;gap:2px;}
+.risk-filter button{border:none;background:transparent;font-size:11px;font-weight:700;color:var(--slate);padding:5px 11px;border-radius:6px;cursor:pointer;}
+.risk-filter button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.copyall{border:1px solid var(--border);background:#f8fafc;color:var(--navy);border-radius:7px;font-size:11px;font-weight:800;padding:6px 11px;cursor:pointer;}
+.copyall:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.risk-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.risk-tbl th{text-align:left;padding:8px 10px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;background:#f8fafc;z-index:1;}
+.risk-tbl td{padding:8px 10px;border-bottom:1px solid #f1f5f9;color:var(--text-sm);vertical-align:middle;}
+.risk-tbl tr:hover td{background:#fafbff;}
+.risk-tbl td.mem{font-weight:700;color:var(--text);}
+.idcell{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;color:var(--navy);background:#eef2fb;border:1px solid #dbe3f4;border-radius:6px;padding:3px 8px;cursor:pointer;transition:background .12s;}
+.idcell:hover{background:var(--navy);color:#fff;}
+.idcell .ic{font-size:11px;opacity:.6;}
+.idcell.copied{background:var(--green-lt);color:#166534;border-color:#bbf7d0;}
+.dayscell{font-variant-numeric:tabular-nums;font-weight:800;}
+.dayscell.exp{color:var(--red);} .dayscell.soon{color:var(--amber);} .dayscell.ok{color:var(--slate);}
+.rk{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;}
+.rk.exp{background:#fde8e8;color:#7f1d1d;} .rk.d14{background:var(--amber-lt);color:#9a3412;} .rk.d30{background:#fef3c7;color:#92400e;} .rk.d45{background:var(--yellow-lt);color:#854d0e;}
+.rrow{padding:7px 0;border-bottom:1px solid #f1f5f9;}
+.rrow:last-child{border-bottom:none;}
+.rrow .r1{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.rrow .rn{font-size:12.5px;font-weight:700;color:var(--text);}
+.rrow .r2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:4px;}
+.trend-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+.tstat{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 14px;}
+.tstat b{display:block;font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.15;}
+.tstat span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+.tstat em{font-style:normal;font-size:11px;color:var(--muted);display:block;}
+.tstat .up{color:var(--red);} .tstat .down{color:var(--green);}
+#trendChart svg{width:100%;height:auto;display:block;}
+@media(max-width:700px){.trend-stats{grid-template-columns:repeat(2,1fr);}}
+.glance{display:grid;grid-template-columns:280px 1fr;gap:16px;}
+.g-health{background:linear-gradient(160deg,var(--navy-dk),var(--navy-lt));border-radius:16px;padding:22px 18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 6px 20px rgba(14,42,92,.25);}
+.g-health svg{width:190px;height:190px;display:block;}
+.g-cap{margin-top:12px;font-size:12px;color:rgba(255,255,255,.75);line-height:1.7;}
+.g-cap b{color:#fff;font-size:14px;}
+.g-cap .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;}
+.g-main{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 22px;box-shadow:0 2px 8px rgba(15,23,42,.05);}
+.g-q{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;}
+.g-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.g-tile{border:1px solid var(--border);border-left:6px solid var(--muted);border-radius:12px;padding:13px 16px;background:#fff;}
+.g-tile.red{border-left-color:#7f1d1d;background:#fff8f8;} .g-tile.org{border-left-color:var(--red);} .g-tile.amb{border-left-color:var(--amber);}
+.g-tile .gl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);}
+.g-tile b{display:block;font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin:4px 0 2px;}
+.g-tile.red b{color:#7f1d1d;} .g-tile.org b{color:var(--red);} .g-tile.amb b{color:var(--amber);}
+.g-tile .gs{font-size:11px;color:var(--muted);}
+.g-tile.click{cursor:pointer;transition:box-shadow .15s,transform .15s;}
+.g-tile.click:hover{box-shadow:0 6px 18px rgba(15,23,42,.12);transform:translateY(-1px);}
+.g-tile .go{font-size:11px;font-weight:800;color:var(--navy);margin-top:6px;}
+.g-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+.g-chip{background:#f1f5f9;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--slate);}
+.g-chip b{color:var(--text);}
+@media(max-width:1000px){.glance{grid-template-columns:1fr;}}
+@media(max-width:620px){.g-tiles{grid-template-columns:1fr;}}
+.pipe-strip{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--border);border-radius:14px;margin-top:14px;box-shadow:0 2px 8px rgba(15,23,42,.05);overflow:hidden;}
+.ps-head{background:#f5f3fd;padding:12px 18px;display:flex;flex-direction:column;justify-content:center;min-width:170px;border-right:1px solid var(--border);}
+.ps-head span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--purple);}
+.ps-head b{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1.1;color:var(--text);}
+.ps-p{flex:1;padding:12px 18px;border-right:1px solid #f1f5f9;min-width:0;}
+.ps-p:last-child{border-right:none;}
+.ps-n{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--text);}
+.ps-n b{font-size:18px;font-weight:800;}
+.ps-bar{height:5px;border-radius:3px;background:#eef2f7;margin:6px 0;overflow:hidden;}
+.ps-bar i{display:block;height:100%;background:var(--purple);border-radius:3px;}
+.ps-f{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ps-f .w{color:var(--red);font-weight:700;} .ps-f .a{color:var(--amber);font-weight:700;} .ps-f .g{color:var(--green);font-weight:700;}
+@media(max-width:800px){.pipe-strip{flex-direction:column;}.ps-head{border-right:none;border-bottom:1px solid var(--border);}.ps-p{border-right:none;border-bottom:1px solid #f1f5f9;}}
+.g-split{width:100%;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);text-align:left;}
+.gsr{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:#fff;}
+.gsr b{font-size:12px;}
+.gsb{height:5px;border-radius:3px;background:rgba(255,255,255,.14);margin:4px 0 2px;overflow:hidden;}
+.gsb i{display:block;height:100%;border-radius:3px;}
+.gsn{font-size:10.5px;color:rgba(255,255,255,.55);margin-bottom:8px;line-height:1.3;}
+.risk-empty{padding:26px;text-align:center;color:var(--muted);font-size:13px;}
+.risk-scroll{max-height:420px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;}
+.card-click{cursor:pointer;}
+.card-click:hover{text-decoration:underline;}
+#listModal{position:fixed;inset:0;z-index:9100;background:rgba(9,29,66,.55);display:none;align-items:center;justify-content:center;padding:20px;}
+#listModal.show{display:flex;}
+.lm-card{background:#fff;border-radius:14px;width:100%;max-width:760px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden;}
+.lm-head{background:linear-gradient(135deg,var(--navy-dk),var(--navy-lt));color:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.lm-head .t{font-size:14px;font-weight:800;}
+.lm-head .s{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;}
+.lm-x{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:7px;font-size:16px;cursor:pointer;}
+.lm-body{padding:14px 18px;overflow-y:auto;}
+.lm-foot{padding:10px 18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.lm-hint{font-size:11px;color:var(--muted);}
+
+/* ── PIPELINE ── */
+.pipe-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.pipe-card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--purple);border-radius:12px;padding:15px 17px;box-shadow:0 1px 4px rgba(15,23,42,.05);}
+.pipe-card .pn{font-size:13px;font-weight:800;color:var(--text);}
+.pipe-card .pt{font-size:26px;font-weight:800;letter-spacing:-1px;margin:4px 0;}
+.pipe-card .pt small{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:5px;}
+.pipe-card .pd{display:flex;gap:8px;flex-wrap:wrap;}
+
+#status{padding:40px 28px;font-size:14px;color:var(--slate);}
+#status.err{color:#991b1b;}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;}.hero-right{grid-template-columns:repeat(3,1fr);}.statusgrid{grid-template-columns:1fr;}.pipe-row{grid-template-columns:1fr;}}
+@media(max-width:620px){.hero-right{grid-template-columns:repeat(2,1fr);}.app-header{padding:0 16px;}.page{padding:16px;}}
+</style>
+<style>
+#authGate{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#091d42,#1a4e7a);display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+#authGate .ag-card{background:#fff;border-radius:14px;padding:34px 30px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;}
+#authGate .ag-logo{height:54px;width:auto;margin-bottom:16px;}
+#authGate .ag-title{font-size:16px;font-weight:800;color:#0d2640;}
+#authGate .ag-sub{font-size:12px;color:#6b7280;margin:6px 0 18px;}
+#authGate input{width:100%;padding:11px 13px;border:1px solid #cdd5e0;border-radius:8px;font-size:14px;margin-bottom:12px;}
+#authGate input:focus{outline:none;border-color:#1a4e7a;box-shadow:0 0 0 3px rgba(26,78,122,.15);}
+#authGate button{width:100%;background:#1a4e7a;color:#fff;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;}
+#authGate button:hover{background:#0d2640;}
+#authGate #agErr{color:#dc2626;font-size:12px;font-weight:600;margin-top:10px;min-height:14px;}
+</style>
+<script>
+const SCCM_HASH="d2c9bc4cc9acc04445a83cb21f17df505e73c1c059c8311c31a88cfbdeca76ad";
+async function _sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function requireAuth(onUnlock){
+  try{ if(localStorage.getItem('sccm_ok')===SCCM_HASH){ onUnlock(); return; } }catch(e){}
+  function build(){
+    const ov=document.createElement('div'); ov.id='authGate';
+    ov.innerHTML='<div class="ag-card"><img src="logo.png" class="ag-logo" alt="Second Chance CM"><div class="ag-title">Second Chance CM Dashboards</div><div class="ag-sub">Enter the team password to continue</div><input id="agPw" type="password" placeholder="Password" autocomplete="current-password"><button id="agBtn">Enter</button><div id="agErr"></div></div>';
+    document.body.appendChild(ov);
+    const submit=async()=>{ const h=await _sha(document.getElementById('agPw').value); if(h===SCCM_HASH){ try{localStorage.setItem('sccm_ok',SCCM_HASH);}catch(e){} ov.remove(); onUnlock(); } else { document.getElementById('agErr').textContent='Incorrect password. Try again.'; document.getElementById('agPw').value=''; document.getElementById('agPw').focus(); } };
+    document.getElementById('agBtn').onclick=submit;
+    document.getElementById('agPw').addEventListener('keydown',function(e){ if(e.key==='Enter') submit(); });
+    document.getElementById('agPw').focus();
+  }
+  if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
+}
+</script>
+<style>
+.hanswer{background:linear-gradient(135deg,var(--navy-dk),var(--navy-lt));color:#fff;border-radius:16px;padding:18px 22px;font-size:15px;line-height:1.6;box-shadow:0 6px 20px rgba(14,42,92,.25);margin-bottom:16px;}
+.hanswer b{color:var(--gold);}
+.hanswer .big{font-size:20px;font-weight:800;display:block;margin-bottom:2px;}
+.hboard{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
+.hcol{border-radius:14px;padding:14px 16px 16px;}
+.hcol.red{background:#fff5f5;border:1px solid #fecaca;} .hcol.amb{background:#fffbeb;border:1px solid #fde68a;}
+.hhead{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;}
+.hcol.red .hhead{color:#991b1b;} .hcol.amb .hhead{color:#92400e;}
+.hhead b{font-size:22px;letter-spacing:-.5px;}
+.hcard{background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px 14px;margin-top:9px;}
+.hc-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.hc-name{font-size:14px;font-weight:800;color:var(--text);}
+.hc-reg{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+.hc-num{font-size:20px;font-weight:800;letter-spacing:-.5px;margin-top:3px;}
+.hc-num span{color:var(--muted);font-weight:600;font-size:15px;margin:0 4px;}
+.hc-num em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted);margin-left:6px;letter-spacing:0;}
+.hc-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.hc-bar{height:6px;border-radius:3px;background:#eef2f7;margin-top:8px;position:relative;overflow:hidden;}
+.hc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;}
+.hnone{font-size:12.5px;color:var(--muted);padding:14px 2px 4px;}
+.wrow{display:grid;grid-template-columns:170px 1fr 150px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:13px;}
+.wrow:last-child{border-bottom:none;}
+.wrow .wn{font-weight:700;} .wrow .wv{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;}
+.rg{margin-bottom:14px;} .rg:last-child{margin-bottom:0;}
+.rg-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:800;color:var(--slate);margin-bottom:8px;}
+.rg-h span{font-weight:600;color:var(--muted);font-size:11px;}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;}
+.tile{border-radius:10px;padding:8px 11px;border:1px solid transparent;}
+.tile .tn{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tile .tv{font-size:14px;font-weight:800;margin-top:1px;}
+.tile .tv span{font-weight:600;opacity:.6;margin:0 2px;}
+.tile.s2{background:#fee2e2;border-color:#fecaca;color:#7f1d1d;} .tile.s1{background:#fef3c7;border-color:#fde68a;color:#78350f;}
+.tile.s0{background:#dcfce7;border-color:#bbf7d0;color:#14532d;} .tile.sx{background:#f1f5f9;border-color:#e2e8f0;color:#475569;}
+@media(max-width:800px){.hboard{grid-template-columns:1fr;}.wrow{grid-template-columns:1fr 1fr;}}
+</style>
+
+</head>
+<body>
+
+<div class="dept-bar">
+  <div class="dept-bar-inner">
+    <span class="dept-brand">Second Chance CM</span>
+    <nav class="dept-links">
+      <a href="intake.html">Intake</a>
+      <a class="active">Projected Clients</a>
+      <a href="nursing.html">Nursing</a>
+      <a href="index.html">Care Coordinators</a>
+      <a href="ca.html">Comm Analyst</a>
+      <a href="medicaid.html">Medicaid</a>
+    </nav>
+  </div>
+</div>
+
+<header class="app-header">
+  <div class="logo-wrap">
+    <img class="logo-img" alt="Second Chance Case Management" src="logo.png">
+    <div class="header-divider"></div>
+    <div class="header-title-block">
+      <h1>Projected Clients</h1>
+      <p>Due back by county · live from sheet</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="header-badge"><span class="dot"></span><span id="asof">Loading…</span></div>
+  </div>
+</header>
+
+<div id="status">Loading live county numbers from the Department Stats sheet…</div>
+<div class="page" id="page" style="display:none">
+
+  <div id="emptyNote" class="card" style="display:none;margin-bottom:14px;border-left:5px solid var(--amber)"><b>No county numbers entered for this year yet.</b> <span style="color:var(--muted)">Everything below fills in as the “Due Back by County” section of the sheet is updated.</span></div>
+
+  <div class="section-label">Client Ticker</div>
+  <div class="trend-stats" id="hFoot"></div>
+
+  <div class="section-label">Hiring Needs — Where and When</div>
+  <div class="hanswer" id="hAnswer"></div>
+
+  <div class="hboard">
+    <div class="hcol red"><div class="hhead"><span>Hire within 1 month</span><b id="hN2">0</b></div><div id="hCol2"></div></div>
+    <div class="hcol amb"><div class="hhead"><span>Hire within 2 months</span><b id="hN1">0</b></div><div id="hCol1"></div></div>
+  </div>
+
+  <div class="section-label">Next in Line — Biggest Territories Still Marked Good to Go</div>
+  <div class="card"><div id="hWatch"></div>
+    <div class="note">These aren't flagged yet, but they carry the most clients going into next month, so they're the likeliest to need a hire next.</div></div>
+
+  <div class="section-label">Every Territory at a Glance</div>
+  <div class="card">
+    <div id="hGrid"></div>
+    <div class="legend" style="margin-top:14px">
+      <div class="li"><span class="sw" style="background:#fecaca"></span>Hire within 1 month</div>
+      <div class="li"><span class="sw" style="background:#fde68a"></span>Hire within 2 months</div>
+      <div class="li"><span class="sw" style="background:#bbf7d0"></span>Good to go</div>
+      <div class="li" style="color:var(--muted)">Each tile: clients now → next month</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const SHEET_ID='1HXYz9v9gU2HZ5wjaC5YKPxt1p9ReAPd3CyeuVvCA4hk';
+const TAB="Alliant Numbers '27", TAB_HIST="Alliant Numbers '26";
+const REGION_HEADERS=['Atlanta','Augusta','Macon'];
+let _cb=0;
+function loadTab(tab){return new Promise(function(res,rej){
+  const cb='__gv'+(_cb++);const s=document.createElement('script');
+  const tm=setTimeout(function(){cl();rej(new Error('timed out reaching the sheet'));},20000);
+  function cl(){clearTimeout(tm);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s);}
+  window[cb]=function(r){cl();try{if(!r||!r.table)throw new Error((r&&r.errors&&r.errors[0]&&r.errors[0].detailed_message)||'bad response');res(tableToRows(r.table));}catch(e){rej(e);}};
+  s.onerror=function(){cl();rej(new Error('could not reach the sheet'));};
+  s.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?sheet='+encodeURIComponent(tab)+'&tqx=reqId:0;responseHandler:'+cb+';out:json&t='+Date.now();
+  document.head.appendChild(s);
+});}
+function cellStr(c){if(!c)return '';return (c.f!=null?c.f:(c.v==null?'':c.v));}
+function tableToRows(t){return [t.cols.map(c=>c.label||'')].concat(t.rows.map(r=>(r.c||[]).map(cellStr)));}
+const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n;};
+
+// staffing status from the sheet's "Future Hire" column → 2 = hire within 1 month, 1 = within 2 months, 0 = good to go, -1 = not set
+function sevOf(s){ s=String(s||''); if(/1-MO/i.test(s)) return 2; if(/2-MO/i.test(s)) return 1; if(/G2G/i.test(s)) return 0; return -1; }
+
+// "Due Back by County" → hiring units. A unit is one territory row; where several county rows share one
+// status on the blank line beneath them (Augusta), they are one territory and are merged into one unit.
+// Row layout: 0 name | 1 pending approval | 2 total | 3 projected next month | 4 staffing status
+function parseUnits(rows){
+  let start=-1, stop=rows.length;
+  rows.forEach((r,i)=>{ const a=String(r[0]||'').trim(); if(a==='Due Back by County') start=i; else if(start>=0 && stop===rows.length && (a==='NURSING ASSESSMENTS'||a==='Nurse')) stop=i; });
+  const units=[]; if(start<0) return units;
+  let region='Other', regionSev=-1, waiting=[];
+  const flush=()=>{ waiting.forEach(u=>{ if(u.sev<0) u.sev=regionSev; }); waiting=[]; };
+  for(let i=start+1;i<stop;i++){ const r=rows[i]; const name=String(r[0]==null?'':r[0]).trim(); const st=String(r[4]==null?'':r[4]).trim();
+    if(!name){ if(st && waiting.length){ const m=waiting; const lead=m.find(x=>/\d$/.test(x.name))||m[0];
+        const u={name:lead.name+(m.length>1?' area':''),members:m.map(x=>x.name),region,pending:0,total:0,proj:0,sev:sevOf(st)};
+        m.forEach(x=>{u.pending+=x.pending;u.total+=x.total;u.proj+=x.proj; units.splice(units.indexOf(x),1);}); units.push(u); waiting=[]; } continue; }
+    if(REGION_HEADERS.some(x=>x.toLowerCase()===name.toLowerCase())){ flush(); region=name; regionSev=sevOf(st); continue; }
+    const u={name,members:[name],region,pending:num(r[1]),total:num(r[2]),proj:num(r[3]),sev:sevOf(st)}; units.push(u); if(u.sev<0) waiting.push(u);
+  }
+  flush();
+  // next month = the sheet's projection; if that cell is blank/0 but the territory has clients, fall back to now + pending (marked ~)
+  units.forEach(u=>{ u.est=!(u.proj>0) && (u.total+u.pending)>0; u.next=u.est?(u.total+u.pending):u.proj; });
+  return units;
+}
+
+let UNITS=[];
+const nx=u=>(u.est?'~':'')+u.next;
+function hcard(u,mx,color){ const grow=u.next-u.total;
+  return '<div class="hcard"><div class="hc-top"><span class="hc-name">'+u.name+'</span><span class="hc-reg">'+u.region+'</span></div>'+
+    '<div class="hc-num">'+u.total+'<span>→</span>'+nx(u)+'<em>next month'+(grow?(' ('+(grow>0?'+':'')+grow+')'):'')+'</em></div>'+
+    '<div class="hc-sub">'+u.pending+' pending approval'+(u.members.length>1?' · covers '+u.members.join(', '):'')+'</div>'+
+    '<div class="hc-bar"><i style="width:'+Math.round(u.next/mx*100)+'%;background:'+color+';opacity:.35"></i><i style="width:'+Math.round(u.total/mx*100)+'%;background:'+color+'"></i></div></div>'; }
+function render(){
+  const U=UNITS, by=v=>U.filter(u=>u.sev===v).sort((a,b)=>b.next-a.next), s=f=>U.reduce((a,u)=>a+u[f],0);
+  const now=by(2), soon=by(1), ok=by(0), mx=Math.max.apply(null,U.map(u=>u.next).concat([1]));
+  const names=a=>a.map(u=>'<b>'+u.name+'</b>').join(', ');
+  document.getElementById('hAnswer').innerHTML = (now.length+soon.length)===0
+    ? '<span class="big">No hires needed right now.</span>All '+U.length+' territories are marked good to go.'
+    : '<span class="big">'+(now.length?(now.length+' territor'+(now.length===1?'y needs':'ies need')+' a hire within 1 month'):'No urgent hires')+(soon.length?(', and '+soon.length+' more within 2 months.'):'.')+'</span>'+
+      (now.length?('Hire first: '+names(now)+'. '):'')+(soon.length?('Then: '+names(soon)+'.'):'');
+  document.getElementById('hN2').textContent=now.length; document.getElementById('hN1').textContent=soon.length;
+  document.getElementById('hCol2').innerHTML = now.length ? now.map(u=>hcard(u,mx,'#d93025')).join('') : '<div class="hnone">Nothing flagged for the next month.</div>';
+  document.getElementById('hCol1').innerHTML = soon.length ? soon.map(u=>hcard(u,mx,'#e8870d')).join('') : '<div class="hnone">Nothing flagged for the next two months.</div>';
+  const watch=ok.slice(0,5);
+  document.getElementById('hWatch').innerHTML = watch.length ? watch.map(u=>'<div class="wrow"><span class="wn">'+u.name+' <span class="hc-reg">'+u.region+'</span></span><div class="hc-bar" style="margin:0"><i style="width:'+Math.round(u.next/mx*100)+'%;background:#1a9e6e;opacity:.35"></i><i style="width:'+Math.round(u.total/mx*100)+'%;background:#1a9e6e"></i></div><span class="wv">'+u.total+' → '+nx(u)+'</span></div>').join('') : '<div class="hnone">No good-to-go territories to watch.</div>';
+  const regs=[]; U.forEach(u=>{ if(regs.indexOf(u.region)<0) regs.push(u.region); });
+  document.getElementById('hGrid').innerHTML = regs.map(rg=>{ const L=U.filter(u=>u.region===rg), n2=L.filter(u=>u.sev===2).length, n1=L.filter(u=>u.sev===1).length;
+    return '<div class="rg"><div class="rg-h">'+rg+' <span>'+L.reduce((a,u)=>a+u.total,0).toLocaleString()+' clients · '+(n2+n1?((n2?n2+' hire within 1 month':'')+(n2&&n1?' · ':'')+(n1?n1+' within 2 months':'')):'staffing good')+'</span></div><div class="tgrid">'+
+      L.map(u=>'<div class="tile '+(u.sev<0?'sx':'s'+u.sev)+'" title="'+u.name+': '+u.total+' now, '+u.pending+' pending, '+nx(u)+' next month"><div class="tn">'+u.name+'</div><div class="tv">'+u.total+'<span>→</span>'+nx(u)+'</div></div>').join('')+'</div></div>'; }).join('');
+  const tot=s('total'), nxt=U.reduce((a,u)=>a+u.next,0), pend=s('pending');
+  const grow=nxt-tot, gp=tot>0?(grow/tot*100).toFixed(1):'0';
+  document.getElementById('hFoot').innerHTML=
+    '<div class="tstat"><span>Clients now</span><b>'+tot.toLocaleString()+'</b><em>across '+U.length+' territories</em></div>'+
+    '<div class="tstat"><span>Pending approval</span><b>'+pend.toLocaleString()+'</b><em>waiting to come in</em></div>'+
+    '<div class="tstat" style="border-color:#f5a623;background:#fffaf0"><span>Projected next month</span><b>'+nxt.toLocaleString()+'</b><em>'+(grow>0?'▲ +':(grow<0?'▼ ':''))+grow.toLocaleString()+' clients ('+(grow>0?'+':'')+gp+'%)</em></div>'+
+    '<div class="tstat"><span>Territories</span><b>'+U.length+'</b><em>'+U.filter(u=>u.sev>0).length+' flagged for a hire</em></div>';
+  document.getElementById('emptyNote').style.display=(tot+pend+nxt)===0?'block':'none';
+}
+async function boot(){
+  try{
+    const rows = window.__PROJ_ROWS__ || await loadTab(TAB);
+    UNITS=parseUnits(rows); let fb=false;
+    // this year's county section not filled in yet → show last year's numbers until it is
+    if(!window.__PROJ_ROWS__ && !UNITS.some(u=>u.total>0||u.pending>0||u.proj>0)){ const h=parseUnits(await loadTab(TAB_HIST)); if(h.length){ UNITS=h; fb=true; } }
+    if(!UNITS.length) throw new Error('No “Due Back by County” section found in the '+TAB+' tab.');
+    render();
+    document.getElementById('asof').textContent=fb?'Showing 2026 · 2027 counties are empty':'Live from sheet';
+    document.getElementById('status').style.display='none';
+    document.getElementById('page').style.display='block';
+  }catch(e){
+    const s=document.getElementById('status'); s.className='err';
+    s.innerHTML='Could not load live county data: '+e.message+'<br><br>If this mentions the sheet not being publicly viewable, the Department Stats sheet needs to be shared as “anyone with the link can view.” Reload to try again.';
+  }
+}
+requireAuth(boot);
+</script>
+</body>
+</html>
