@@ -202,7 +202,10 @@ function ccTeams(rows){
     // so its member rows (which carry a date in the load column) aren't counted toward any team.
     if(name.indexOf('Hard to Reach')!==-1) break;
     const load=num(rows[i][2]);
-    const comp=num(rows[i][4])+num(rows[i][7])+num(rows[i][10])+num(rows[i][13])+num(rows[i][16]);
+    let comp=num(rows[i][4])+num(rows[i][7])+num(rows[i][10])+num(rows[i][13])+num(rows[i][16]);
+    // Same rule as the Care Coordinators tab: completed can't be lower than Load − the latest "Starting CPRs"
+    // (running remaining), for weeks where the remaining was lowered but the Completed cell wasn't filled in.
+    for(const c of [14,11,8,5]){ const v=rows[i][c]; if(v!=null && String(v).trim()!==''){ if(load>0) comp=Math.max(comp, load-num(v)); break; } }
     const pend=num(rows[i][18]);
     // Supervisor section header. A sup-named row opens a new team when it is a pure separator
     // (blank overdue) OR — for a working supervisor who also carries her own CPRs (April, Dec '26 on) —

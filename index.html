@@ -493,6 +493,9 @@ function parseCC(rows){
       pending: num(r[18]),
       weekStart: weekStart
     };
+    // Completed can't be lower than what the running remaining implies (Load − this week's Starting CPRs).
+    // Covers weeks where the remaining was lowered but the weekly Completed cell wasn't filled in.
+    if(weekStart!=null && rec.starting>0) rec.completed=Math.max(rec.completed, rec.starting-weekStart);
     // Supervisor section header. A sup-named row opens a new team when it is a pure separator
     // (blank overdue) OR — for a working supervisor who ALSO carries her own CPRs this month
     // (April) — when the current team already has members, so her row starts a new section rather
